@@ -24,6 +24,19 @@ input[type=text],input[type=number],select{width:100%;margin-top:3px;padding:8px
 .big{font-size:22px;font-weight:700}ol{margin:6px 0 0;padding-left:20px;font-size:13.5px}
 button{padding:8px 14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font-size:14px}
 label.ab{color:var(--bad);font-weight:600}label.ab input{border:2px solid var(--bad);background:var(--bb);color:var(--tx)}
+.core{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+.g2.corein{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;align-content:start}
+.calcbox{padding:10px 12px;border:1px dashed var(--bd);border-radius:10px;align-self:start}
+.calct{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.cvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cv{display:flex;flex-direction:column;gap:2px;font-size:13.5px;padding:6px 8px;border:2px solid transparent;border-radius:8px}
+.cv.ab{border-color:var(--bad);background:var(--bb)}
+.cvf{align-self:flex-start;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--bad);border-radius:5px;padding:1px 6px;margin-top:2px}
+.cv b{font-size:20px;line-height:1.2}.cv b small{font-size:12px;font-weight:400}
+#frest{margin-top:12px}
+@media(min-width:640px){.core{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.cv.ab{color:var(--bad);font-weight:600}
+.cv .cvn{opacity:.6;font-style:italic}
 .leg{display:inline-block;width:10px;height:10px;border:2px solid var(--bad);background:var(--bb);border-radius:3px;vertical-align:-1px;margin-right:4px}
 input:disabled{opacity:.45}
 .disc{font-size:12px;color:var(--mut);margin-top:10px}
@@ -81,9 +94,9 @@ button,.chip,summary{touch-action:manipulation}
 <div class="hint" id="why"></div></div>
 
 <div class="card"><h2>3. Données échocardiographiques</h2>
-<div class="hint" id="fh"></div><div class="g2" id="fields"></div>
+<div class="hint" id="fh"></div><div id="fields"><div class="core"><div class="g2 corein" id="fcore"></div><div id="calc" class="calcbox" aria-live="polite"></div></div><div class="g2" id="frest"></div></div>
 <details id="suppd" style="display:none"><summary>Paramètres supplémentaires (si les marqueurs usuels sont indisponibles)</summary><div class="g2" id="supp"></div></details>
-<details><summary>Formules et seuils</summary><div class="hint">e’ moyen = (e’ septal + e’ latéral) / 2 ; E/e’ septal = E / e’ septal ; E/e’ latéral = E / e’ latéral ; E/e’ moyen = E / e’ moyen (définition ASE 2025). Calculés automatiquement lorsque l’onde E est affichée ; modifiables à la main.</div><div class="hint">Seuils d’e’ réduit selon l’âge (tableau 6) ; sans âge, seuils par défaut ≤ 6 / ≤ 7 / ≤ 6,5 cm/s.</div><div class="hint">E/e’ (algorithme général) : seuils de la Figure 3 de l’ASE 2025 (septal ≥ 15, latéral ≥ 13, moyen ≥ 14) ; le texte de la publication évoque E/e’ moyen > 14. Dysfonction diastolique : critères de la Figure 2.</div></details></div>
+<details><summary>Formules et seuils</summary><div class="hint">e’ moyen = (e’ septal + e’ latéral) / 2 ; E/e’ septal = E / e’ septal ; E/e’ latéral = E / e’ latéral ; E/e’ moyen = E / e’ moyen (définition ASE 2025). E est saisi en m/s et converti en cm/s pour les rapports (une valeur > 3 est considérée comme déjà en cm/s). Ces valeurs sont calculées automatiquement et affichées dans « Données calculées » (non saisissables).</div><div class="hint">Seuils d’e’ réduit selon l’âge (tableau 6) ; sans âge, seuils par défaut ≤ 6 / ≤ 7 / ≤ 6,5 cm/s.</div><div class="hint">E/e’ (algorithme général) : seuils de la Figure 3 de l’ASE 2025 (septal ≥ 15, latéral ≥ 13, moyen ≥ 14) ; le texte de la publication évoque E/e’ moyen > 14. Dysfonction diastolique : critères de la Figure 2.</div></details></div>
 
 <div id="res"></div>
 <button type="button" class="cta" data-cp onclick="copyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Copier le compte rendu</button>
@@ -106,7 +119,7 @@ Prochaine revue : juin 2027, ou dès la publication d’une mise à jour de l’
 <p class="disc" style="text-align:center">Créé par Thomas Charlier · Version V4.1 · 27/11/2026</p>
 </main>
 <script>
-const $=i=>document.getElementById(i),v=i=>{if(i==="tr"&&$("itna")&&$("itna").checked)return 2.7;const el=$(i),x=(el.dataset.ex!==undefined?el.dataset.ex:el.value).trim().replace(",",".");return x===""||isNaN(+x)?null:+x},ck=i=>$(i).checked;
+const $=i=>document.getElementById(i),v=i=>{if(i==="tr"&&$("itna")&&$("itna").checked)return 2.7;const el=$(i),x=(el.dataset.ex!==undefined?el.dataset.ex:el.value).trim().replace(",",".");if(x===""||isNaN(+x))return null;if(i==="e")return +x>3?+x:Math.round(+x*1000)/10;return +x},ck=i=>$(i).checked;
 const vu=i=>i==="em"&&$(i).dataset.auto?null:v(i);
 const cmp=f=>(i,t)=>{const x=v(i);return x===null?null:f(x,t)};
 const lt=cmp((x,t)=>x<t),le=cmp((x,t)=>x<=t),gt=cmp((x,t)=>x>t),ge=cmp((x,t)=>x>=t);
@@ -119,13 +132,21 @@ const MOD=[["fevgalt","FEVG altérée (utile pour l’IM)"],["bbg","BBG / stimul
 const WARN={bbg:"BBG / stimulation / CRT : e’ septal et E/e’ moins fiables (E/e’ latéral plus utile) ; interpréter avec LAVi, vitesse IT, etc.",bav:"Bloc AV 1er degré : variables valides seulement sans fusion des ondes E et A ; sinon, la vitesse IT reste utilisable.",tachy:"Tachycardie sinusale : IVRT ≤ 70 ms (≈ 80 %), fraction systolique VP ≤ 40 % (≈ 90 %), E/e’ moyen > 14 (spécifique, peu sensible) ; en cas de fusion E–A, utiliser la pause post-extrasystolique."};
 const SURG=[["chm","Chirurgie mitrale (réparation, remplacement) ou TEER"]];
 const SWARN={chm:"Chirurgie mitrale ou TEER : les recommandations ASE 2025 excluent la réparation, le remplacement et le TEER mitral de l’algorithme standard (e’ et E/e’ non fiables). L’estimation repose sur les intervalles de temps et les pressions pulmonaires (IT, PAPS) ; après TEER, la vitesse du shunt interauriculaire permet d’estimer la PAG (4V² + POD ; > 1,7 m/s : PAG en général élevée)."};
-const F=[["age","Âge (ans)","ase htp"],["es","e’ septal (cm/s)","ase htp htx mr hcm fa lvad cp"],["el","e’ latéral (cm/s)","ase htp htx mr hcm lvad cp"],["em","e’ moyen (cm/s)","ase htp htx mr hcm lvad"],["e","Onde E (cm/s)","htx mr hcm fa htp lvad"],["ees","E/e’ septal","ase fa htx mr hcm lvad"],["eel","E/e’ latéral","ase htp htx mr hcm"],["eem","E/e’ moyen","ase htx mr hcm lvad rcm"],["ea","E/A","ase htp mac lvad rcm cp"],["dt","TD onde E (ms)","fa rcm"],["tr","Vitesse IT (m/s)","ase fa htx hcm chm"],["pasp","PAPS (mmHg)","ase fa chm lvad"],["ivrt","IVRT (ms)","ase mac ms mr rcm"],["sd","VP S/D","ase fa"],["shv","Vitesse du shunt interauriculaire (m/s)","chm"],["rap","POD estimée (mmHg)","chm lvad"],["hv","Inversion expiratoire / flux direct (veine hépatique)","cp"],["lars","LARS (%)","ase htp fa"],["lavi","LAVi (mL/m²)","ase hcm lvad"],["bmi","IMC (kg/m²)","fa"],["srivr","E/SRivr (cm)","htx"],["apk","Vitesse A mitrale (m/s)","ms"],["rt","IVRT / TE-e’","ms mr"],["ara","Ar – A (ms)","mr hcm ase"]];
+const F=[["age","Âge (ans)","ase htx fa ms mr mac htp hcm rcm cp lvad chm"],["es","e’ septal (cm/s)","ase htp htx mr hcm fa lvad cp rcm"],["el","e’ latéral (cm/s)","ase htp htx mr hcm lvad cp rcm"],["e","Onde E (m/s)","ase htx mr hcm fa htp lvad rcm"],["ea","E/A","ase htp mac lvad rcm cp"],["tr","Vitesse IT (m/s)","ase fa htx hcm chm"],["lavi","LAVi (mL/m²)","ase hcm lvad"],["dt","TD onde E (ms)","fa rcm"],["pasp","PAPS (mmHg)","ase fa chm lvad"],["ivrt","IVRT (ms)","ase mac ms mr rcm"],["sd","VP S/D","ase fa"],["shv","Vitesse du shunt interauriculaire (m/s)","chm"],["rap","POD estimée (mmHg)","chm lvad"],["hv","Inversion expiratoire / flux direct (veine hépatique)","cp"],["lars","LARS (%)","ase htp fa"],["bmi","IMC (kg/m²)","fa"],["srivr","E/SRivr (cm)","htx"],["apk","Vitesse A mitrale (m/s)","ms"],["rt","IVRT / TE-e’","ms mr"],["ara","Ar – A (ms)","mr hcm ase"]];
 $("ctx").innerHTML=CTX.map(c=>`<label class="chip"><input type="checkbox" id="${c[0]}"><span>${c[1]}</span></label>`).join("");
 $("surg").innerHTML=SURG.map(c=>`<label class="chip"><input type="checkbox" id="${c[0]}"><span>${c[1]}</span></label>`).join("");
 $("mod").innerHTML=MOD.map(c=>`<label class="chip"><input type="checkbox" id="${c[0]}"><span>${c[1]}</span></label>`).join("");
-$("fields").innerHTML=F.map(f=>`<label data-a="${f[2]}">${f[1]}<input type="text" autocomplete="off" id="${f[0]}" inputmode="decimal"></label>`+(f[0]=="tr"?`<label class="c" data-a="ase fa htx hcm" style="grid-column:1/-1"><input type="checkbox" id="itna"> IT non mesurable, sans signe d’HTP → vitesse IT considérée < 2,8 m/s</label>`:"")).join("")+[["ivc","VCI dilatée"],["sep","Mouvement septal respirophasique"],["svc","Augmentation inspiratoire du flux systolique direct (VCS)"]].map(q=>`<label data-a="cp">${q[1]}<select id="${q[0]}"><option value="">—</option><option value="1">Oui</option><option value="0">Non</option></select></label>`).join("");
+const CALC=["em","eem","ees","eel"];
+const CV=[["em","e’ moyen","cm/s","ase htp htx mr hcm lvad rcm","e’ septal et latéral"],["eem","E/e’ moyen","","ase htx mr hcm lvad rcm","E, e’ septal et latéral"],["ees","E/e’ septal","","ase fa htx mr hcm lvad","E et e’ septal"],["eel","E/e’ latéral","","ase htp htx mr hcm","E et e’ latéral"]];
+$("calc").innerHTML='<div class="calct">Données calculées</div><div class="cvg">'+CV.map(c=>`<div class="cv" data-a="${c[3]}"><span>${c[1]}</span><b><span id="${c[0]}_d">—</span>${c[2]?` <small>${c[2]}</small>`:""}</b><small class="cvf" id="${c[0]}_f" style="display:none">${c[0]==="em"?"▼ réduit":"▲ élevé"}</small><small class="cvn" id="${c[0]}_n">requiert ${c[4]}</small><input type="hidden" id="${c[0]}"></div>`).join("")+'</div>';
+function showCalc(r){let n=0;document.querySelectorAll("#calc .cv").forEach(d=>{const ks=d.dataset.a.split(" ").filter(k=>r.includes(k)),i=d.querySelector("input"),vis=ks.length>0;d.style.display=vis?"":"none";if(vis)n++;
+ const has=i.value!=="";$(i.id+"_d").textContent=has?i.value:"—";$(i.id+"_n").style.display=has?"none":"";
+ const st=ks.map(k=>ab(i.id,k,true)).filter(x=>x!==null),bad=has&&st.length>0&&st.every(x=>x===true);d.classList.toggle("ab",bad);$(i.id+"_f").style.display=bad?"":"none"});$("calc").style.display=n?"":"none"}
+const CORE=["age","ea","es","el","e","tr"],fl=f=>`<label data-a="${f[2]}">${f[1]}<input type="text" autocomplete="off" id="${f[0]}" inputmode="decimal"></label>`+(f[0]=="tr"?`<label class="c" data-a="ase fa htx hcm" style="grid-column:1/-1"><input type="checkbox" id="itna"> IT non mesurable, sans signe d’HTP → vitesse IT considérée < 2,8 m/s</label>`:"");
+$("fcore").innerHTML=CORE.map(k=>fl(F.find(f=>f[0]==k))).join("");
+$("frest").innerHTML=F.filter(f=>!CORE.includes(f[0])).map(fl).join("")+[["ivc","VCI dilatée"],["sep","Mouvement septal respirophasique"],["svc","Augmentation inspiratoire du flux systolique direct (VCS)"]].map(q=>`<label data-a="cp">${q[1]}<select id="${q[0]}"><option value="">—</option><option value="1">Oui</option><option value="0">Non</option></select></label>`).join("");
 $("supp").innerHTML=[["pr","Vitesse PR télédiastolique (m/s)"],["pad","PA diastolique pulmonaire (mmHg)"],["lw","Onde L mitrale (cm/s)"],["val","Baisse de E/A au Valsalva (%)"]].map(q=>`<label data-a="ase">${q[1]}<input type="text" autocomplete="off" id="${q[0]}" inputmode="decimal"></label>`).join("");
-function ab(i,a){const x=vu(i);if(x===null||(i==="tr"&&ck("itna")))return null;const g=v("age");
+function ab(i,a,raw){const x=raw?v(i):vu(i);if(x===null||(i==="tr"&&ck("itna")))return null;const g=v("age");
  switch(i){
  case"es":case"el":case"em":{if(a!=="ase"&&a!=="htp")return null;const k={es:0,el:1,em:2}[i];let t=[6,7,6.5];if(g!==null)t=g<40?[7,10,9]:g<=65?[6,8,7]:[6,7,6.5];return g===null?x<=t[k]:x<t[k]}
  case"ees":if(a!=="ase"&&a!=="fa"&&a!=="lvad")return null;return a=="fa"?x>11:x>=15;
@@ -190,10 +211,10 @@ htx(){const x=v("eem"),s=v("srivr"),t=v("tr"),st=[];if(x===null)return null;
  if(t===null)return ind("Indéterminée",st,"Renseignez E/SRivr ou la vitesse IT (CW).");
  return t<=2.8?lo("PAG < 15 mmHg",[...st,"IT ≤ 2,8 m/s"]):hi("PAG ≥ 15 mmHg",[...st,"IT > 2,8 m/s"])},
 htp(){const ea=v("ea"),e=v("e");if(ea===null)return ind("E/A requis","",  "Le rapport E/A est le point d’entrée de l’algorithme.");
- if(ea<=0.8&&e!==null&&e<=50)return lo("PAG normale",["E/A ≤ 0,8 et E ≤ 50 cm/s (HTP probablement précapillaire)"]);
+ if(ea<=0.8&&e!==null&&e<=50)return lo("PAG normale",["E/A ≤ 0,8 et E ≤ 0,5 m/s (HTP probablement précapillaire)"]);
  if(ea>=2){const r=eRed();return r===true?hi("PAG élevée",["E/A ≥ 2 et e’ réduit (HTP probablement postcapillaire)"]):r===false?ind("Indéterminée",["E/A ≥ 2 mais e’ non réduit"],"Valide seulement si e’ est réduit."):ind("e’ requis",[],"Renseignez e’ (E/A ≥ 2).")}
- if(ea<=0.8&&e===null)return ind("Onde E requise","","E/A ≤ 0,8 : la valeur de E (seuil 50 cm/s) est nécessaire.");
- const st=[ea<=0.8?"E/A ≤ 0,8 et E > 50 cm/s":"E/A entre 0,8 et 2",];const l=v("lars"),h=v("eel");
+ if(ea<=0.8&&e===null)return ind("Onde E requise","","E/A ≤ 0,8 : la valeur de E (seuil 0,5 m/s) est nécessaire.");
+ const st=[ea<=0.8?"E/A ≤ 0,8 et E > 0,5 m/s":"E/A entre 0,8 et 2",];const l=v("lars"),h=v("eel");
  if(l!==null)return l>18?lo("PAG normale",[...st,"LARS > 18 %"]):hi("PAG élevée",[...st,"LARS ≤ 18 %"]);
  if(h===null)return ind("Indéterminée",st,"Renseignez LARS ou E/e’ latéral.");
  return h<8?lo("PAG normale",[...st,"LARS absent ; E/e’ latéral < 8"]):h>13?hi("PAG élevée",[...st,"LARS absent ; E/e’ latéral > 13"]):ind("Indéterminée",[...st,"E/e’ latéral entre 8 et 13"])},
@@ -252,7 +273,7 @@ ees:()=>{const e=eV(),m=v("es");return e!==null&&m!==null&&m>0?e/m:null},
 eel:()=>{const e=eV(),m=v("el");return e!==null&&m!==null&&m>0?e/m:null},
 eem:()=>{const e=eV(),m=v("em");return e!==null&&m!==null&&m>0?e/m:null}};
 function auto(ev){const t=ev&&ev.target;if(t&&AUTO[t.id]){if(t.value==="")delete t.dataset.man;else t.dataset.man="1";delete t.dataset.ex;delete t.dataset.auto}
- for(const k of["em","ees","eel","eem"]){const el=$(k);if(el.dataset.man)continue;const x=AUTO[k](),d=k==="em"?100:10;
+ for(const k of["em","ees","eel","eem"]){const el=$(k);if(el.dataset.man&&!CALC.includes(k))continue;const x=AUTO[k](),d=k==="em"?100:10;
   if(x===null){el.value="";delete el.dataset.ex;delete el.dataset.auto}else{el.value=String(Math.round(x*d)/d).replace(".",",");el.dataset.ex=String(x);el.dataset.auto="1"}}}
 function route(){const o=[];["lvad","cp","chm","htx","fa","ms","mr","mac","htp","hcm","rcm"].forEach(k=>ck(k)&&o.push(k));if(!o.length)o.push("ase");return o}
 function dx0(a,o){const nd={fn:"fonction diastolique indéterminée (données insuffisantes)",lap:"indéterminée (données insuffisantes)"};
@@ -291,7 +312,7 @@ function upd(){document.querySelectorAll(".chip").forEach(l=>l.classList.toggle(
  document.querySelectorAll("#fields label").forEach(l=>l.style.display=l.dataset.a.split(" ").some(k=>r.includes(k))?"":"none");
  $("suppd").style.display=r.includes("ase")?"":"none";
  $("fh").innerHTML="Champs requis pour : "+r.map(k=>ALG[k]).join(" · ")+' — <span class="leg"></span>valeur anormale';
- auto();$("tr").disabled=ck("itna");if(ck("itna"))$("tr").value="";markAb(r);
+ auto();$("tr").disabled=ck("itna");if(ck("itna"))$("tr").value="";markAb(r);showCalc(r);
  const out=r.map(a=>{let o=run[a]();if(o&&ck("itna")&&["ase","fa","htx","hcm"].includes(a))o={...o,st:[...o.st,"IT non mesurable sans signe d’HTP → vitesse IT considérée < 2,8 m/s"]};return{a,o}});
  if(out.some(x=>x.o&&x.o.t==="Indéterminé"&&x.o.s==="Marqueurs de PAG manquants"))$("suppd").open=true;
  LAST={r,out};const hl=out.map(x=>dx(x.a,x.o).hl),div=hl.includes("h")&&hl.includes("l");
