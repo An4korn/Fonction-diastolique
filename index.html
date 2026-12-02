@@ -131,7 +131,7 @@ const CTX=[["fa","Fibrillation atriale"],["htx","Greffe cardiaque"],["lvad","LVA
 const MOD=[["fevgalt","FEVG altérée (utile pour l’IM)"],["bbg","BBG / stimulation VD / CRT"],["bav","Bloc AV 1er degré"],["tachy","Tachycardie sinusale"]];
 const WARN={bbg:"BBG / stimulation / CRT : e’ septal et E/e’ moins fiables (E/e’ latéral plus utile) ; interpréter avec LAVi, vitesse IT, etc.",bav:"Bloc AV 1er degré : variables valides seulement sans fusion des ondes E et A ; sinon, la vitesse IT reste utilisable.",tachy:"Tachycardie sinusale : IVRT ≤ 70 ms (≈ 80 %), fraction systolique VP ≤ 40 % (≈ 90 %), E/e’ moyen > 14 (spécifique, peu sensible) ; en cas de fusion E–A, utiliser la pause post-extrasystolique."};
 const SURG=[["chm","Chirurgie mitrale (réparation, remplacement) ou TEER"]];
-const SWARN={chm:"Chirurgie mitrale ou TEER : les recommandations ASE 2025 excluent la réparation, le remplacement et le TEER mitral de l’algorithme standard (e’ et E/e’ non fiables). L’estimation repose sur les intervalles de temps et les pressions pulmonaires (IT, PAPS) ; après TEER, la vitesse du shunt interauriculaire permet d’estimer la PAG (4V² + POD ; > 1,7 m/s : PAG en général élevée)."};
+const SWARN={chm:"Chirurgie mitrale ou TEER : les recommandations ASE 2025 excluent la réparation, le remplacement et le TEER mitral de l’algorithme standard (e’ et E/e’ non fiables). L’estimation repose sur les intervalles de temps et les pressions pulmonaires (IT, PAPS) ; après TEER, la vitesse du shunt interauriculaire permet d’estimer la POG (4V² + POD ; > 1,7 m/s : POG en général élevée)."};
 const F=[["age","Âge (ans)","ase htx fa ms mr mac htp hcm rcm cp lvad chm"],["es","e’ septal (cm/s)","ase htp htx mr hcm fa lvad cp rcm"],["el","e’ latéral (cm/s)","ase htp htx mr hcm lvad cp rcm"],["e","Onde E (m/s)","ase htx mr hcm fa htp lvad rcm"],["ea","E/A","ase htp mac lvad rcm cp"],["tr","Vitesse IT (m/s)","ase fa htx hcm chm"],["lavi","LAVi (mL/m²)","ase hcm lvad"],["dt","TD onde E (ms)","fa rcm"],["pasp","PAPS (mmHg)","ase fa chm lvad"],["ivrt","IVRT (ms)","ase mac ms mr rcm"],["sd","VP S/D","ase fa"],["shv","Vitesse du shunt interauriculaire (m/s)","chm"],["rap","POD estimée (mmHg)","chm lvad"],["hv","Veines hépatiques : rapport inversion expiratoire / flux direct","cp"],["lars","LARS (%)","ase htp fa"],["bmi","IMC (kg/m²)","fa"],["srivr","E/SRivr (cm)","htx"],["apk","Vitesse A mitrale (m/s)","ms"],["rt","IVRT / TE-e’","ms mr"],["ara","Ar – A (ms)","mr hcm ase"]];
 $("ctx").innerHTML=CTX.map(c=>`<label class="chip"><input type="checkbox" id="${c[0]}"><span>${c[1]}</span></label>`).join("");
 $("surg").innerHTML=SURG.map(c=>`<label class="chip"><input type="checkbox" id="${c[0]}"><span>${c[1]}</span></label>`).join("");
@@ -180,55 +180,55 @@ function eT(){const a=v("age");return a===null?[6,7,6.5]:a<40?[7,10,9]:a<=65?[6,
 function eRed(){const a=v("age"),t=eT(),c=(i,h)=>{const x=v(i);return x===null?null:(a===null?x<=h:x<h)};
  return ck("bbg")?c("el",t[1]):any([c("es",t[0]),c("el",t[1]),c("em",t[2])])}
 const bb=()=>ck("bbg");
-const gl=(ea,st)=>ea===null?O("warn","PAG augmentée","Grade II ou III selon E/A",st,"Renseignez E/A (< 2 : Grade II ; ≥ 2 : Grade III)."):ea<2?O("bad","Grade II","PAG augmentée (élévation légère à modérée)",[...st,"E/A < 2 → Grade II"]):O("bad","Grade III","PAG nettement augmentée",[...st,"E/A ≥ 2 → Grade III"]);
-const g1=st=>O("ok","Grade I","Relaxation altérée – PAG normale",[...st,"→ Grade I"],"Si symptomatique : écho d’effort diastolique.");
+const gl=(ea,st)=>ea===null?O("warn","POG augmentée","Grade II ou III selon E/A",st,"Renseignez E/A (< 2 : Grade II ; ≥ 2 : Grade III)."):ea<2?O("bad","Grade II","POG augmentée (élévation légère à modérée)",[...st,"E/A < 2 → Grade II"]):O("bad","Grade III","POG nettement augmentée",[...st,"E/A ≥ 2 → Grade III"]);
+const g1=st=>O("ok","Grade I","Relaxation altérée – POG normale",[...st,"→ Grade I"],"Si symptomatique : écho d’effort diastolique.");
 const hi=(t,st)=>O("bad",t,"",st), lo=(t,st)=>O("ok",t,"",st), ind=(t,st,x)=>O("warn",t,"",st,x);
 
 const run={
 ase(){const ps=v("pasp"),r=[eRed(),bb()?ge("eel",13):any([ge("ees",15),ge("eel",13),ge("eem",14)]),ps!==null?ps>=35:ge("tr",2.8)];
  const k=r.filter(x=>x!==null).length,n=r.filter(x=>x===true).length,ea=v("ea"),st=[`${n} critère(s) anormal(aux) sur 3`+(k<3?` (${3-k} non évalué(s))`:"")];if(bb())st.push("BBG / stimulation / CRT : e’ et E/e’ latéraux seuls utilisés");if(ps!==null&&v("tr")!==null)st.push("PAPS renseignée : utilisée en priorité sur la vitesse IT");
  if(!k)return null;
- if(n==0&&k==3)return O("ok","Fonction diastolique normale","PAG normale",st);
- if(n==3)return gl(ea,[...st,"3 critères anormaux → PAG augmentée"]);
+ if(n==0&&k==3)return O("ok","Fonction diastolique normale","POG normale",st);
+ if(n==3)return gl(ea,[...st,"3 critères anormaux → POG augmentée"]);
  if(n==0)return O("warn","Données incomplètes","Aucun critère anormal parmi ceux saisis",st,"Complétez les 3 critères pour conclure à une fonction normale.");
  if(n==1&&r[0]===true){if(ea===null)return O("warn","E/A requis","",st,"Pour e’ réduit seul, E/A (seuil 0,8) détermine la suite.");
-  if(ea<=0.8)return g1([...st,"e’ réduit seul et E/A ≤ 0,8 → PAG normale"]);st.push("e’ réduit seul et E/A > 0,8 → marqueurs de PAG")}
- else st.push(n==2?"2 critères anormaux → marqueurs de PAG":"1 critère anormal (E/e’ ou IT/PAPS) → marqueurs de PAG");
+  if(ea<=0.8)return g1([...st,"e’ réduit seul et E/A ≤ 0,8 → POG normale"]);st.push("e’ réduit seul et E/A > 0,8 → marqueurs de POG")}
+ else st.push(n==2?"2 critères anormaux → marqueurs de POG":"1 critère anormal (E/e’ ou IT/PAPS) → marqueurs de POG");
  const a=any([le("sd",0.67),le("lars",18),gt("lavi",34),le("ivrt",70)]);
  if(a===null){const sp=[ge("pr",2),ge("pad",16),ge("lw",50),gt("ara",30),ge("val",50)],kp=sp.filter(x=>x!==null).length;
-  if(sp.includes(true))return gl(ea,[...st,"Paramètre supplémentaire positif (PR télédiastolique ≥ 2 m/s, PA diastolique ≥ 16 mmHg, onde L ≥ 0,5 m/s, Ar – A > 30 ms ou baisse de E/A ≥ 50 % au Valsalva) → PAG augmentée"]);
-  if(kp)return O("warn","Indéterminé","Paramètres supplémentaires négatifs",[...st,"Aucun paramètre supplémentaire positif"],"Aucune méthode de secours en faveur d’une PAG élevée, mais les recommandations ne précisent pas la conclusion dans ce cas.");
-  return O("warn","Indéterminé","Marqueurs de PAG manquants",st,"Renseignez VP S/D, LARS, LAVi ou IVRT, ou utilisez les méthodes de secours : Ar – A, ou « Paramètres supplémentaires » (vitesse PR télédiastolique, PA diastolique, onde L, Valsalva).")}
- return a?gl(ea,[...st,"≥ 1 marqueur positif (S/D ≤ 0,67, LARS ≤ 18 %, LAVi > 34, IVRT ≤ 70) → PAG augmentée"]):O("ok","PAG probablement normale","Aucun marqueur supplémentaire positif",[...st,"Aucun marqueur positif → PAG probablement normale"],"Si symptomatique : échographie d’effort diastolique.")},
+  if(sp.includes(true))return gl(ea,[...st,"Paramètre supplémentaire positif (PR télédiastolique ≥ 2 m/s, PA diastolique ≥ 16 mmHg, onde L ≥ 0,5 m/s, Ar – A > 30 ms ou baisse de E/A ≥ 50 % au Valsalva) → POG augmentée"]);
+  if(kp)return O("warn","Indéterminé","Paramètres supplémentaires négatifs",[...st,"Aucun paramètre supplémentaire positif"],"Aucune méthode de secours en faveur d’une POG élevée, mais les recommandations ne précisent pas la conclusion dans ce cas.");
+  return O("warn","Indéterminé","Marqueurs de POG manquants",st,"Renseignez VP S/D, LARS, LAVi ou IVRT, ou utilisez les méthodes de secours : Ar – A, ou « Paramètres supplémentaires » (vitesse PR télédiastolique, PA diastolique, onde L, Valsalva).")}
+ return a?gl(ea,[...st,"≥ 1 marqueur positif (S/D ≤ 0,67, LARS ≤ 18 %, LAVi > 34, IVRT ≤ 70) → POG augmentée"]):O("ok","POG probablement normale","Aucun marqueur supplémentaire positif",[...st,"Aucun marqueur positif → POG probablement normale"],"Si symptomatique : échographie d’effort diastolique.")},
 fa(){const c=[ge("e",100),gt("ees",11),any([gt("tr",2.8),gt("pasp",35)]),le("dt",160)],s=cnt(c),st=[`Étape 1 : ${s.p} positif(s), ${s.n} négatif(s)`];
  if(s.p+s.n==0)return null;
- if(s.p>=3)return hi("PAG élevée",[...st,"≥ 3 critères positifs"]);
- if(s.n>=3)return lo("PAG normale",[...st,"≥ 3 critères négatifs"]);
+ if(s.p>=3)return hi("POG élevée",[...st,"≥ 3 critères positifs"]);
+ if(s.n>=3)return lo("POG normale",[...st,"≥ 3 critères négatifs"]);
  const d=cnt([lt("lars",18),lt("sd",1),gt("bmi",30)]);st.push(`Étape 2 (LARS < 18 %, VP S/D < 1, IMC > 30) : ${d.p} positif(s), ${d.n} négatif(s)`);
- if(d.p>=2)return hi("PAG élevée",st);if(d.p==0&&d.n>=2)return lo("PAG normale",st);
+ if(d.p>=2)return hi("POG élevée",st);if(d.p==0&&d.n>=2)return lo("POG normale",st);
  return ind("Indéterminée",st,"Marqueurs de l’étape 2 insuffisants ou 1 seul positif.")},
 htx(){const x=v("eem"),s=v("srivr"),t=v("tr"),st=[];if(x===null)return null;
- if(x<7)return lo("PAG < 15 mmHg",["E/e’ moyen < 7"]);if(x>14)return hi("PAG ≥ 15 mmHg",["E/e’ moyen > 14"]);st.push("E/e’ moyen 7–14");
- if(s!==null)return s<=200?lo("PAG < 15 mmHg",[...st,"E/SRivr ≤ 200 cm"]):hi("PAG ≥ 15 mmHg",[...st,"E/SRivr > 200 cm"]);
+ if(x<7)return lo("POG < 15 mmHg",["E/e’ moyen < 7"]);if(x>14)return hi("POG ≥ 15 mmHg",["E/e’ moyen > 14"]);st.push("E/e’ moyen 7–14");
+ if(s!==null)return s<=200?lo("POG < 15 mmHg",[...st,"E/SRivr ≤ 200 cm"]):hi("POG ≥ 15 mmHg",[...st,"E/SRivr > 200 cm"]);
  if(t===null)return ind("Indéterminée",st,"Renseignez E/SRivr ou la vitesse IT (CW).");
- return t<=2.8?lo("PAG < 15 mmHg",[...st,"IT ≤ 2,8 m/s"]):hi("PAG ≥ 15 mmHg",[...st,"IT > 2,8 m/s"])},
+ return t<=2.8?lo("POG < 15 mmHg",[...st,"IT ≤ 2,8 m/s"]):hi("POG ≥ 15 mmHg",[...st,"IT > 2,8 m/s"])},
 htp(){const ea=v("ea"),e=v("e");if(ea===null)return ind("E/A requis","",  "Le rapport E/A est le point d’entrée de l’algorithme.");
- if(ea<=0.8&&e!==null&&e<=50)return lo("PAG normale",["E/A ≤ 0,8 et E ≤ 0,5 m/s (HTP probablement précapillaire)"]);
- if(ea>=2){const r=eRed();return r===true?hi("PAG élevée",["E/A ≥ 2 et e’ réduit (HTP probablement postcapillaire)"]):r===false?ind("Indéterminée",["E/A ≥ 2 mais e’ non réduit"],"Valide seulement si e’ est réduit."):ind("e’ requis",[],"Renseignez e’ (E/A ≥ 2).")}
+ if(ea<=0.8&&e!==null&&e<=50)return lo("POG normale",["E/A ≤ 0,8 et E ≤ 0,5 m/s (HTP probablement précapillaire)"]);
+ if(ea>=2){const r=eRed();return r===true?hi("POG élevée",["E/A ≥ 2 et e’ réduit (HTP probablement postcapillaire)"]):r===false?ind("Indéterminée",["E/A ≥ 2 mais e’ non réduit"],"Valide seulement si e’ est réduit."):ind("e’ requis",[],"Renseignez e’ (E/A ≥ 2).")}
  if(ea<=0.8&&e===null)return ind("Onde E requise","","E/A ≤ 0,8 : la valeur de E (seuil 0,5 m/s) est nécessaire.");
  const st=[ea<=0.8?"E/A ≤ 0,8 et E > 0,5 m/s":"E/A entre 0,8 et 2",];const l=v("lars"),h=v("eel");
- if(l!==null)return l>18?lo("PAG normale",[...st,"LARS > 18 %"]):hi("PAG élevée",[...st,"LARS ≤ 18 %"]);
+ if(l!==null)return l>18?lo("POG normale",[...st,"LARS > 18 %"]):hi("POG élevée",[...st,"LARS ≤ 18 %"]);
  if(h===null)return ind("Indéterminée",st,"Renseignez LARS ou E/e’ latéral.");
- return h<8?lo("PAG normale",[...st,"LARS absent ; E/e’ latéral < 8"]):h>13?hi("PAG élevée",[...st,"LARS absent ; E/e’ latéral > 13"]):ind("Indéterminée",[...st,"E/e’ latéral entre 8 et 13"])},
+ return h<8?lo("POG normale",[...st,"LARS absent ; E/e’ latéral < 8"]):h>13?hi("POG élevée",[...st,"LARS absent ; E/e’ latéral > 13"]):ind("Indéterminée",[...st,"E/e’ latéral entre 8 et 13"])},
 mac(){const ea=v("ea"),i=v("ivrt");if(ea===null)return null;
- if(ea<0.8)return lo("PAG normale",["E/A < 0,8"]);if(ea>1.8)return hi("PAG élevée",["E/A > 1,8"]);
+ if(ea<0.8)return lo("POG normale",["E/A < 0,8"]);if(ea>1.8)return hi("POG élevée",["E/A > 1,8"]);
  if(i===null)return ind("IVRT requis",["E/A entre 0,8 et 1,8"],"Renseignez l’IVRT (seuil 80 ms).");
- return i>=80?lo("PAG normale",["E/A 0,8–1,8","IVRT ≥ 80 ms"]):hi("PAG élevée",["E/A 0,8–1,8","IVRT < 80 ms"])},
+ return i>=80?lo("POG normale",["E/A 0,8–1,8","IVRT ≥ 80 ms"]):hi("POG élevée",["E/A 0,8–1,8","IVRT < 80 ms"])},
 ms(){const c=[lt("ivrt",60),gt("apk",1.5),lt("rt",4.2)];return crit(c,"IVRT < 60 ms, A mitral > 1,5 m/s, IVRT/TE-e’ < 4,2","Seuils des recommandations ASE/EACVI 2016 : l’ASE 2025 n’en propose pas pour la sténose mitrale (estimation semi-quantitative). ")},
 mr(){const c=[gt("ara",30),lt("rt",5.6),lt("ivrt",60),ck("fevgalt")?gt("eem",14):null];return crit(c,"Ar – A > 30 ms, IVRT/TE-e’ < 5,6, IVRT < 60 ms (ASE/EACVI 2016), E/e’ moyen > 14 seulement si FEVG altérée","E/e’ n’est utilisable qu’en cas de FEVG altérée. ")},
 chm(){const w=v("shv"),r=v("rap"),lap=w!==null&&r!==null?4*w*w+r:null,c=[any([ge("tr",2.8),ge("pasp",35)]),gt("shv",1.7)],k=cnt(c);if(k.p+k.n==0)return null;
- const st=["Marqueurs : IT ≥ 2,8 m/s ou PAPS ≥ 35 mmHg ; vitesse du shunt interauriculaire > 1,7 m/s (après TEER)"];if(lap!==null)st.push(`PAG estimée = 4V² + POD = ${lap.toFixed(1).replace(".",",")} mmHg`);
- return O("warn","Après chirurgie mitrale / TEER – estimation de la PAG",`${k.p} marqueur(s) en faveur d’une PAG élevée sur ${k.p+k.n} évalué(s)`,st,"Les algorithmes standard ne s’appliquent pas (réparation, remplacement ou TEER mitral). Les recommandations ASE 2025 indiquent que les intervalles de temps et les pressions pulmonaires peuvent aider ; après TEER, le shunt interauriculaire permet d’estimer la PAG. Aucune règle de décision n’est validée : interpréter avec le contexte clinique.")},
+ const st=["Marqueurs : IT ≥ 2,8 m/s ou PAPS ≥ 35 mmHg ; vitesse du shunt interauriculaire > 1,7 m/s (après TEER)"];if(lap!==null)st.push(`POG estimée = 4V² + POD = ${lap.toFixed(1).replace(".",",")} mmHg`);
+ return O("warn","Après chirurgie mitrale / TEER – estimation de la POG",`${k.p} marqueur(s) en faveur d’une POG élevée sur ${k.p+k.n} évalué(s)`,st,"Les algorithmes standard ne s’appliquent pas (réparation, remplacement ou TEER mitral). Les recommandations ASE 2025 indiquent que les intervalles de temps et les pressions pulmonaires peuvent aider ; après TEER, le shunt interauriculaire permet d’estimer la POG. Aucune règle de décision n’est validée : interpréter avec le contexte clinique.")},
 cp(){const ea=v("ea"),a=yn("ivc"),b=yn("sep"),m=v("es"),l=v("el"),h=v("hv"),sv=yn("svc"),st=[];
  if(ea===null&&a===null)return null;
  if(ea===null||a===null)return O("warn","Données requises","",[],"Renseignez E/A et l’état de la VCI (point d’entrée de l’algorithme).");
@@ -250,7 +250,7 @@ rcm(){return mk("Cardiomyopathie restrictive – indicateurs de pressions de rem
 hcm(){const c=[gt("eem",14),ge("ara",30),gt("tr",2.8),gt("lavi",34)],s=cnt(c),k=s.p+s.n;if(!k)return null;
  const st=["Indicateurs (tableau 7) : E/e’ moyen > 14, Ar – A ≥ 30 ms, IT > 2,8 m/s, LAVi > 34 mL/m²",`${s.p} positif(s) sur ${k} évalué(s)`],x="Règle de décision non précisée par l’ASE 2025 : règle de la majorité (> 50 % des indicateurs disponibles) reprise des recommandations ASE/EACVI 2016.";
  if(k<2)return O("warn","Données insuffisantes","",st,"Renseignez au moins 2 indicateurs. "+x);
- return s.p*2>k?O("bad","PAG élevée probable",`${s.p} indicateur(s) positif(s) sur ${k}`,[...st,"> 50 % positifs"],x):s.p*2<k?O("ok","PAG probablement normale",`${s.p} indicateur(s) positif(s) sur ${k}`,[...st,"< 50 % positifs"],x):O("warn","Indéterminée","50 % des indicateurs positifs",st,"Complétez les indicateurs manquants. "+x)}};
+ return s.p*2>k?O("bad","POG élevée probable",`${s.p} indicateur(s) positif(s) sur ${k}`,[...st,"> 50 % positifs"],x):s.p*2<k?O("ok","POG probablement normale",`${s.p} indicateur(s) positif(s) sur ${k}`,[...st,"< 50 % positifs"],x):O("warn","Indéterminée","50 % des indicateurs positifs",st,"Complétez les indicateurs manquants. "+x)}};
 function mk(t,c,txt,x){const s=cnt(c);if(s.p+s.n==0)return null;
  return O("warn",t,`${s.p} marqueur(s) en faveur de pressions de remplissage élevées sur ${s.p+s.n} évalué(s)`,[`Marqueurs : ${txt}`],x)}
 function crit(c,txt,src=""){const s=cnt(c);if(s.p+s.n==0)return null;const st=[`Critères : ${txt}`,`${s.p} positif(s) sur ${s.p+s.n} évalué(s)`];
@@ -274,7 +274,7 @@ run.ase=function(){const o=_ase();if(!o)return o;
  else if(dd!=="présente"&&/^Grade I{1,3}$/.test(o.t)){dd="présente";tx="grade établi par l’algorithme (Figure 3)"}
  const mk4=`${bb()?"E/e’ latéral > 13":"E/e’ moyen > 14"}, LARS ≤ 18 %, E/A ≤ 0,8 ou ≥ 2, LAVi > 34`;
  o.dd=dd;o.ddt=dd==="indéterminée"?`Dysfonction diastolique (Figure 2) : <b>non évaluable</b> — ${ered===null?"renseignez e’":"marqueurs insuffisants"} (${mk4})`:`Dysfonction diastolique (Figure 2) : <b>${dd}</b> — ${tx}`+(/Figure 3/.test(tx)?"":` (${p} positif(s) sur 4 : ${mk4})`);
- const aa=v("ara");if(aa!==null&&aa>30&&!/^Grade I{2,3}$|^PAG augmentée$/.test(o.t))o.x=(o.x?o.x+" ":"")+"Ar – A > 30 ms : en faveur d’une pression télédiastolique du VG élevée (LVEDP), qui peut coexister avec une PAG moyenne normale.";
+ const aa=v("ara");if(aa!==null&&aa>30&&!/^Grade I{2,3}$|^POG augmentée$/.test(o.t))o.x=(o.x?o.x+" ":"")+"Ar – A > 30 ms : en faveur d’une pression télédiastolique du VG élevée (LVEDP), qui peut coexister avec une POG moyenne normale.";
  return o};
 const eV=()=>$("e").parentElement.style.display!=="none"?v("e"):null;
 const AUTO={em:()=>{const a=v("es"),b=v("el");return a!==null&&b!==null?(a+b)/2:null},
@@ -292,14 +292,14 @@ function dx0(a,o){const nd={fn:"fonction diastolique indéterminée (données in
  let fn=null,lap="indéterminée";
  if(t==="Fonction diastolique normale")fn="fonction diastolique normale";
  else if(/^Grade I{1,3}$/.test(t))fn="dysfonction diastolique de "+t.replace("Grade","grade");
- else if(t==="PAG augmentée")fn="dysfonction diastolique de grade II ou III";
+ else if(t==="POG augmentée")fn="dysfonction diastolique de grade II ou III";
  else if(/^Indéterminé/.test(t))fn="fonction diastolique indéterminée";
- if(t==="PAG élevée probable")lap="probablement élevée";else if(/PAG élevée|PAG ≥ 15|PAG augmentée|^Grade I{2,3}$/.test(t))lap="élevée";
- else if(/PAG normale|PAG < 15|^Fonction diastolique normale$|^Grade I$/.test(t))lap="normale";
- else if(t==="PAG probablement normale")lap="probablement normale";
+ if(t==="POG élevée probable")lap="probablement élevée";else if(/POG élevée|POG ≥ 15|POG augmentée|^Grade I{2,3}$/.test(t))lap="élevée";
+ else if(/POG normale|POG < 15|^Fonction diastolique normale$|^Grade I$/.test(t))lap="normale";
+ else if(t==="POG probablement normale")lap="probablement normale";
  else if(t==="Pression de remplissage élevée probable")lap="probablement élevée";
  else if(t==="Pas de critère de pression élevée")lap="pas d’argument pour une élévation";
- if(a==="ase"&&o.dd&&!/^Grade|^PAG augmentée$/.test(t)){if(o.dd==="présente")fn="dysfonction diastolique présente (non gradée)";else if(o.dd==="absente"&&fn!=="fonction diastolique normale")fn="pas de dysfonction diastolique"}
+ if(a==="ase"&&o.dd&&!/^Grade|^POG augmentée$/.test(t)){if(o.dd==="présente")fn="dysfonction diastolique présente (non gradée)";else if(o.dd==="absente"&&fn!=="fonction diastolique normale")fn="pas de dysfonction diastolique"}
  return{fn,lap}}
 function dx(a,o){const r=dx0(a,o),l=r.lap||"";r.hl=/élevée/.test(l)?"h":/normale|pas d’argument/.test(l)?"l":null;return r}
 function mesures(){const vis=e=>{let p=e;while(p&&p!==document.body){if(p.style&&p.style.display==="none")return false;p=p.parentElement}return true},out=[];
@@ -332,7 +332,7 @@ function upd(){document.querySelectorAll(".chip").forEach(l=>l.classList.toggle(
  $("fh").innerHTML='Seuls les champs utilisés par l’algorithme sont affichés ; aucun n’est obligatoire — <span class="leg"></span>valeur anormale';
  auto();$("tr").disabled=ck("itna");if(ck("itna"))$("tr").value="";markAb(r);showCalc(r);
  const out=r.map(a=>{let o=run[a]();if(o&&ck("itna")&&["ase","fa","htx","hcm"].includes(a))o={...o,st:[...o.st,"IT non mesurable sans signe d’HTP → vitesse IT considérée < 2,8 m/s (convention locale, hors ASE)"]};return{a,o}});
- if(!SUPPMAN){const need=out.some(x=>x.o&&x.o.t==="Indéterminé"&&x.o.s==="Marqueurs de PAG manquants")||[...document.querySelectorAll("#supp input")].some(i=>i.value!=="");if($("suppd").open!==need){SUPPAUTO=true;$("suppd").open=need}}
+ if(!SUPPMAN){const need=out.some(x=>x.o&&x.o.t==="Indéterminé"&&x.o.s==="Marqueurs de POG manquants")||[...document.querySelectorAll("#supp input")].some(i=>i.value!=="");if($("suppd").open!==need){SUPPAUTO=true;$("suppd").open=need}}
  LAST={r,out};const hl=out.map(x=>dx(x.a,x.o).hl),div=hl.includes("h")&&hl.includes("l");
  $("res").innerHTML=(div?`<div class="w" style="margin:0 0 12px"><b>Résultats divergents</b> selon les contextes cochés : à interpréter avec le contexte clinique (voir chaque carte).</div>`:"")+`<div class="rgrid">`+out.map(({a,o})=>o?`<div class="rc ${o.cls}"><div class="hint">${ALG[a]}</div><div class="big">${o.t}</div>`+(o.s?`<div>${o.s}</div>`:"")+(o.ddt?`<div class="dd">${o.ddt}</div>`:"")+(o.x?`<div class="w">${o.x}</div>`:"")+(o.st.length?`<div class="hint" style="margin-top:8px">Cheminement :</div><ol>${o.st.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+`</div>`:`<div class="rc"><div class="hint">${ALG[a]}</div><div class="hint">Saisissez les données.</div></div>`).join("")+`</div>`;
  sm([...out.filter(x=>x.o).map(x=>({a:x.a,cls:x.o.cls,t:x.o.t,s:/^Grade/.test(x.o.t)?x.o.s:""})),...(div?[{a:"",cls:"warn",t:"⚠ Résultats divergents"}]:[])]);
