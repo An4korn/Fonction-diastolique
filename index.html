@@ -124,7 +124,7 @@ button,.chip,summary{touch-action:manipulation}
 <p class="disc"><b>Statistiques d’usage :</b> la page utilise GoatCounter, un compteur anonyme sans cookie, qui enregistre uniquement le nombre de visites et de copies du compte rendu. Aucune valeur saisie, aucune donnée patient n’est transmise : tous les calculs se font dans votre navigateur.</p>
 </details>
 <details><summary>Historique des versions</summary><div class="disc">
-<b>V4.2</b> — Import des mesures par copier-coller (ViewPoint / EchoPAC, libellés anglais et français, conversion des unités, aperçu avant remplissage, contrôle des E/e’ calculés par l’appareil) ; Nouvelle mise en page (mesures principales et encadré « Données calculées » : e’ moyen et E/e’ calculés, non saisissables, valeurs altérées signalées) ; onde E et onde L en m/s ; e’ moyen pris en compte pour l’e’ réduit ; PAPS prioritaire sur la vitesse IT ; Ar – A parmi les méthodes de secours ; e’ et E/e’ latéraux seuls en cas de BBG / stimulation / CRT ; CMH : règle de la majorité ; constriction / restriction alignée sur la Figure 7 (pas de mouvement septal → restrictive ; e’ médial < 6 cm/s → restrictive, sans étape suivante) ; mesures incluses dans le compte rendu ; corrections (retour à la ligne du compte rendu, champ E absent de l’algorithme général).<br>
+<b>V4.2</b> — Import des mesures par copier-coller (ViewPoint / EchoPAC, « IT non mesurable » coché si ni vitesse IT ni PAPS, libellés anglais et français, conversion des unités, aperçu avant remplissage, contrôle des E/e’ calculés par l’appareil) ; Nouvelle mise en page (mesures principales et encadré « Données calculées » : e’ moyen et E/e’ calculés, non saisissables, valeurs altérées signalées) ; onde E et onde L en m/s ; e’ moyen pris en compte pour l’e’ réduit ; PAPS prioritaire sur la vitesse IT ; Ar – A parmi les méthodes de secours ; e’ et E/e’ latéraux seuls en cas de BBG / stimulation / CRT ; CMH : règle de la majorité ; constriction / restriction alignée sur la Figure 7 (pas de mouvement septal → restrictive ; e’ médial < 6 cm/s → restrictive, sans étape suivante) ; mesures incluses dans le compte rendu ; corrections (retour à la ligne du compte rendu, champ E absent de l’algorithme général).<br>
 <b>V4.1</b> — Compteur de visites anonyme (GoatCounter) et comptage des copies du compte rendu.<br>
 <b>V4.0</b> — Dysfonction diastolique selon la Figure 2 ; paramètres supplémentaires (PR télédiastolique, PA diastolique, onde L, Valsalva) ; signalement des résultats divergents ; contexte « postopératoire immédiat » retiré (hors ASE).<br>
 <b>V3.6 à V3.8</b> — Un résultat par algorithme si plusieurs contextes ; bouton « Copier le compte rendu » (type de fonction diastolique et pression dans l’OG).<br>
@@ -375,6 +375,8 @@ const IMP=[
  ["ivrt",["IVRT","TRIV","Temps de relaxation isovolum[ée]trique"],"ms_t"],
  ["pvs_m",["Vmax S (?:Veine Pulm(?:onaire)?|V\\.? ?Pulm\\.?|VP)","(?:PV|P ?Vein|Pulm(?:onary)? Vein) S (?:Vel(?:ocity)?|Vmax|Wave)","Onde S (?:VP|veine pulm(?:onaire)?)"],"ms"],
  ["pvd_m",["Vmax D (?:Veine Pulm(?:onaire)?|V\\.? ?Pulm\\.?|VP)","(?:PV|P ?Vein|Pulm(?:onary)? Vein) D (?:Vel(?:ocity)?|Vmax|Wave)","Onde D (?:VP|veine pulm(?:onaire)?)"],"ms"],
+ ["ard_m",["Dur(?:[ée]e)? A(?:r)? (?:Veine Pulm(?:onaire)?|V\\.? ?Pulm\\.?|VP)","(?:PV|P ?Vein|Pulm(?:onary)? Vein) Ar? Dur(?:ation)?","Ar Dur(?:ation)?"],"ms_t"],
+ ["mad_m",["Dur(?:[ée]e)? A(?: VM| mitrale)","MV A Dur(?:ation)?"],"ms_t"],
  ["sd",["PV S\\s*/\\s*D(?: Ratio)?","P ?Vein S\\s*/\\s*D(?: Ratio)?","Pulm(?:onary)? Vein S\\s*/\\s*D","VP S\\s*/\\s*D","Rapport S\\s*/\\s*D"],"x"],
  ["lars",["LASr","LA ?S[- ]?r","LA Strain (?:Res(?:ervoir)?|R)","LA reservoir strain","LARS","Strain (?:de l'|d')?OG(?: en)? (?:phase )?r[ée]servoir","D[ée]f(?:ormation)? (?:de l')?OG (?:phase )?r[ée]servoir"],"pct"],
  ["ara",["(?:PV )?Ar ?(?:Dur(?:ation)?)? ?- ?(?:MV )?A ?(?:Dur(?:ation)?)?","Ar-A","Ar - A"],"ms_t"],
@@ -386,7 +388,7 @@ const IMP=[
 ];
 const LBL={es:"e’ septal",el:"e’ latéral",e:"Onde E",apk:"Vitesse A mitrale",ea:"E/A",dt:"TD onde E",tr:"Vitesse IT",pasp:"PAPS",rap:"POD",lavi:"LAVi",ivrt:"IVRT",sd:"VP S/D",lars:"LARS",ara:"Ar – A",bmi:"IMC",pr:"PR télédiastolique",pad:"PA diastolique",lw:"Onde L",age:"Âge",ees_m:"E/e’ septal (machine)",eel_m:"E/e’ latéral (machine)",eem_m:"E/e’ moyen (machine)",em_m:"e’ moyen (machine)"};
 const UO={cms:"cm/s",ms:"m/s",ms_t:"ms",pct:"%",x:"",age:"ans"},UF={pasp:"mmHg",rap:"mmHg",pad:"mmHg",lavi:"mL/m²",bmi:"kg/m²"};
-function impNorm(t){return t.replace(/ | | /g," ").replace(/[’´`‘′ʹ]/g,"'").replace(/[–—−]/g,"-").replace(/[ \t]+/g," ")}
+function impNorm(t){return t.replace(/[￼﻿​-‍]/g,"").replace(/ | | /g," ").replace(/[’´`‘′ʹ]/g,"'").replace(/[–—−]/g,"-").replace(/[ \t]+/g," ")}
 function impConv(k,ty,x,u){u=(u||"").toLowerCase();
  if(ty==="cms"){if(u==="m/s"||(!u&&x<1))return x*100;if(u==="mm/s")return x/10;return x}
  if(ty==="ms"){if(u==="cm/s"||(!u&&x>6))return x/100;if(u==="mm/s")return x/1000;return x}
@@ -405,25 +407,27 @@ function impParse(txt){const t=impNorm(txt),found={},used=[];
   let y=impConv(k,ty,x,c.u);y=Math.round(y*1000)/1000;
   found[k]={lab:c.lab.trim(),raw:c.raw+(c.u?" "+c.u:""),val:y,ty,n:cands.length,full:c.full}}
  if(!found.sd&&found.pvs_m&&found.pvd_m&&found.pvd_m.val>0)found.sd={lab:`calculé : S / D (${fmt(found.pvs_m.val)} / ${fmt(found.pvd_m.val)} m/s)`,raw:"",val:Math.round(found.pvs_m.val/found.pvd_m.val*100)/100,ty:"x",n:1,calc:1};
- delete found.pvs_m;delete found.pvd_m;
+ if(!found.ara&&found.ard_m&&found.mad_m)found.ara={lab:`calculé : Ar – A (${fmt(found.ard_m.val)} – ${fmt(found.mad_m.val)} ms)`,raw:"",val:Math.round(found.ard_m.val-found.mad_m.val),ty:"ms_t",n:1,calc:1};
+ IMPNOTE=found.ard_m&&!found.mad_m&&!found.ara?`Durée de l’onde Ar des veines pulmonaires trouvée (${fmt(found.ard_m.val)} ms) mais pas la durée de l’onde A mitrale : Ar – A non calculable.`:"";
+ delete found.pvs_m;delete found.pvd_m;delete found.ard_m;delete found.mad_m;
  if(!found.ea&&found.e&&found.apk&&found.apk.val>0)found.ea={lab:"calculé : E / A",raw:"",val:Math.round(found.e.val/found.apk.val*100)/100,ty:"x",n:1,calc:1};
  return found}
 const fmt=x=>String(x).replace(".",",");
-let IMPF=null;
+let IMPF=null,IMPNOTE="";
 function impShow(f){IMPF=f;const box=$("impr"),ok=$("impok");
  if(!f){box.innerHTML="";ok.disabled=true;return}
  const ks=Object.keys(f).filter(k=>!/_m$/.test(k)),cs=Object.keys(f).filter(k=>/_m$/.test(k));
  if(!ks.length){box.innerHTML='<div class="w">Aucune mesure reconnue. Vérifiez que le texte contient les libellés et les valeurs (ex. « MV E’ Sept 11 cm/s »).</div>';ok.disabled=true;return}
- box.innerHTML='<table class="impt"><tr><th></th><th>Champ</th><th>Valeur</th><th>Texte reconnu</th></tr>'+ks.map(k=>`<tr><td><input type="checkbox" data-keep data-imp="${k}" checked></td><td>${LBL[k]}</td><td class="n">${fmt(f[k].val)} ${UF[k]||UO[f[k].ty]}</td><td><small>${f[k].calc?f[k].lab:esc((f[k].full||f[k].lab+" "+f[k].raw).replace(/\s+/g," ").trim())}${f[k].n>1?" · "+f[k].n+" valeurs trouvées, "+(/\b(?:BP|BIP|biplan|MOD|MdD)\b/i.test(f[k].lab+" "+f[k].raw+" "+(f[k].full||""))?"biplan retenu":"la première retenue"):""}</small></td></tr>`).join("")+'</table>'+(cs.length?'<div class="hint">Valeurs calculées par l’appareil (non importées, servent de contrôle) : '+cs.map(k=>LBL[k].replace(" (machine)","")+" "+fmt(f[k].val)).join(" · ")+'</div>':"")+'<div id="impchk"></div>';
+ box.innerHTML='<table class="impt"><tr><th></th><th>Champ</th><th>Valeur</th><th>Texte reconnu</th></tr>'+ks.map(k=>`<tr><td><input type="checkbox" data-keep data-imp="${k}" checked></td><td>${LBL[k]}</td><td class="n">${fmt(f[k].val)} ${UF[k]||UO[f[k].ty]}</td><td><small>${f[k].calc?f[k].lab:esc((f[k].full||f[k].lab+" "+f[k].raw).replace(/\s+/g," ").trim())}${f[k].n>1?" · "+f[k].n+" valeurs trouvées, "+(/\b(?:BP|BIP|biplan|MOD|MdD)\b/i.test(f[k].lab+" "+f[k].raw+" "+(f[k].full||""))?"biplan retenu":"la première retenue"):""}</small></td></tr>`).join("")+'</table>'+(cs.length?'<div class="hint">Valeurs calculées par l’appareil (non importées, servent de contrôle) : '+cs.map(k=>LBL[k].replace(" (machine)","")+" "+fmt(f[k].val)).join(" · ")+'</div>':"")+(IMPNOTE?'<div class="hint">'+IMPNOTE+'</div>':"")+'<div id="impchk"></div>';
  ok.disabled=false}
 function esc(x){return x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function impApply(){const f=IMPF;if(!f)return;
  if($("impclr").checked){document.querySelectorAll("#fields input:not([data-keep]),#supp input:not([data-keep])").forEach(i=>{i.type=="checkbox"?i.checked=false:i.value="";delete i.dataset.ex});document.querySelectorAll("#fields select").forEach(i=>i.value="")}
  const done=[];document.querySelectorAll("#impr input[data-imp]").forEach(c=>{if(!c.checked)return;const k=c.dataset.imp,el=$(k);if(!el)return;el.value=fmt(f[k].val);done.push(k)});
- if(done.includes("tr"))$("itna").checked=false;
+ let itn=false;if(done.includes("tr"))$("itna").checked=false;else if(!done.includes("pasp")){$("itna").checked=true;itn=true}
  upd();
  const chk=[["em_m","em",.1],["eem_m","eem",.1],["ees_m","ees",.1],["eel_m","eel",.1]].map(([m,c])=>{if(!f[m])return null;const a=f[m].val,b=v(c);if(b===null)return null;return Math.abs(a-b)>Math.max(.15*a,.3)?`${LBL[m].replace(" (machine)","")} : appareil ${fmt(a)}, outil ${fmt(Math.round(b*10)/10)}`:null}).filter(Boolean);
- const msg=`${done.length} champ(s) rempli(s). Vérifiez les valeurs avant d’utiliser le résultat.`+(chk.length?`<br><b>Écart avec les valeurs calculées par l’appareil</b> — ${chk.join(" ; ")}. Vérifiez e’ et E.`:"");
+ const msg=`${done.length} champ(s) rempli(s). Vérifiez les valeurs avant d’utiliser le résultat.`+(itn?"<br>Pas de vitesse IT ni de PAPS dans le texte collé : « IT non mesurable » a été coché (vitesse IT considérée < 2,8 m/s). Décochez-le s’il existe des signes d’HTP ou si l’IT a simplement été oubliée.":"")+(chk.length?`<br><b>Écart avec les valeurs calculées par l’appareil</b> — ${chk.join(" ; ")}. Vérifiez e’ et E.`:"");
  $("impt").value="";$("impr").innerHTML=`<div class="w">${msg}</div>`;IMPF=null;$("impok").disabled=true;
  $("fcore").scrollIntoView({behavior:"smooth",block:"start"})}
 $("impt").addEventListener("input",ev=>{ev.stopPropagation();const t=$("impt").value.trim();impShow(t?impParse(t):null)});
