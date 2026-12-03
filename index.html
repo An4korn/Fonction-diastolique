@@ -80,6 +80,12 @@ button{margin:4px 0}
 .rc.ok{border-color:var(--ok)}.rc.warn{border-color:var(--warn)}.rc.bad{border-color:var(--bad)}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 16px;margin:12px 0 4px;border:0;border-radius:12px;background:var(--ac);color:#12161c;font-size:17px;font-weight:700;box-shadow:0 2px 12px rgba(122,162,247,.4);cursor:pointer}
 .cta svg{width:22px;height:22px;flex:none}
+.acts{display:flex;gap:10px;align-items:stretch;margin:12px 0 4px}
+.acts .cta{flex:3;margin:0}
+.rst{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:15px 12px;border:2px solid var(--bad);border-radius:12px;background:transparent;color:var(--bad);font-size:16px;font-weight:700;cursor:pointer}
+.rst svg{width:20px;height:20px;flex:none}
+.rst:hover{background:var(--bb)}
+@media(max-width:420px){.acts .cta{font-size:15px;padding:13px 10px;gap:8px}.rst{font-size:14px;padding:13px 8px;gap:6px}}
 .mini{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 12px;margin:0;border:0;border-radius:8px;background:var(--ac);color:#12161c;font-weight:700;font-size:13px}
 .mini svg{width:16px;height:16px;flex:none}
 .cta.done,.mini.done{background:var(--ok)}
@@ -103,7 +109,7 @@ button,.chip,summary{touch-action:manipulation}
 
 <div class="card"><h2>2. Données échocardiographiques</h2>
 <details id="impd" class="imp"><summary>Importer les mesures (copier-coller depuis ViewPoint / EchoPAC)</summary>
-<div class="hint">Copiez la page de mesures ou le compte rendu ViewPoint, puis collez-le ici. Le texte est analysé uniquement dans ce navigateur : rien n’est envoyé ni enregistré.</div>
+<div class="hint">Copiez la page de mesures ou le compte rendu ViewPoint, puis collez-le ici. Le texte est analysé uniquement dans ce navigateur : rien n’est envoyé ni enregistré. L’âge, le LARS et la PAPS ne figurent pas dans l’export : saisissez-les après l’import.</div>
 <textarea id="impt" rows="5" placeholder="Collez ici les mesures ViewPoint (ex. « Vit E VM 0,99 m/s », « E' sept. VM 13 cm/s », « Vmax IT 2,54 m/s »…)" spellcheck="false"></textarea>
 <div id="impr"></div>
 <label class="c"><input type="checkbox" id="impclr" data-keep checked> Effacer les mesures déjà saisies avant l’import</label>
@@ -114,10 +120,9 @@ button,.chip,summary{touch-action:manipulation}
 <details><summary>Formules et seuils</summary><div class="hint">e’ moyen = (e’ septal + e’ latéral) / 2 ; E/e’ septal = E / e’ septal ; E/e’ latéral = E / e’ latéral ; E/e’ moyen = E / e’ moyen (définition ASE 2025). E et l’onde L sont saisis en m/s et convertis en cm/s pour les calculs (une valeur > 3 est considérée comme déjà en cm/s). Ces valeurs sont calculées automatiquement et affichées dans « Données calculées » (non saisissables).</div><div class="hint">Seuils d’e’ réduit selon l’âge (tableau 6) ; sans âge, seuils par défaut ≤ 6 / ≤ 7 / ≤ 6,5 cm/s.</div><div class="hint">Algorithme général (Figure 3) : E/e’ septal ≥ 15, latéral ≥ 13 ou moyen ≥ 14 ; PAPS ≥ 35 mmHg si la POD est estimable, sinon vitesse IT ≥ 2,8 m/s. Dysfonction diastolique (Figure 2) : E/e’ moyen > 14. En cas de BBG, stimulation VD ou CRT, seuls e’ latéral et E/e’ latéral sont utilisés.</div><div class="hint">Méthodes de secours si les marqueurs additionnels manquent : PR télédiastolique ≥ 2 m/s, PA diastolique ≥ 16 mmHg, onde L ≥ 0,5 m/s, Ar – A > 30 ms, baisse de E/A ≥ 50 % au Valsalva.</div></details></div>
 
 <div id="res"></div>
-<button type="button" class="cta" data-cp onclick="copyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Copier le compte rendu</button>
+<div class="acts"><button type="button" class="cta" data-cp onclick="copyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Copier le compte rendu</button><button type="button" class="rst" onclick="reset()" aria-label="Réinitialiser toutes les données"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Réinitialiser</button></div>
 <span id="cpmsg" role="status" aria-live="polite"></span>
 <details id="prev"><summary>Aperçu du compte rendu</summary><textarea id="rep" readonly rows="4" aria-label="Aperçu du compte rendu"></textarea></details>
-<button onclick="reset()">Réinitialiser</button>
 <p class="disc">Aide à l’interprétation à confronter au contexte clinique ; elle ne remplace pas le jugement du médecin.</p>
 <details><summary>Référence et limites d’utilisation</summary><p class="disc"><b>Référence :</b> Nagueh SF, Sanborn DY, Oh JK, et al. Recommendations for the Evaluation of Left Ventricular Diastolic Function by Echocardiography and for Heart Failure With Preserved Ejection Fraction Diagnosis: An Update From the American Society of Echocardiography. J Am Soc Echocardiogr 2025;38(7):537-569. doi:10.1016/j.echo.2025.03.011.</p>
 <p class="disc">Selon l’ASE 2025, ces recommandations ne s’appliquent pas chez l’enfant, la femme enceinte (grossesse normale) ni en peropératoire. LAVi à interpréter après exclusion d’une dilatation de l’OG liée au sport, à une anémie, à une FA ou un flutter, ou à une valvulopathie mitrale. L’indice de masse VG (> 95 g/m² chez la femme, > 115 g/m² chez l’homme) n’est pas pris en compte dans cet outil.</p>
@@ -427,8 +432,11 @@ function impApply(){const f=IMPF;if(!f)return;
  let itn=false;if(done.includes("tr"))$("itna").checked=false;else if(!done.includes("pasp")){$("itna").checked=true;itn=true}
  upd();
  const chk=[["em_m","em",.1],["eem_m","eem",.1],["ees_m","ees",.1],["eel_m","eel",.1]].map(([m,c])=>{if(!f[m])return null;const a=f[m].val,b=v(c);if(b===null)return null;return Math.abs(a-b)>Math.max(.15*a,.3)?`${LBL[m].replace(" (machine)","")} : appareil ${fmt(a)}, outil ${fmt(Math.round(b*10)/10)}`:null}).filter(Boolean);
- const msg=`${done.length} champ(s) rempli(s). Vérifiez les valeurs avant d’utiliser le résultat.`+(itn?"<br>Pas de vitesse IT ni de PAPS dans le texte collé : « IT non mesurable » a été coché (vitesse IT considérée < 2,8 m/s). Décochez-le s’il existe des signes d’HTP ou si l’IT a simplement été oubliée.":"")+(chk.length?`<br><b>Écart avec les valeurs calculées par l’appareil</b> — ${chk.join(" ; ")}. Vérifiez e’ et E.`:"");
- $("impt").value="";$("impr").innerHTML=`<div class="w">${msg}</div>`;IMPF=null;$("impok").disabled=true;
+ const msg=`${done.length} champ(s) rempli(s). Vérifiez les valeurs avant d’utiliser le résultat.`+(itn?"<br>Pas de vitesse IT dans le texte collé : « IT non mesurable » a été coché (vitesse IT considérée < 2,8 m/s). Décochez-le s’il existe des signes d’HTP ou si l’IT a simplement été oubliée.":"")+(chk.length?`<br><b>Écart avec les valeurs calculées par l’appareil</b> — ${chk.join(" ; ")}. Vérifiez e’ et E.`:"");
+ const vis=id=>{let e=$(id);while(e&&e!==document.body){if(e.style&&e.style.display==="none")return false;e=e.parentElement}return true};
+ const man=[["age","l’âge"],["lars","le LARS (strain de l’OG)"],["pasp","la PAPS"]].filter(([k])=>$(k)&&$(k).value===""&&vis(k)).map(x=>x[1]);
+ const msg2=msg+(man.length?`<br><b>À saisir à la main</b> (absent de l’export ViewPoint) : ${man.join(", ")}.`:"");
+ $("impt").value="";$("impr").innerHTML=`<div class="w">${msg2}</div>`;IMPF=null;$("impok").disabled=true;
  $("fcore").scrollIntoView({behavior:"smooth",block:"start"})}
 $("impt").addEventListener("input",ev=>{ev.stopPropagation();const t=$("impt").value.trim();impShow(t?impParse(t):null)});
 $("impr").addEventListener("input",ev=>ev.stopPropagation());$("impclr").addEventListener("input",ev=>ev.stopPropagation());
