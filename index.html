@@ -32,6 +32,15 @@ label.ab{color:var(--bad);font-weight:600}label.ab input{border:2px solid var(--
 .cv{display:flex;flex-direction:column;gap:2px;font-size:13.5px;padding:6px 8px;border:2px solid transparent;border-radius:8px}
 .cv.ab{border-color:var(--bad);background:var(--bb)}
 .cv.nu b{opacity:.45}
+.imp{margin:0 0 12px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;font-size:13.5px;color:var(--tx)}
+.imp summary{font-weight:600}
+#impt{width:100%;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
+.impt{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.impt td,.impt th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left;vertical-align:top}
+.impt th{font-weight:600;color:var(--mut);font-size:12px}
+.impt td.n{white-space:nowrap;font-weight:600}
+.impt small{color:var(--mut)}
+#impok:not([disabled]){background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
 .cvf{align-self:flex-start;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--bad);border-radius:5px;padding:1px 6px;margin-top:2px}
 .cv b{font-size:20px;line-height:1.2}.cv b small{font-size:12px;font-weight:400}
 #frest{margin-top:12px}
@@ -93,6 +102,13 @@ button,.chip,summary{touch-action:manipulation}
 <div class="sec">Algorithme appliqué</div><div class="hint" id="why"></div></div>
 
 <div class="card"><h2>2. Données échocardiographiques</h2>
+<details id="impd" class="imp"><summary>Importer les mesures (copier-coller depuis ViewPoint / EchoPAC)</summary>
+<div class="hint">Copiez la page de mesures ou le compte rendu ViewPoint, puis collez-le ici. Le texte est analysé uniquement dans ce navigateur : rien n’est envoyé ni enregistré.</div>
+<textarea id="impt" rows="5" placeholder="Collez ici les mesures ViewPoint (ex. « Vit E VM 0,99 m/s », « E' sept. VM 13 cm/s », « Vmax IT 2,54 m/s »…)" spellcheck="false"></textarea>
+<div id="impr"></div>
+<label class="c"><input type="checkbox" id="impclr" data-keep checked> Effacer les mesures déjà saisies avant l’import</label>
+<div><button type="button" id="impok" disabled>Remplir les champs</button> <button type="button" id="impx">Vider</button></div>
+</details>
 <div class="hint" id="fh"></div><div id="fields"><div class="core"><div class="g2 corein" id="fcore"></div><div id="calc" class="calcbox" aria-live="polite"></div></div><div class="g2" id="frest"></div></div>
 <details id="suppd" style="display:none"><summary>Paramètres supplémentaires (si les marqueurs usuels sont indisponibles)</summary><div class="g2" id="supp"></div></details>
 <details><summary>Formules et seuils</summary><div class="hint">e’ moyen = (e’ septal + e’ latéral) / 2 ; E/e’ septal = E / e’ septal ; E/e’ latéral = E / e’ latéral ; E/e’ moyen = E / e’ moyen (définition ASE 2025). E et l’onde L sont saisis en m/s et convertis en cm/s pour les calculs (une valeur > 3 est considérée comme déjà en cm/s). Ces valeurs sont calculées automatiquement et affichées dans « Données calculées » (non saisissables).</div><div class="hint">Seuils d’e’ réduit selon l’âge (tableau 6) ; sans âge, seuils par défaut ≤ 6 / ≤ 7 / ≤ 6,5 cm/s.</div><div class="hint">Algorithme général (Figure 3) : E/e’ septal ≥ 15, latéral ≥ 13 ou moyen ≥ 14 ; PAPS ≥ 35 mmHg si la POD est estimable, sinon vitesse IT ≥ 2,8 m/s. Dysfonction diastolique (Figure 2) : E/e’ moyen > 14. En cas de BBG, stimulation VD ou CRT, seuls e’ latéral et E/e’ latéral sont utilisés.</div><div class="hint">Méthodes de secours si les marqueurs additionnels manquent : PR télédiastolique ≥ 2 m/s, PA diastolique ≥ 16 mmHg, onde L ≥ 0,5 m/s, Ar – A > 30 ms, baisse de E/A ≥ 50 % au Valsalva.</div></details></div>
@@ -108,7 +124,7 @@ button,.chip,summary{touch-action:manipulation}
 <p class="disc"><b>Statistiques d’usage :</b> la page utilise GoatCounter, un compteur anonyme sans cookie, qui enregistre uniquement le nombre de visites et de copies du compte rendu. Aucune valeur saisie, aucune donnée patient n’est transmise : tous les calculs se font dans votre navigateur.</p>
 </details>
 <details><summary>Historique des versions</summary><div class="disc">
-<b>V4.2</b> — Nouvelle mise en page (mesures principales et encadré « Données calculées » : e’ moyen et E/e’ calculés, non saisissables, valeurs altérées signalées) ; onde E et onde L en m/s ; e’ moyen pris en compte pour l’e’ réduit ; PAPS prioritaire sur la vitesse IT ; Ar – A parmi les méthodes de secours ; e’ et E/e’ latéraux seuls en cas de BBG / stimulation / CRT ; CMH : règle de la majorité ; constriction / restriction alignée sur la Figure 7 (pas de mouvement septal → restrictive ; e’ médial < 6 cm/s → restrictive, sans étape suivante) ; mesures incluses dans le compte rendu ; corrections (retour à la ligne du compte rendu, champ E absent de l’algorithme général).<br>
+<b>V4.2</b> — Import des mesures par copier-coller (ViewPoint / EchoPAC, libellés anglais et français, conversion des unités, aperçu avant remplissage, contrôle des E/e’ calculés par l’appareil) ; Nouvelle mise en page (mesures principales et encadré « Données calculées » : e’ moyen et E/e’ calculés, non saisissables, valeurs altérées signalées) ; onde E et onde L en m/s ; e’ moyen pris en compte pour l’e’ réduit ; PAPS prioritaire sur la vitesse IT ; Ar – A parmi les méthodes de secours ; e’ et E/e’ latéraux seuls en cas de BBG / stimulation / CRT ; CMH : règle de la majorité ; constriction / restriction alignée sur la Figure 7 (pas de mouvement septal → restrictive ; e’ médial < 6 cm/s → restrictive, sans étape suivante) ; mesures incluses dans le compte rendu ; corrections (retour à la ligne du compte rendu, champ E absent de l’algorithme général).<br>
 <b>V4.1</b> — Compteur de visites anonyme (GoatCounter) et comptage des copies du compte rendu.<br>
 <b>V4.0</b> — Dysfonction diastolique selon la Figure 2 ; paramètres supplémentaires (PR télédiastolique, PA diastolique, onde L, Valsalva) ; signalement des résultats divergents ; contexte « postopératoire immédiat » retiré (hors ASE).<br>
 <b>V3.6 à V3.8</b> — Un résultat par algorithme si plusieurs contextes ; bouton « Copier le compte rendu » (type de fonction diastolique et pression dans l’OG).<br>
@@ -337,7 +353,84 @@ function upd(){document.querySelectorAll(".chip").forEach(l=>l.classList.toggle(
  $("res").innerHTML=(div?`<div class="w" style="margin:0 0 12px"><b>Résultats divergents</b> selon les contextes cochés : à interpréter avec le contexte clinique (voir chaque carte).</div>`:"")+`<div class="rgrid">`+out.map(({a,o})=>o?`<div class="rc ${o.cls}"><div class="hint">${ALG[a]}</div><div class="big">${o.t}</div>`+(o.s?`<div>${o.s}</div>`:"")+(o.ddt?`<div class="dd">${o.ddt}</div>`:"")+(o.x?`<div class="w">${o.x}</div>`:"")+(o.st.length?`<div class="hint" style="margin-top:8px">Cheminement :</div><ol>${o.st.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+`</div>`:`<div class="rc"><div class="hint">${ALG[a]}</div><div class="hint">Saisissez les données.</div></div>`).join("")+`</div>`;
  sm([...out.filter(x=>x.o).map(x=>({a:x.a,cls:x.o.cls,t:x.o.t,s:/^Grade/.test(x.o.t)?x.o.s:""})),...(div?[{a:"",cls:"warn",t:"⚠ Résultats divergents"}]:[])]);
  $("rep").value=reportText()}
-function reset(){document.querySelectorAll("input").forEach(i=>{i.type=="checkbox"?i.checked=false:i.value="";delete i.dataset.ex});document.querySelectorAll("#fields select").forEach(i=>i.value="");SUPPMAN=false;SUPPAUTO=true;$("suppd").open=false;upd()}
+
+/* ===== Import copier-coller (ViewPoint / EchoPAC) ===== */
+const NUM="(-?\\d+(?:[.,]\\d+)?)",UNIT="(cm\\/s|mm\\/s|m\\/s|msec|ms|mmhg|%|ml\\/m²|ml\\/m2|ml|cm\\/m²|cm|kg\\/m²|kg\\/m2|ans|years|yrs|s)";
+/* [champ, motifs (regex), type d'unité] — les motifs les plus spécifiques d'abord */
+const IMP=[
+ ["ees_m",["MV E\\s*/\\s*E' ?Sept(?:al)?","E\\s*/\\s*E' ?sept\\.","E\\s*/\\s*E' ?sept(?:al)?","E\\s*/\\s*e' septal"],"x"],
+ ["eel_m",["MV E\\s*/\\s*E' ?Lat(?:eral|éral)?","E\\s*/\\s*E' ?lat\\.","E\\s*/\\s*E' ?lat(?:eral|éral)?"],"x"],
+ ["eem_m",["MV E\\s*/\\s*E' ?(?:Avg|Average|Mean|Moy(?:en)?)","E\\s*/\\s*E' ?(?:avg|average|mean|moy(?:en|\\.)?)","Average E\\s*/\\s*E'"],"x"],
+ ["em_m",["MV E' ?(?:Avg|Average|Mean|Moy(?:en)?)","(?<!/\\s?)E' ?(?:avg|average|mean|moy(?:en|\\.)?)"],"cms"],
+ ["es",["MV E' ?Sept(?:al)?","(?<!/\\s?)E' ?Sept(?:al)?\\.?","(?<!/\\s?)e' ?septal","Sep(?:tal)? E'","LV E'\\s?\\(s\\)","(?<!/\\s?)E' ?m[ée]d(?:ial)?"],"cms"],
+ ["el",["MV E' ?Lat(?:eral|éral)?","(?<!/\\s?)E' ?Lat(?:eral|éral)?\\.?","Lat(?:eral)? E'","LV E'\\s?\\(l\\)"],"cms"],
+ ["ea",["MV E\\s*/\\s*A(?: Ratio)?","(?<![\\w'])E\\s*/\\s*A(?: ratio)?(?!')","Rapport E\\s*/\\s*A"],"x"],
+ ["e",["MV (?:Peak )?E Vel(?:ocity)?\\.?","MV E Wave","(?<![\\w/])E Vel(?:ocity)?","Vit(?:esse|\\.)? (?:max )?E(?: VM| mitrale)?(?![\\w'/])","(?<!TD |DT )Onde E(?: mitrale)?(?![\\w'/])","Peak E(?![\\w'])"],"ms"],
+ ["apk",["MV (?:Peak )?A Vel(?:ocity)?\\.?","MV A Wave","(?<![\\w/])A Vel(?:ocity)?","Vit(?:esse|\\.)? (?:max )?A(?: VM| mitrale)?(?![\\w'/])","Onde A(?: mitrale)?(?![\\w'/])"],"ms"],
+ ["dt",["MV Dec\\.? ?T(?:ime)?","Td[ée]c\\.?","MV DecT","Dec(?:eleration)?\\.? Time","Temps de d[ée]c[ée]l[ée]ration","(?<![\\w])(?:TD|DT)(?: onde E| E)?(?![\\w/])"],"ms_t"],
+ ["tr",["TR Vmax","TR (?:Peak|Max) Vel(?:ocity)?","TR Vel(?:ocity)?","Vmax IT","IT Vmax","V(?:it(?:esse)?)?\\.? ?max(?:imale)? (?:de l'|d')?IT","Vitesse IT"],"ms"],
+ ["pasp",["RVSP","PSVD","PASP","sPAP","PAPS","PAP syst(?:olique)?","Pression art[ée]rielle pulmonaire systolique"],"x"],
+ ["rap",["RAP","POD(?: estim[ée]e)?","RA Pressure","Pression OD"],"x"],
+ ["lavi",["LA ?ESV (?:Index|i)","(?:VTS|Vol|V|VOG)\\.? ?ind\\.? ?OG","(?:VTS|Vol\\.?|V) ?OG ?ind(?:ex[ée]?)?\\.?","VOGind","LAESVi","LAVi?(?: ?Index)?","LA Vol(?:ume)?\\.? ?(?:Index|i)","LA Vol(?:ume)?\\.? (?:A-L|MOD|BP|biplan)[^\\d\\n]{0,15}(?:Index|i)","VOG ?(?:index[ée]?|i)","Vol(?:ume)? OG index[ée]?","Volume de l'OG index[ée]"],"x"],
+ ["ivrt",["IVRT","TRIV","Temps de relaxation isovolum[ée]trique"],"ms_t"],
+ ["pvs_m",["Vmax S (?:Veine Pulm(?:onaire)?|V\\.? ?Pulm\\.?|VP)","(?:PV|P ?Vein|Pulm(?:onary)? Vein) S (?:Vel(?:ocity)?|Vmax|Wave)","Onde S (?:VP|veine pulm(?:onaire)?)"],"ms"],
+ ["pvd_m",["Vmax D (?:Veine Pulm(?:onaire)?|V\\.? ?Pulm\\.?|VP)","(?:PV|P ?Vein|Pulm(?:onary)? Vein) D (?:Vel(?:ocity)?|Vmax|Wave)","Onde D (?:VP|veine pulm(?:onaire)?)"],"ms"],
+ ["sd",["PV S\\s*/\\s*D(?: Ratio)?","P ?Vein S\\s*/\\s*D(?: Ratio)?","Pulm(?:onary)? Vein S\\s*/\\s*D","VP S\\s*/\\s*D","Rapport S\\s*/\\s*D"],"x"],
+ ["lars",["LASr","LA ?S[- ]?r","LA Strain (?:Res(?:ervoir)?|R)","LA reservoir strain","LARS","Strain (?:de l'|d')?OG(?: en)? (?:phase )?r[ée]servoir","D[ée]f(?:ormation)? (?:de l')?OG (?:phase )?r[ée]servoir"],"pct"],
+ ["ara",["(?:PV )?Ar ?(?:Dur(?:ation)?)? ?- ?(?:MV )?A ?(?:Dur(?:ation)?)?","Ar-A","Ar - A"],"ms_t"],
+ ["bmi",["BMI","IMC"],"x"],
+ ["pr",["PR (?:End[- ]?Diast(?:olic)?|ED|Tél[ée]diast(?:olique)?) Vel(?:ocity)?","PR end[- ]diastolic velocity","Vitesse t[ée]l[ée]diastolique (?:de l')?IP"],"ms"],
+ ["pad",["PADP","PA ?Diast(?:olic)? (?:Pressure|P)","PAPd","PAP diast(?:olique)?"],"x"],
+ ["lw",["(?:MV )?L[- ]?Wave(?: Vel(?:ocity)?)?","Onde L(?: mitrale)?"],"ms"],
+ ["age",["(?:Patient )?Age","[ÂA]ge"],"age"]
+];
+const LBL={es:"e’ septal",el:"e’ latéral",e:"Onde E",apk:"Vitesse A mitrale",ea:"E/A",dt:"TD onde E",tr:"Vitesse IT",pasp:"PAPS",rap:"POD",lavi:"LAVi",ivrt:"IVRT",sd:"VP S/D",lars:"LARS",ara:"Ar – A",bmi:"IMC",pr:"PR télédiastolique",pad:"PA diastolique",lw:"Onde L",age:"Âge",ees_m:"E/e’ septal (machine)",eel_m:"E/e’ latéral (machine)",eem_m:"E/e’ moyen (machine)",em_m:"e’ moyen (machine)"};
+const UO={cms:"cm/s",ms:"m/s",ms_t:"ms",pct:"%",x:"",age:"ans"},UF={pasp:"mmHg",rap:"mmHg",pad:"mmHg",lavi:"mL/m²",bmi:"kg/m²"};
+function impNorm(t){return t.replace(/ | | /g," ").replace(/[’´`‘′ʹ]/g,"'").replace(/[–—−]/g,"-").replace(/[ \t]+/g," ")}
+function impConv(k,ty,x,u){u=(u||"").toLowerCase();
+ if(ty==="cms"){if(u==="m/s"||(!u&&x<1))return x*100;if(u==="mm/s")return x/10;return x}
+ if(ty==="ms"){if(u==="cm/s"||(!u&&x>6))return x/100;if(u==="mm/s")return x/1000;return x}
+ if(ty==="ms_t"){if(u==="s"||(!u&&x<1&&k!=="ara"))return x*1000;return x}
+ if(ty==="pct")return Math.abs(x);
+ return x}
+function impParse(txt){const t=impNorm(txt),found={},used=[];
+ for(const[k,pats,ty] of IMP){
+  const cands=[];
+  for(const p of pats){const re=new RegExp("(?<![\\w])("+p+")\\.?(?:[ \\t]?(?:VM|VT))?(?![\\w'/])[ \\t]*(?:\\([^)\\n]{0,25}\\))?\\s*[:=]?\\s*"+NUM+"(?![\\d])(?:\\s*"+UNIT+"(?![\\w/²]))?","gi");let m;
+   while((m=re.exec(t))){const a=m.index,b=a+m[0].length;if(k==="lavi"&&/^ml$/i.test(m[3]||""))continue;if(used.some(([x,y])=>a<y&&b>x)||cands.some(c=>a<c.b&&b>c.a))continue;cands.push({a,b,lab:m[1],raw:m[2],u:m[3]||"",full:m[0],pref:/\b(?:BP|BIP|biplan|MOD|MdD)\b/i.test(m[0])?1:0})}}
+  if(!cands.length)continue;
+  cands.sort((p,q)=>q.pref-p.pref||p.a-q.a);const c=cands[0];
+  for(const x of cands)used.push([x.a,x.b]);
+  const x=parseFloat(c.raw.replace(",","."));if(isNaN(x))continue;
+  let y=impConv(k,ty,x,c.u);y=Math.round(y*1000)/1000;
+  found[k]={lab:c.lab.trim(),raw:c.raw+(c.u?" "+c.u:""),val:y,ty,n:cands.length,full:c.full}}
+ if(!found.sd&&found.pvs_m&&found.pvd_m&&found.pvd_m.val>0)found.sd={lab:`calculé : S / D (${fmt(found.pvs_m.val)} / ${fmt(found.pvd_m.val)} m/s)`,raw:"",val:Math.round(found.pvs_m.val/found.pvd_m.val*100)/100,ty:"x",n:1,calc:1};
+ delete found.pvs_m;delete found.pvd_m;
+ if(!found.ea&&found.e&&found.apk&&found.apk.val>0)found.ea={lab:"calculé : E / A",raw:"",val:Math.round(found.e.val/found.apk.val*100)/100,ty:"x",n:1,calc:1};
+ return found}
+const fmt=x=>String(x).replace(".",",");
+let IMPF=null;
+function impShow(f){IMPF=f;const box=$("impr"),ok=$("impok");
+ if(!f){box.innerHTML="";ok.disabled=true;return}
+ const ks=Object.keys(f).filter(k=>!/_m$/.test(k)),cs=Object.keys(f).filter(k=>/_m$/.test(k));
+ if(!ks.length){box.innerHTML='<div class="w">Aucune mesure reconnue. Vérifiez que le texte contient les libellés et les valeurs (ex. « MV E’ Sept 11 cm/s »).</div>';ok.disabled=true;return}
+ box.innerHTML='<table class="impt"><tr><th></th><th>Champ</th><th>Valeur</th><th>Texte reconnu</th></tr>'+ks.map(k=>`<tr><td><input type="checkbox" data-keep data-imp="${k}" checked></td><td>${LBL[k]}</td><td class="n">${fmt(f[k].val)} ${UF[k]||UO[f[k].ty]}</td><td><small>${f[k].calc?f[k].lab:esc((f[k].full||f[k].lab+" "+f[k].raw).replace(/\s+/g," ").trim())}${f[k].n>1?" · "+f[k].n+" valeurs trouvées, "+(/\b(?:BP|BIP|biplan|MOD|MdD)\b/i.test(f[k].lab+" "+f[k].raw+" "+(f[k].full||""))?"biplan retenu":"la première retenue"):""}</small></td></tr>`).join("")+'</table>'+(cs.length?'<div class="hint">Valeurs calculées par l’appareil (non importées, servent de contrôle) : '+cs.map(k=>LBL[k].replace(" (machine)","")+" "+fmt(f[k].val)).join(" · ")+'</div>':"")+'<div id="impchk"></div>';
+ ok.disabled=false}
+function esc(x){return x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function impApply(){const f=IMPF;if(!f)return;
+ if($("impclr").checked){document.querySelectorAll("#fields input:not([data-keep]),#supp input:not([data-keep])").forEach(i=>{i.type=="checkbox"?i.checked=false:i.value="";delete i.dataset.ex});document.querySelectorAll("#fields select").forEach(i=>i.value="")}
+ const done=[];document.querySelectorAll("#impr input[data-imp]").forEach(c=>{if(!c.checked)return;const k=c.dataset.imp,el=$(k);if(!el)return;el.value=fmt(f[k].val);done.push(k)});
+ if(done.includes("tr"))$("itna").checked=false;
+ upd();
+ const chk=[["em_m","em",.1],["eem_m","eem",.1],["ees_m","ees",.1],["eel_m","eel",.1]].map(([m,c])=>{if(!f[m])return null;const a=f[m].val,b=v(c);if(b===null)return null;return Math.abs(a-b)>Math.max(.15*a,.3)?`${LBL[m].replace(" (machine)","")} : appareil ${fmt(a)}, outil ${fmt(Math.round(b*10)/10)}`:null}).filter(Boolean);
+ const msg=`${done.length} champ(s) rempli(s). Vérifiez les valeurs avant d’utiliser le résultat.`+(chk.length?`<br><b>Écart avec les valeurs calculées par l’appareil</b> — ${chk.join(" ; ")}. Vérifiez e’ et E.`:"");
+ $("impt").value="";$("impr").innerHTML=`<div class="w">${msg}</div>`;IMPF=null;$("impok").disabled=true;
+ $("fcore").scrollIntoView({behavior:"smooth",block:"start"})}
+$("impt").addEventListener("input",ev=>{ev.stopPropagation();const t=$("impt").value.trim();impShow(t?impParse(t):null)});
+$("impr").addEventListener("input",ev=>ev.stopPropagation());$("impclr").addEventListener("input",ev=>ev.stopPropagation());
+$("impok").addEventListener("click",impApply);$("impx").addEventListener("click",()=>{$("impt").value="";impShow(null)});
+
+function reset(){$("impt").value="";impShow(null);document.querySelectorAll("input:not([data-keep])").forEach(i=>{i.type=="checkbox"?i.checked=false:i.value="";delete i.dataset.ex});document.querySelectorAll("#fields select").forEach(i=>i.value="");SUPPMAN=false;SUPPAUTO=true;$("suppd").open=false;upd()}
 let SUPPMAN=false,SUPPAUTO=false;$("suppd").addEventListener("toggle",()=>{if(SUPPAUTO)SUPPAUTO=false;else SUPPMAN=true});
 document.addEventListener("input",()=>upd());document.addEventListener("change",ev=>{if(ev.target.tagName==="SELECT")upd()});auto();upd();
 </script>
