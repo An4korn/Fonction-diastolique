@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyZjVmYzQiLz48cGF0aCBkPSJNMzIgNTJDMTQgMzggMTAgMjggMTAgMjJhMTEgMTEgMCAwIDEgMjItMyAxMSAxMSAwIDAgMSAyMiAzYzAgNi00IDE2LTIyIDMweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xNCAzMWgxMGw0LTggNiAxNiA0LThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M2MjgyOCIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFXUlEQVR4nO3dS64URxBG4cDyZu7ITJEXY5bmxRgx9exux4OSyi26I7semRl/RJ5PDBAgURl5Kvtxm8uXP/76x4BXfou+AOgiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7ROP79+8/oS5hKc71fBL9J7eOkvn7/EXglEygvVi6Ol/eQ2tS60F+p1sOKd7pqnrp3pFip0MlxZC5SN9Y1iZapEsepO0ZkdmelW6NEHNfOUoXxHZR0gfFx3HyUDZ9gW+rVBcfR6/mXYCIFlhb5aqXjM3OpJ/lWZWlhJ8egNYcfIZXWFRPH6LshZJT1FhUQx7Rzcto0661oMzuO+Y+gQwdabDm/mPqENOS51bi/tNhyns07OcJfUHS85yqtpWFSHOHT3N0ca5mFHDEjDp2B7i5MtsYqThkeh+BMdweHW2AJ14yNQ3msu8Z8s1//TQPj0Jnsz4+P/effPj+f/8DL+epc/1uD+hgVh85kH8vYvOzDHkasc/HHjehjSBw6w30uY+P1kVr3PrQ+Q9qXV0b7t7CrHAduKhvH27OBw+OtsnHgvppxcCp0UTOOg2iorWAcbHkvBeM4hZIaqsXBZndULQ50VCqOa8cGh42nThzscXd14kB3ReK4eWxw6rxUJI63Sn6NfrQKcby977cy6OOsCnF0wSPLs/RxHDw2cEH6OE5ph8Lh8YvfZ/5l86c/+tgI6WnaWbjWyWFdJ1v+pKkcx4UOyu/3KZXjGGqFjMrG0Tg2eP1yUNk4LjtyJKxwbFjVOIaeDYuUYYPiiPp+j98+P7cfR/7khOuZacTMR50c8/uY8xpV89gYNO2Bb4J9/f7jl39RXe9+fRS1unH34djnHOHfT7jhwlvpjWOjXhk24Qmpch+nCD6gjJ7tjFcrsn30ut1Djo0JU530Ula2j4bHo0Lt2Jgzz3nvc2TsY9MuY/6xMW2SU98EE+zj5tYWLsPmv0Mq2EfDz48PqQeUydMLePs8Vx8Nk4+N+XOL+dqKVB/X9rh8GRb4hTepPsRFzSryq7J5+5h5bAROKf7/lTWNb2p7/InntDLCbx6Jz3OET0GQwkwk4jCBWRw8D+YcG+HT2KjEYTITCaczB6E4TGkuL004NqQmoBWHhU6nvferlWGCcZjejOYQXLViHBb6EeVTv96LYBkmG4fJ9HHw4+x3aJZhIm+CNSi8PzaUbBmmfHJslGd3n/jq1OMw+Qlepr+uBHFYhjmelWJFOeKwJNM8KMta0sRheWbalmgVmeKwVJN9Kdf1J4vDss33UborzxeHJZyy5bzmlHFYtlnnutpd1jgsz8SzXOezxHFYhrnrX2FD7jhMe/rK13ZE+jhMdQ80r+qUCnGY3k6oXc81ReIwpf3QuZKb6sRhGruicA29lIrDovemUhlWLw6L26FiZVjJOCxin+qVYVXjsLm7VbIM0/+A8X1DP6JcNYtN2ZNjN27/apdhK8RhY3axfBm2SBzWey9XKMPWicP67egiZdhScViPfV2nDFstDru3u0uVYQvGYVf3eLUybM047PxOL1iGLRuHndnvNcuwleOwY7u+bBm2eBz2bu9XLsOIw/wCFi/DiGPz3AFlGHHsHmugjA1x/G9rgjJ29T/Pgcs4OeAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuP4DpQXJj+iDkW4AAAAASUVORK5CYII=">
+<meta name="theme-color" content="#12161c">
+<title>Fonction diastolique – Sélecteur d’algorithmes</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mut:#667085;--bd:#d9dee6;--ac:#2f5fc4;--ok:#1a8f4c;--warn:#c98a00;--bad:#c62828;--okb:#e8f6ee;--wb:#fff6e0;--bb:#fdecec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mut:#9aa6b5;--bd:#2f3946;--ac:#7aa2f7;--ok:#4cc38a;--warn:#f0b429;--bad:#ff7b7b;--okb:#183326;--wb:#3a2f12;--bb:#3a1f1f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mut:#9aa6b5;--bd:#2f3946;--ac:#7aa2f7;--ok:#4cc38a;--warn:#f0b429;--bad:#ff7b7b;--okb:#183326;--wb:#3a2f12;--bb:#3a1f1f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:780px;margin:0 auto;padding:16px}h1{font-size:20px;margin:4px 0 2px}
+h1{text-align:center}.sub{color:var(--mut);font-size:13px;margin:0 0 14px;text-align:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 6px}.hint{color:var(--mut);font-size:12.5px;margin:4px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px 12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mut)}.c{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:14px;margin:3px 0}
+input[type=text],input[type=number],select{width:100%;margin-top:3px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px}
+.w{background:var(--wb);border:1px solid var(--warn);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13px}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:1px 10px;font-size:12px;margin:2px 4px 0 0}
+#res{border-width:2px}#res.ok{border-color:var(--ok)}#res.warn{border-color:var(--warn)}#res.bad{border-color:var(--bad)}
+.big{font-size:22px;font-weight:700}ol{margin:6px 0 0;padding-left:20px;font-size:13.5px}
+button{padding:8px 14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font-size:14px}
+label.ab{color:var(--bad);font-weight:600}label.ab input{border:2px solid var(--bad);background:var(--bb);color:var(--tx)}
+.core{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+.g2.corein{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;align-content:start}
+.calcbox{padding:10px 12px;border:1px dashed var(--bd);border-radius:10px;align-self:start}
+.calct{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.cvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cv{display:flex;flex-direction:column;gap:2px;font-size:13.5px;padding:6px 8px;border:2px solid transparent;border-radius:8px}
+.cv.ab{border-color:var(--bad);background:var(--bb)}
+.cv.nu b{opacity:.45}
+.algo{margin-top:10px;border-top:1px solid var(--bd);padding-top:8px;font-size:13px;color:var(--tx)}
+.algo summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:13.5px}
+.algl{font-size:12px;color:var(--mut);margin:6px 0 2px}
+.algl .p{color:var(--bad)}.algl .n{color:var(--ok)}
+.as{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin:8px 0;opacity:.5}
+.as.on{opacity:1;border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.ast{font-weight:700;font-size:13.5px;margin-bottom:2px}
+.await{font-weight:400;font-size:12px;color:var(--warn)}
+.ai,.ar{list-style:none;margin:4px 0 0;padding:0}
+.ai li{display:flex;gap:6px;align-items:baseline;padding:2px 0}
+.ai .am{width:14px;flex:none;font-weight:700;text-align:center;color:var(--mut)}
+.ai li.p .am{color:var(--bad)}.ai li.n .am{color:var(--ok)}
+.ai .av{margin-left:auto;color:var(--mut);white-space:nowrap;padding-left:10px}
+.ar{border-top:1px dashed var(--bd);margin-top:6px;padding-top:4px}
+.ar li{padding:3px 6px;border-radius:6px}
+.ar li::before{content:"↳ ";color:var(--mut)}
+.ar li.hit{background:color-mix(in srgb,var(--ac) 22%,transparent);font-weight:600}
+.lf.ok{color:var(--ok)}.lf.bad{color:var(--bad)}.lf.warn{color:var(--warn)}
+.go{color:var(--mut)}
+.imp{margin:0 0 14px;padding:12px 14px;border:2px dashed var(--ac);border-radius:12px;background:color-mix(in srgb,var(--ac) 8%,transparent);font-size:13.5px;color:var(--tx)}
+.imp.drag{background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.imphd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.imphd>svg{width:34px;height:34px;color:var(--ac);flex:none}
+.imphd h3{margin:0;font-size:16px;color:var(--ac)}
+.imphd small{color:var(--mut);font-size:12.5px}
+.impbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.impbtn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;margin:0;border:0;border-radius:10px;background:var(--ac);color:#12161c;font-weight:700;font-size:14.5px;cursor:pointer}
+.impbtn svg{width:18px;height:18px}
+.impor{color:var(--mut);font-size:12.5px}
+.impfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:6px}
+.imp .hint{margin-top:6px}
+#impt{width:100%;min-height:64px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
+.impt{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.impt td,.impt th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left;vertical-align:top}
+.impt th{font-weight:600;color:var(--mut);font-size:12px}
+.impt td.n{white-space:nowrap;font-weight:600}
+.impt small{color:var(--mut)}
+#impok:not([disabled]){background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+.cvf{align-self:flex-start;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--bad);border-radius:5px;padding:1px 6px;margin-top:2px}
+.cv b{font-size:20px;line-height:1.2}.cv b small{font-size:12px;font-weight:400}
+#frest{margin-top:12px}
+@media(min-width:640px){.core{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.cv.ab{color:var(--bad);font-weight:600}
+.cv .cvn{opacity:.6;font-style:italic}
+.leg{display:inline-block;width:10px;height:10px;border:2px solid var(--bad);background:var(--bb);border-radius:3px;vertical-align:-1px;margin-right:4px}
+input:disabled{opacity:.45}
+.disc{font-size:12px;color:var(--mut);margin-top:10px}
+.vb{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:12.5px;color:var(--mut)}.vb b{color:var(--tx)}.vb .v{background:var(--ac);color:#fff;border-radius:20px;padding:1px 10px;font-weight:700;font-size:12px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vb .v{color:#12161c}}:root[data-theme="dark"] .vb .v{color:#12161c}@media print{.vb{border:1px solid #999}}
+:root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark;--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mut:#9aa6b5;--bd:#2f3946;--ac:#7aa2f7;--ok:#4cc38a;--warn:#f0b429;--bad:#ff7b7b;--okb:#183326;--wb:#3a2f12;--bb:#3a1f1f}
+.vb .v{color:#12161c}
+
+h1{font-size:22px}.card h2{font-size:16px;margin:0 0 8px;color:var(--ac)}
+.sec{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:12px 0 6px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(min-width:640px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chips .chip{justify-content:center;text-align:center;padding:7px 8px;border-radius:9px;font-size:13px}
+.chip{display:inline-flex;align-items:center;margin:0;padding:7px 13px;border:1px solid var(--bd);border-radius:20px;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.25;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.chip input{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#12161c;font-weight:600}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px}
+@media(min-width:640px){.g2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.g2>label:not(.c){display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--tx);line-height:1.3}
+.g2>label.ab{color:var(--bad)}
+.g2 input[type=text],.g2 select{margin-top:5px}
+.sum{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--bd);border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.sum.ok{border-left-color:var(--ok)}.sum.warn{border-left-color:var(--warn)}.sum.bad{border-left-color:var(--bad)}.sum small{color:var(--mut);font-size:12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+#res .big{font-size:24px;line-height:1.25;margin:4px 0 8px}#res ol{line-height:1.55}#res .w{margin-top:10px}
+#warns .w{line-height:1.45}
+details{margin:10px 0 0;font-size:12.5px;color:var(--mut)}details summary{cursor:pointer;color:var(--ac);padding:4px 0}details>*{margin-top:6px}
+button{margin:4px 0}
+.sum{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px}
+#sumi{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.sum .si{border-left:4px solid var(--bd);padding-left:8px}.sum .si.ok{border-left-color:var(--ok)}.sum .si.warn{border-left-color:var(--warn)}.sum .si.bad{border-left-color:var(--bad)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px}
+.rc{background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:14px;min-width:0}
+.rc.ok{border-color:var(--ok)}.rc.warn{border-color:var(--warn)}.rc.bad{border-color:var(--bad)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 16px;margin:12px 0 4px;border:0;border-radius:12px;background:var(--ac);color:#12161c;font-size:17px;font-weight:700;box-shadow:0 2px 12px rgba(122,162,247,.4);cursor:pointer}
+.cta svg{width:22px;height:22px;flex:none}
+.acts{display:flex;gap:10px;align-items:stretch;margin:12px 0 4px}
+.acts .cta{flex:3;margin:0}
+.rst{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:15px 12px;border:2px solid var(--bad);border-radius:12px;background:transparent;color:var(--bad);font-size:16px;font-weight:700;cursor:pointer}
+.rst svg{width:20px;height:20px;flex:none}
+.rst:hover{background:var(--bb)}
+@media(max-width:420px){.acts .cta{font-size:15px;padding:13px 10px;gap:8px}.rst{font-size:14px;padding:13px 8px;gap:6px}}
+.mini{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 12px;margin:0;border:0;border-radius:8px;background:var(--ac);color:#12161c;font-weight:700;font-size:13px}
+.mini svg{width:16px;height:16px;flex:none}
+.cta.done,.mini.done{background:var(--ok)}
+#cpmsg{display:block;min-height:18px;margin-bottom:6px;font-size:12.5px;color:var(--ok);text-align:center}
+#rep{width:100%;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
+.dd{margin:8px 0;padding-left:9px;border-left:3px solid var(--ac);font-size:13.5px;line-height:1.45}
+#suppd{margin:10px 0 0}#suppd .g2{margin-top:8px}
+button,.chip,summary{touch-action:manipulation}
+</style></head><body><main>
+<a href="./" style="display:inline-block;font-size:13px;color:var(--mut);text-decoration:none;margin:0 0 8px">← Labo Echo</a>
+<div class="vb" role="note"><span class="v">V4.2</span><span><b>Version de référence du 02/12/2026</b> · Auteur : Thomas Charlier · Revue prévue : 06/2027</span></div>
+<h1>Fonction diastolique du VG</h1>
+<p class="sub">Sélecteur d’algorithmes selon le contexte (ASE 2025)</p>
+<div class="sum" id="sum"><div id="sumi"><b>Saisissez les données</b></div><button type="button" class="mini" data-cp onclick="copyReport()" aria-label="Copier le compte rendu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Copier</button></div>
+
+<div class="card"><h2>1. Contexte du patient</h2>
+<div class="sec">Situations cliniques</div><div id="ctx" class="chips"></div>
+<div class="sec">Conditions électriques</div><div id="mod" class="chips"></div>
+<div class="sec">Chirurgie mitrale</div><div id="surg" class="chips"></div>
+<div id="warns"></div>
+<div class="sec">Algorithme appliqué</div><div class="hint" id="why"></div></div>
+
+<div class="card"><h2>2. Données échocardiographiques</h2>
+<section id="impd" class="imp" aria-labelledby="imph">
+<div class="imphd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9 14l3 3 3-3"/></svg><div><h3 id="imph">Importer depuis ViewPoint</h3><small>Copiez les mesures dans ViewPoint, puis collez-les ici : les champs se remplissent automatiquement.</small></div></div>
+<div class="impbar"><button type="button" id="imppaste" class="impbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Coller depuis le presse-papiers</button><span class="impor">ou collez dans la zone (Ctrl + V)</span></div>
+<textarea id="impt" rows="3" placeholder="Collez ici les mesures ViewPoint (ex. « Vit E VM 0,99 m/s », « E' sept. VM 13 cm/s », « Vmax IT 2,54 m/s »…)" spellcheck="false"></textarea>
+<div id="impr"></div>
+<div class="impfoot"><label class="c"><input type="checkbox" id="impclr" data-keep checked> Effacer les mesures déjà saisies avant l’import</label>
+<span><button type="button" id="impok" disabled>Remplir les champs</button> <button type="button" id="impx">Vider</button></span></div>
+<div class="hint">Analyse faite uniquement dans ce navigateur : rien n’est envoyé ni enregistré. L’âge, le LARS et la PAPS ne figurent pas dans l’export : saisissez-les après l’import.</div>
+</section>
+<div class="hint" id="fh"></div><div id="fields"><div class="core"><div class="g2 corein" id="fcore"></div><div id="calc" class="calcbox" aria-live="polite"></div></div><div class="g2" id="frest"></div></div>
+<details id="suppd" style="display:none"><summary>Paramètres supplémentaires (si les marqueurs usuels sont indisponibles)</summary><div class="g2" id="supp"></div></details>
+<details><summary>Formules et seuils</summary><div class="hint">e’ moyen = (e’ septal + e’ latéral) / 2 ; E/e’ septal = E / e’ septal ; E/e’ latéral = E / e’ latéral ; E/e’ moyen = E / e’ moyen (définition ASE 2025). E et l’onde L sont saisis en m/s et convertis en cm/s pour les calculs (une valeur > 3 est considérée comme déjà en cm/s). Ces valeurs sont calculées automatiquement et affichées dans « Données calculées » (non saisissables).</div><div class="hint">Seuils d’e’ réduit selon l’âge (tableau 6) ; sans âge, seuils par défaut ≤ 6 / ≤ 7 / ≤ 6,5 cm/s.</div><div class="hint">Algorithme général (Figure 3) : E/e’ septal ≥ 15, latéral ≥ 13 ou moyen ≥ 14 ; PAPS ≥ 35 mmHg si la POD est estimable, sinon vitesse IT ≥ 2,8 m/s. Dysfonction diastolique (Figure 2) : E/e’ moyen > 14. En cas de BBG, stimulation VD ou CRT, seuls e’ latéral et E/e’ latéral sont utilisés.</div><div class="hint">Méthodes de secours si les marqueurs additionnels manquent : PR télédiastolique ≥ 2 m/s, PA diastolique ≥ 16 mmHg, onde L ≥ 0,5 m/s, Ar – A > 30 ms, baisse de E/A ≥ 50 % au Valsalva.</div></details></div>
+
+<div id="res"></div>
+<div class="acts"><button type="button" class="cta" data-cp onclick="copyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Copier le compte rendu</button><button type="button" class="rst" onclick="reset()" aria-label="Réinitialiser toutes les données"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Réinitialiser</button></div>
+<span id="cpmsg" role="status" aria-live="polite"></span>
+<details id="prev"><summary>Aperçu du compte rendu</summary><textarea id="rep" readonly rows="4" aria-label="Aperçu du compte rendu"></textarea></details>
+<p class="disc">Aide à l’interprétation à confronter au contexte clinique ; elle ne remplace pas le jugement du médecin.</p>
+<details><summary>Référence et limites d’utilisation</summary><p class="disc"><b>Référence :</b> Nagueh SF, Sanborn DY, Oh JK, et al. Recommendations for the Evaluation of Left Ventricular Diastolic Function by Echocardiography and for Heart Failure With Preserved Ejection Fraction Diagnosis: An Update From the American Society of Echocardiography. J Am Soc Echocardiogr 2025;38(7):537-569. doi:10.1016/j.echo.2025.03.011.</p>
+<p class="disc">Selon l’ASE 2025, ces recommandations ne s’appliquent pas chez l’enfant, la femme enceinte (grossesse normale) ni en peropératoire. LAVi à interpréter après exclusion d’une dilatation de l’OG liée au sport, à une anémie, à une FA ou un flutter, ou à une valvulopathie mitrale. L’indice de masse VG (> 95 g/m² chez la femme, > 115 g/m² chez l’homme) n’est pas pris en compte dans cet outil.</p>
+<p class="disc"><b>Statistiques d’usage :</b> la page utilise GoatCounter, un compteur anonyme sans cookie, qui enregistre uniquement le nombre de visites et de copies du compte rendu. Aucune valeur saisie, aucune donnée patient n’est transmise : tous les calculs se font dans votre navigateur.</p>
+</details>
+<details><summary>Historique des versions</summary><div class="disc">
+<b>V4.2</b> — Annexe « Afficher l’algorithme » sous chaque résultat (étapes, critères avec les valeurs saisies, branche suivie surlignée) ; Import des mesures par copier-coller (ViewPoint / EchoPAC, « IT non mesurable » coché si ni vitesse IT ni PAPS, libellés anglais et français, conversion des unités, aperçu avant remplissage, contrôle des E/e’ calculés par l’appareil) ; Nouvelle mise en page (mesures principales et encadré « Données calculées » : e’ moyen et E/e’ calculés, non saisissables, valeurs altérées signalées) ; onde E et onde L en m/s ; e’ moyen pris en compte pour l’e’ réduit ; PAPS prioritaire sur la vitesse IT ; Ar – A parmi les méthodes de secours ; e’ et E/e’ latéraux seuls en cas de BBG / stimulation / CRT ; CMH : règle de la majorité ; constriction / restriction alignée sur la Figure 7 (pas de mouvement septal → restrictive ; e’ médial < 6 cm/s → restrictive, sans étape suivante) ; mesures incluses dans le compte rendu ; corrections (retour à la ligne du compte rendu, champ E absent de l’algorithme général).<br>
+<b>V4.1</b> — Compteur de visites anonyme (GoatCounter) et comptage des copies du compte rendu.<br>
+<b>V4.0</b> — Dysfonction diastolique selon la Figure 2 ; paramètres supplémentaires (PR télédiastolique, PA diastolique, onde L, Valsalva) ; signalement des résultats divergents ; contexte « postopératoire immédiat » retiré (hors ASE).<br>
+<b>V3.6 à V3.8</b> — Un résultat par algorithme si plusieurs contextes ; bouton « Copier le compte rendu » (type de fonction diastolique et pression dans l’OG).<br>
+<b>V3.1 à V3.5</b> — Constriction vs restriction (Figure 7) ; nouvelle mise en page (pastilles, bandeau de résultat) ; TAVI et pontages retirés (hors ASE).<br>
+<b>V2.1 à V3.0</b> — Calculs automatiques (e’ moyen, E/e’), virgule décimale, mode sombre, chirurgie mitrale / TEER, LVAD, restrictive ; alignement sur l’ASE 2025 (E/e’ moyen = E / e’ moyen).<br>
+<b>V2</b> — Fichier d’origine.<br>
+Prochaine revue : juin 2027, ou dès la publication d’une mise à jour de l’ASE.</div></details>
+<p class="disc" style="text-align:center">Créé par Thomas Charlier · Version V4.2 · 02/12/2026</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),v=i=>{if(i==="tr"&&$("itna")&&$("itna").checked)return 2.7;const el=$(i),x=(el.dataset.ex!==undefined?el.dataset.ex:el.value).trim().replace(",",".");if(x===""||isNaN(+x))return null;if(MS.includes(i))return +x>3?+x:Math.round(+x*1000)/10;return +x},ck=i=>$(i).checked;
+const MS=["e","lw"];
+const cmp=f=>(i,t)=>{const x=v(i);return x===null?null:f(x,t)};
+const lt=cmp((x,t)=>x<t),le=cmp((x,t)=>x<=t),gt=cmp((x,t)=>x>t),ge=cmp((x,t)=>x>=t);
+const any=a=>a.includes(true)?true:a.every(x=>x===null)?null:false;
+const cnt=a=>({p:a.filter(x=>x===true).length,n:a.filter(x=>x===false).length});
+const O=(cls,t,s,st=[],x="")=>({cls,t,s,st,x});
+const ALG={cp:"Constriction péricardique vs restriction (Figure 7)",lvad:"LVAD – indicateurs de pressions de remplissage",rcm:"Cardiomyopathie restrictive – indicateurs de pressions de remplissage",chm:"Chirurgie mitrale / TEER – marqueurs indirects",ase:"ASE – général (indépendant de la FEVG)",htx:"Greffe cardiaque (rythme sinusal)",fa:"Fibrillation atriale",ms:"Sténose mitrale",mr:"Insuffisance mitrale",mac:"Calcifications annulaires mitrales (MAC)",htp:"Hypertension pulmonaire",hcm:"Cardiomyopathie hypertrophique"};
+const CTX=[["fa","Fibrillation atriale"],["htx","Greffe cardiaque"],["lvad","LVAD"],["htp","Hypertension pulmonaire"],["mac","MAC modérée/sévère"],["ms","Sténose mitrale"],["mr","Insuffisance mitrale significative"],["hcm","Cardiomyopathie hypertrophique"],["rcm","Cardiomyopathie restrictive"],["cp","Suspicion de péricardite constrictive"]];
+const MOD=[["fevgalt","FEVG altérée (utile pour l’IM)"],["bbg","BBG / stimulation VD / CRT"],["bav","Bloc AV 1er degré"],["tachy","Tachycardie sinusale"]];
+const WARN={bbg:"BBG / stimulation / CRT : e’ septal et E/e’ moins fiables (E/e’ latéral plus utile) ; interpréter avec LAVi, vitesse IT, etc.",bav:"Bloc AV 1er degré : variables valides seulement sans fusion des ondes E et A ; sinon, la vitesse IT reste utilisable.",tachy:"Tachycardie sinusale : IVRT ≤ 70 ms (≈ 80 %), fraction systolique VP ≤ 40 % (≈ 90 %), E/e’ moyen > 14 (spécifique, peu sensible) ; en cas de fusion E–A, utiliser la pause post-extrasystolique."};
+const SURG=[["chm","Chirurgie mitrale (réparation, remplacement) ou TEER"]];
+const SWARN={chm:"Chirurgie mitrale ou TEER : les recommandations ASE 2025 excluent la réparation, le remplacement et le TEER mitral de l’algorithme standard (e’ et E/e’ non fiables). L’estimation repose sur les intervalles de temps et les pressions pulmonaires (IT, PAPS) ; après TEER, la vitesse du shunt interauriculaire permet d’estimer la POG (4V² + POD ; > 1,7 m/s : POG en général élevée)."};
+const F=[["age","Âge (ans)","ase htx fa ms mr mac htp hcm rcm cp lvad chm"],["es","e’ septal (cm/s)","ase htp htx mr hcm fa lvad cp rcm"],["el","e’ latéral (cm/s)","ase htp htx mr hcm lvad cp rcm"],["e","Onde E (m/s)","ase htx mr hcm fa htp lvad rcm"],["ea","E/A","ase htp mac lvad rcm cp"],["tr","Vitesse IT (m/s)","ase fa htx hcm chm"],["lavi","LAVi (mL/m²)","ase hcm lvad"],["dt","TD onde E (ms)","fa rcm"],["pasp","PAPS (mmHg)","ase fa chm lvad"],["ivrt","IVRT (ms)","ase mac ms mr rcm"],["sd","VP S/D","ase fa"],["shv","Vitesse du shunt interauriculaire (m/s)","chm"],["rap","POD estimée (mmHg)","chm lvad"],["hv","Veines hépatiques : rapport inversion expiratoire / flux direct","cp"],["lars","LARS (%)","ase htp fa"],["bmi","IMC (kg/m²)","fa"],["srivr","E/SRivr (cm)","htx"],["apk","Vitesse A mitrale (m/s)","ms"],["rt","IVRT / TE-e’","ms mr"],["ara","Ar – A (ms)","mr hcm ase"]];
+const SL={fa:"FA",htx:"Greffe cardiaque",lvad:"LVAD",htp:"HTP",mac:"MAC mod./sévère",ms:"Sténose mitrale",mr:"IM significative",hcm:"CMH",rcm:"CM restrictive",cp:"Constriction ?",fevgalt:"FEVG altérée",bbg:"BBG / stim. VD / CRT",bav:"BAV 1er degré",tachy:"Tachycardie sinusale",chm:"Chir. mitrale / TEER"};
+const chip=c=>`<label class="chip" title="${c[1]}"><input type="checkbox" id="${c[0]}"><span>${SL[c[0]]||c[1]}</span></label>`;
+const ALL=[...CTX,...MOD,...SURG],byId=k=>ALL.find(c=>c[0]===k);
+$("ctx").innerHTML=["fevgalt","fa","htp","mr","mac","ms","hcm","htx","lvad","rcm","cp"].map(byId).map(chip).join("");
+$("mod").innerHTML=["tachy","bav","bbg"].map(byId).map(chip).join("");
+$("surg").innerHTML=SURG.map(chip).join("");
+const CALC=["em","eem","ees","eel"];
+const CV=[["em","e’ moyen","cm/s","ase htp htx mr hcm lvad rcm","e’ septal et latéral"],["eem","E/e’ moyen","","ase htx mr hcm lvad rcm","E, e’ septal et latéral"],["ees","E/e’ septal","","ase fa htx mr hcm lvad","E et e’ septal"],["eel","E/e’ latéral","","ase htp htx mr hcm","E et e’ latéral"]];
+$("calc").innerHTML='<div class="calct">Données calculées</div><div class="cvg">'+CV.map(c=>`<div class="cv" data-a="${c[3]}"><span>${c[1]}</span><b><span id="${c[0]}_d">—</span>${c[2]?` <small>${c[2]}</small>`:""}</b><small class="cvf" id="${c[0]}_f" style="display:none">${c[0]==="em"?"▼ réduit":"▲ élevé"}</small><small class="cvn" id="${c[0]}_n">requiert ${c[4]}</small><input type="hidden" id="${c[0]}"></div>`).join("")+'</div>';
+function showCalc(r){let n=0;document.querySelectorAll("#calc .cv").forEach(d=>{const ks=d.dataset.a.split(" ").filter(k=>r.includes(k)),i=d.querySelector("input"),vis=ks.length>0;d.style.display=vis?"":"none";if(vis)n++;
+ const has=i.value!=="",nu=ck("bbg")&&r.length===1&&r[0]==="ase"&&i.id!=="eel";$(i.id+"_d").textContent=has?i.value:"—";const nn=$(i.id+"_n");nn.textContent=nu?"non utilisé (BBG / stimulation)":"requiert "+CV.find(c=>c[0]===i.id)[4];nn.style.display=has&&!nu?"none":"";d.classList.toggle("nu",nu);
+ const st=ks.map(k=>ab(i.id,k)).filter(x=>x!==null),bad=has&&st.length>0&&st.every(x=>x===true);d.classList.toggle("ab",bad);$(i.id+"_f").style.display=bad?"":"none"});$("calc").style.display=n?"":"none"}
+const CORE=["age","ea","es","el","e","tr"],fl=f=>`<label data-a="${f[2]}">${f[1]}<input type="text" autocomplete="off" id="${f[0]}" inputmode="decimal"></label>`+(f[0]=="tr"?`<label class="c" data-a="ase fa htx hcm" style="grid-column:1/-1"><input type="checkbox" id="itna"><span>IT non mesurable, sans signe d’HTP → vitesse IT considérée < 2,8 m/s <small style="opacity:.7">(convention locale, hors ASE)</small></span></label>`:"");
+$("fcore").innerHTML=CORE.map(k=>fl(F.find(f=>f[0]==k))).join("");
+$("frest").innerHTML=F.filter(f=>!CORE.includes(f[0])).map(fl).join("")+[["ivc","VCI dilatée"],["sep","Mouvement septal respirophasique"],["svc","Augmentation inspiratoire du flux systolique direct (VCS)"]].map(q=>`<label data-a="cp">${q[1]}<select id="${q[0]}"><option value="">—</option><option value="1">Oui</option><option value="0">Non</option></select></label>`).join("");
+$("supp").innerHTML=[["pr","Vitesse PR télédiastolique (m/s)"],["pad","PA diastolique pulmonaire (mmHg)"],["lw","Onde L mitrale (m/s)"],["val","Baisse de E/A au Valsalva (%)"]].map(q=>`<label data-a="ase">${q[1]}<input type="text" autocomplete="off" id="${q[0]}" inputmode="decimal"></label>`).join("");
+function ab(i,a){if(a==="ase"&&ck("bbg")&&["es","em","ees","eem"].includes(i))return null;const x=v(i);if(x===null||(i==="tr"&&ck("itna")))return null;const g=v("age");
+ switch(i){
+ case"es":case"el":case"em":{if(a!=="ase"&&a!=="htp")return null;const t=eT()[{es:0,el:1,em:2}[i]];return g===null?x<=t:x<t}
+ case"ees":if(a!=="ase"&&a!=="fa"&&a!=="lvad")return null;return a=="fa"?x>11:x>=15;
+ case"eel":if(a!=="ase"&&a!=="htp")return null;return a==="ase"?x>=13:x>13;
+ case"eem":return a==="ase"?x>=14:x>14;
+ case"e":return a=="fa"?x>=100:null;
+ case"ea":return a=="mac"?x>1.8:a=="htp"?x>=2:a=="lvad"?x>2:a=="rcm"?x>2.5:a=="cp"?x>0.8:null;
+ case"dt":return a=="rcm"?x<140:x<=160;
+ case"tr":return a=="ase"||a=="chm"?x>=2.8:x>2.8;
+ case"shv":return x>1.7;
+ case"pasp":return a=="lvad"?x>40:a=="fa"?x>35:x>=35;
+ case"ivrt":return a=="rcm"?x<50:a=="ase"?x<=70:a=="mac"?x<80:x<60;
+ case"sd":return a=="fa"?x<1:x<=0.67;
+ case"lars":return(a=="ase"||a=="htp")?x<=18:x<18;
+ case"lavi":return a=="lvad"?x>33:x>34;
+ case"rap":return a=="lvad"?x>10:null;
+ case"hv":return x>=0.8;
+ case"bmi":return x>30;
+ case"srivr":return x>200;
+ case"apk":return x>1.5;
+ case"rt":return a=="ms"?x<4.2:x<5.6;
+ case"pr":return x>=2;
+ case"pad":return x>=16;
+ case"lw":return x>=50;
+ case"val":return x>=50;
+ case"ara":return a=="hcm"?x>=30:x>30;
+ }return null}
+function markAb(r){document.querySelectorAll("#fields label[data-a],#supp label[data-a]").forEach(l=>{const n=l.querySelector("input[type=text]");if(!n)return;const st=l.dataset.a.split(" ").filter(k=>r.includes(k)).map(k=>ab(n.id,k)).filter(x=>x!==null);l.classList.toggle("ab",st.length>0&&st.every(x=>x===true))})}
+
+function eT(){const a=v("age");return a===null?[6,7,6.5]:a<40?[7,10,9]:a<=65?[6,8,7]:[6,7,6.5]}
+function eRed(){const a=v("age"),t=eT(),c=(i,h)=>{const x=v(i);return x===null?null:(a===null?x<=h:x<h)};
+ return ck("bbg")?c("el",t[1]):any([c("es",t[0]),c("el",t[1]),c("em",t[2])])}
+const bb=()=>ck("bbg");
+const gl=(ea,st)=>ea===null?O("warn","POG augmentée","Grade II ou III selon E/A",st,"Renseignez E/A (< 2 : Grade II ; ≥ 2 : Grade III)."):ea<2?O("bad","Grade II","POG augmentée (élévation légère à modérée)",[...st,"E/A < 2 → Grade II"]):O("bad","Grade III","POG nettement augmentée",[...st,"E/A ≥ 2 → Grade III"]);
+const g1=st=>O("ok","Grade I","Relaxation altérée – POG normale",[...st,"→ Grade I"],"Si symptomatique : écho d’effort diastolique.");
+const hi=(t,st)=>O("bad",t,"",st), lo=(t,st)=>O("ok",t,"",st), ind=(t,st,x)=>O("warn",t,"",st,x);
+
+const run={
+ase(){const ps=v("pasp"),r=[eRed(),bb()?ge("eel",13):any([ge("ees",15),ge("eel",13),ge("eem",14)]),ps!==null?ps>=35:ge("tr",2.8)];
+ const k=r.filter(x=>x!==null).length,n=r.filter(x=>x===true).length,ea=v("ea"),st=[`${n} critère(s) anormal(aux) sur 3`+(k<3?` (${3-k} non évalué(s))`:"")];if(bb())st.push("BBG / stimulation / CRT : e’ et E/e’ latéraux seuls utilisés");if(ps!==null&&v("tr")!==null)st.push("PAPS renseignée : utilisée en priorité sur la vitesse IT");
+ if(!k)return null;
+ if(n==0&&k==3)return O("ok","Fonction diastolique normale","POG normale",st);
+ if(n==3)return gl(ea,[...st,"3 critères anormaux → POG augmentée"]);
+ if(n==0)return O("warn","Données incomplètes","Aucun critère anormal parmi ceux saisis",st,"Complétez les 3 critères pour conclure à une fonction normale.");
+ if(n==1&&r[0]===true){if(ea===null)return O("warn","E/A requis","",st,"Pour e’ réduit seul, E/A (seuil 0,8) détermine la suite.");
+  if(ea<=0.8)return g1([...st,"e’ réduit seul et E/A ≤ 0,8 → POG normale"]);st.push("e’ réduit seul et E/A > 0,8 → marqueurs de POG")}
+ else st.push(n==2?"2 critères anormaux → marqueurs de POG":"1 critère anormal (E/e’ ou IT/PAPS) → marqueurs de POG");
+ const a=any([le("sd",0.67),le("lars",18),gt("lavi",34),le("ivrt",70)]);
+ if(a===null){const sp=[ge("pr",2),ge("pad",16),ge("lw",50),gt("ara",30),ge("val",50)],kp=sp.filter(x=>x!==null).length;
+  if(sp.includes(true))return gl(ea,[...st,"Paramètre supplémentaire positif (PR télédiastolique ≥ 2 m/s, PA diastolique ≥ 16 mmHg, onde L ≥ 0,5 m/s, Ar – A > 30 ms ou baisse de E/A ≥ 50 % au Valsalva) → POG augmentée"]);
+  if(kp)return O("warn","Indéterminé","Paramètres supplémentaires négatifs",[...st,"Aucun paramètre supplémentaire positif"],"Aucune méthode de secours en faveur d’une POG élevée, mais les recommandations ne précisent pas la conclusion dans ce cas.");
+  return O("warn","Indéterminé","Marqueurs de POG manquants",st,"Renseignez VP S/D, LARS, LAVi ou IVRT, ou utilisez les méthodes de secours : Ar – A, ou « Paramètres supplémentaires » (vitesse PR télédiastolique, PA diastolique, onde L, Valsalva).")}
+ return a?gl(ea,[...st,"≥ 1 marqueur positif (S/D ≤ 0,67, LARS ≤ 18 %, LAVi > 34, IVRT ≤ 70) → POG augmentée"]):O("ok","POG probablement normale","Aucun marqueur supplémentaire positif",[...st,"Aucun marqueur positif → POG probablement normale"],"Si symptomatique : échographie d’effort diastolique.")},
+fa(){const c=[ge("e",100),gt("ees",11),any([gt("tr",2.8),gt("pasp",35)]),le("dt",160)],s=cnt(c),st=[`Étape 1 : ${s.p} positif(s), ${s.n} négatif(s)`];
+ if(s.p+s.n==0)return null;
+ if(s.p>=3)return hi("POG élevée",[...st,"≥ 3 critères positifs"]);
+ if(s.n>=3)return lo("POG normale",[...st,"≥ 3 critères négatifs"]);
+ const d=cnt([lt("lars",18),lt("sd",1),gt("bmi",30)]);st.push(`Étape 2 (LARS < 18 %, VP S/D < 1, IMC > 30) : ${d.p} positif(s), ${d.n} négatif(s)`);
+ if(d.p>=2)return hi("POG élevée",st);if(d.p==0&&d.n>=2)return lo("POG normale",st);
+ return ind("Indéterminée",st,"Marqueurs de l’étape 2 insuffisants ou 1 seul positif.")},
+htx(){const x=v("eem"),s=v("srivr"),t=v("tr"),st=[];if(x===null)return null;
+ if(x<7)return lo("POG < 15 mmHg",["E/e’ moyen < 7"]);if(x>14)return hi("POG ≥ 15 mmHg",["E/e’ moyen > 14"]);st.push("E/e’ moyen 7–14");
+ if(s!==null)return s<=200?lo("POG < 15 mmHg",[...st,"E/SRivr ≤ 200 cm"]):hi("POG ≥ 15 mmHg",[...st,"E/SRivr > 200 cm"]);
+ if(t===null)return ind("Indéterminée",st,"Renseignez E/SRivr ou la vitesse IT (CW).");
+ return t<=2.8?lo("POG < 15 mmHg",[...st,"IT ≤ 2,8 m/s"]):hi("POG ≥ 15 mmHg",[...st,"IT > 2,8 m/s"])},
+htp(){const ea=v("ea"),e=v("e");if(ea===null)return ind("E/A requis","",  "Le rapport E/A est le point d’entrée de l’algorithme.");
+ if(ea<=0.8&&e!==null&&e<=50)return lo("POG normale",["E/A ≤ 0,8 et E ≤ 0,5 m/s (HTP probablement précapillaire)"]);
+ if(ea>=2){const r=eRed();return r===true?hi("POG élevée",["E/A ≥ 2 et e’ réduit (HTP probablement postcapillaire)"]):r===false?ind("Indéterminée",["E/A ≥ 2 mais e’ non réduit"],"Valide seulement si e’ est réduit."):ind("e’ requis",[],"Renseignez e’ (E/A ≥ 2).")}
+ if(ea<=0.8&&e===null)return ind("Onde E requise","","E/A ≤ 0,8 : la valeur de E (seuil 0,5 m/s) est nécessaire.");
+ const st=[ea<=0.8?"E/A ≤ 0,8 et E > 0,5 m/s":"E/A entre 0,8 et 2",];const l=v("lars"),h=v("eel");
+ if(l!==null)return l>18?lo("POG normale",[...st,"LARS > 18 %"]):hi("POG élevée",[...st,"LARS ≤ 18 %"]);
+ if(h===null)return ind("Indéterminée",st,"Renseignez LARS ou E/e’ latéral.");
+ return h<8?lo("POG normale",[...st,"LARS absent ; E/e’ latéral < 8"]):h>13?hi("POG élevée",[...st,"LARS absent ; E/e’ latéral > 13"]):ind("Indéterminée",[...st,"E/e’ latéral entre 8 et 13"])},
+mac(){const ea=v("ea"),i=v("ivrt");if(ea===null)return null;
+ if(ea<0.8)return lo("POG normale",["E/A < 0,8"]);if(ea>1.8)return hi("POG élevée",["E/A > 1,8"]);
+ if(i===null)return ind("IVRT requis",["E/A entre 0,8 et 1,8"],"Renseignez l’IVRT (seuil 80 ms).");
+ return i>=80?lo("POG normale",["E/A 0,8–1,8","IVRT ≥ 80 ms"]):hi("POG élevée",["E/A 0,8–1,8","IVRT < 80 ms"])},
+ms(){const c=[lt("ivrt",60),gt("apk",1.5),lt("rt",4.2)];return crit(c,"IVRT < 60 ms, A mitral > 1,5 m/s, IVRT/TE-e’ < 4,2","Seuils des recommandations ASE/EACVI 2016 : l’ASE 2025 n’en propose pas pour la sténose mitrale (estimation semi-quantitative). ")},
+mr(){const c=[gt("ara",30),lt("rt",5.6),lt("ivrt",60),ck("fevgalt")?gt("eem",14):null];return crit(c,"Ar – A > 30 ms, IVRT/TE-e’ < 5,6, IVRT < 60 ms (ASE/EACVI 2016), E/e’ moyen > 14 seulement si FEVG altérée","E/e’ n’est utilisable qu’en cas de FEVG altérée. ")},
+chm(){const w=v("shv"),r=v("rap"),lap=w!==null&&r!==null?4*w*w+r:null,c=[any([ge("tr",2.8),ge("pasp",35)]),gt("shv",1.7)],k=cnt(c);if(k.p+k.n==0)return null;
+ const st=["Marqueurs : IT ≥ 2,8 m/s ou PAPS ≥ 35 mmHg ; vitesse du shunt interauriculaire > 1,7 m/s (après TEER)"];if(lap!==null)st.push(`POG estimée = 4V² + POD = ${lap.toFixed(1).replace(".",",")} mmHg`);
+ return O("warn","Après chirurgie mitrale / TEER – estimation de la POG",`${k.p} marqueur(s) en faveur d’une POG élevée sur ${k.p+k.n} évalué(s)`,st,"Les algorithmes standard ne s’appliquent pas (réparation, remplacement ou TEER mitral). Les recommandations ASE 2025 indiquent que les intervalles de temps et les pressions pulmonaires peuvent aider ; après TEER, le shunt interauriculaire permet d’estimer la POG. Aucune règle de décision n’est validée : interpréter avec le contexte clinique.")},
+cp(){const ea=v("ea"),a=yn("ivc"),b=yn("sep"),m=v("es"),l=v("el"),h=v("hv"),sv=yn("svc"),st=[];
+ if(ea===null&&a===null)return null;
+ if(ea===null||a===null)return O("warn","Données requises","",[],"Renseignez E/A et l’état de la VCI (point d’entrée de l’algorithme).");
+ st.push(`E/A ${ea>0.8?"> 0,8":"≤ 0,8"} ; VCI ${a?"dilatée":"non dilatée"}`);
+ if(!(ea>0.8&&a))return O("ok","Constriction / restriction peu probable","",st);
+ if(b===null)return O("warn","Mouvement septal requis","",st,"Renseignez le mouvement septal respirophasique (étape 1).");
+ if(!b)return O("warn","Cardiomyopathie restrictive","",[...st,"Pas de mouvement septal respirophasique → cardiomyopathie restrictive"],"Si une constriction reste suspectée : imagerie complémentaire ou cathétérisme cardiaque.");
+ st.push("Mouvement septal respirophasique : oui");
+ if(m===null)return O("warn","e’ médial requis","",st,"Renseignez l’e’ septal (étape 2).");
+ const t=m>8?"Péricardite constrictive":m>=6?"Constriction et restriction mixtes":"Cardiomyopathie restrictive";let cls="warn",ti=t;
+ st.push(`e’ médial ${String(m).replace(".",",")} cm/s (> 8 : constriction ; 6–8 : mixte ; < 6 : restrictive) → ${t}`);
+ if(m<6)return O(cls,ti,"",st,"Algorithme de différenciation constriction / restriction (ASE 2025, Figure 7) : e’ médial < 6 cm/s → cardiomyopathie restrictive, sans étape suivante.");
+ if(l!==null&&m>l){st.push("Annulus reversus (e’ septal > e’ latéral) → constriction très probable");ti="Constriction très probable";cls="bad"}
+ if(h!==null&&h>=0.8){st.push("Inversion expiratoire / flux direct des veines hépatiques ≥ 0,8 → constriction certaine");ti="Constriction certaine";cls="bad"}
+ else if(h!==null&&sv===true){st.push("Augmentation inspiratoire du flux systolique direct (VCS) avec inversion hépatique < 0,8 → variations exagérées de pression intrathoracique (maladie pulmonaire ou obésité)");if(ti===t)ti="Variations exagérées de pression intrathoracique"}
+ return O(cls,ti,"",st,"Algorithme de différenciation constriction / restriction (ASE 2025, Figure 7) : après l’étape 2 (e’ médial ≥ 6 cm/s), recherche d’un annulus reversus puis du flux des veines hépatiques ; flux de la VCS seulement si le rapport hépatique est < 0,8.")},
+lvad(){return mk("LVAD – indicateurs de pressions de remplissage élevées",[gt("ea",2),gt("rap",10),gt("pasp",40),any([gt("eem",14),ge("ees",15)]),gt("lavi",33)],"E/A > 2, POD > 10 mmHg, PAPS > 40 mmHg, E/e’ moyen > 14 ou septal ≥ 15, LAVi > 33 mL/m²","Les algorithmes standard ne s’appliquent pas avec un LVAD. Indicateurs du tableau 7 de l’ASE 2025 ; la position du septum interauriculaire (non saisie ici) est aussi à considérer. Aucune règle de décision n’est précisée : interpréter avec le contexte clinique.")},
+rcm(){return mk("Cardiomyopathie restrictive – indicateurs de pressions de remplissage élevées",[gt("eem",14),lt("dt",140),gt("ea",2.5),lt("ivrt",50)],"E/e’ moyen > 14, TD < 140 ms*, E/A > 2,5*, IVRT < 50 ms* (*spécifiques mais peu sensibles)","Indicateurs du tableau 7 de l’ASE 2025. Au stade avancé (grade 3), le texte décrit aussi E/A > 2,5, TD < 150 ms, IVRT < 50 ms et des e’ septal et latéral à 3–4 cm/s. Aucune règle de décision n’est précisée : interpréter avec le contexte clinique.")},
+hcm(){const c=[gt("eem",14),ge("ara",30),gt("tr",2.8),gt("lavi",34)],s=cnt(c),k=s.p+s.n;if(!k)return null;
+ const st=["Indicateurs (tableau 7) : E/e’ moyen > 14, Ar – A ≥ 30 ms, IT > 2,8 m/s, LAVi > 34 mL/m²",`${s.p} positif(s) sur ${k} évalué(s)`],x="Règle de décision non précisée par l’ASE 2025 : règle de la majorité (> 50 % des indicateurs disponibles) reprise des recommandations ASE/EACVI 2016.";
+ if(k<2)return O("warn","Données insuffisantes","",st,"Renseignez au moins 2 indicateurs. "+x);
+ return s.p*2>k?O("bad","POG élevée probable",`${s.p} indicateur(s) positif(s) sur ${k}`,[...st,"> 50 % positifs"],x):s.p*2<k?O("ok","POG probablement normale",`${s.p} indicateur(s) positif(s) sur ${k}`,[...st,"< 50 % positifs"],x):O("warn","Indéterminée","50 % des indicateurs positifs",st,"Complétez les indicateurs manquants. "+x)}};
+function mk(t,c,txt,x){const s=cnt(c);if(s.p+s.n==0)return null;
+ return O("warn",t,`${s.p} marqueur(s) en faveur de pressions de remplissage élevées sur ${s.p+s.n} évalué(s)`,[`Marqueurs : ${txt}`],x)}
+function crit(c,txt,src=""){const s=cnt(c);if(s.p+s.n==0)return null;const st=[`Critères : ${txt}`,`${s.p} positif(s) sur ${s.p+s.n} évalué(s)`];
+ return s.p>=1?O("bad","Pression de remplissage élevée probable",`${s.p} critère(s) positif(s)`,st,src+"Le nombre minimal de critères n’est pas précisé : à confronter au tableau clinique."):O("ok","Pas de critère de pression élevée","Parmi les critères saisis",st)}
+
+const SHORT={ase:"Général",htx:"Greffe",fa:"FA",ms:"Sténose mitrale",mr:"Insuffisance mitrale",mac:"MAC",htp:"HTP",hcm:"CMH",rcm:"Restrictive",cp:"Constriction",lvad:"LVAD",chm:"Chir. mitrale / TEER"};
+const sm=items=>{const e=$("sum"),h=$("sumi");
+ if(!items.length){e.className="sum";h.innerHTML="<b>Saisissez les données</b>";return}
+ if(items.length===1){e.className="sum "+items[0].cls;h.innerHTML=`<b>${items[0].t}</b> <small>${items[0].s?items[0].s+" · ":""}${SHORT[items[0].a]}</small>`;return}
+ e.className="sum";h.innerHTML=items.map(i=>`<span class="si ${i.cls}"><b>${i.t}</b> <small>${SHORT[i.a]||""}</small></span>`).join("")};
+let LAST={r:[],out:[]};
+const yn=i=>{const x=$(i).value;return x===""?null:x==="1"};
+const _ase=run.ase;
+run.ase=function(){const o=_ase();if(!o)return o;
+ const ered=eRed(),ea=v("ea"),m=[bb()?gt("eel",13):gt("eem",14),le("lars",18),ea===null?null:(ea<=0.8||ea>=2),gt("lavi",34)],p=m.filter(x=>x===true).length,u=m.filter(x=>x===null).length;
+ let dd="indéterminée",tx="";
+ if(ered===true){if(p>=1){dd="présente";tx="e’ réduit et ≥ 1 marqueur"}else if(!u){dd="absente";tx="e’ réduit sans marqueur positif"}}
+ else if(ered===false){if(p>=2){dd="présente";tx="e’ préservé et ≥ 2 marqueurs"}else if(p+u<2){dd="absente";tx="e’ préservé et moins de 2 marqueurs positifs"}}
+ else if(p>=2){dd="présente";tx="≥ 2 marqueurs positifs"}
+ if(dd==="indéterminée"&&o.t==="Fonction diastolique normale"){dd="absente";tx="les 3 critères principaux sont normaux (Figure 3)"}
+ else if(dd!=="présente"&&/^Grade I{1,3}$/.test(o.t)){dd="présente";tx="grade établi par l’algorithme (Figure 3)"}
+ const mk4=`${bb()?"E/e’ latéral > 13":"E/e’ moyen > 14"}, LARS ≤ 18 %, E/A ≤ 0,8 ou ≥ 2, LAVi > 34`;
+ o.dd=dd;o.ddt=dd==="indéterminée"?`Dysfonction diastolique (Figure 2) : <b>non évaluable</b> — ${ered===null?"renseignez e’":"marqueurs insuffisants"} (${mk4})`:`Dysfonction diastolique (Figure 2) : <b>${dd}</b> — ${tx}`+(/Figure 3/.test(tx)?"":` (${p} positif(s) sur 4 : ${mk4})`);
+ const aa=v("ara");if(aa!==null&&aa>30&&!/^Grade I{2,3}$|^POG augmentée$/.test(o.t))o.x=(o.x?o.x+" ":"")+"Ar – A > 30 ms : en faveur d’une pression télédiastolique du VG élevée (LVEDP), qui peut coexister avec une POG moyenne normale.";
+ return o};
+const eV=()=>$("e").parentElement.style.display!=="none"?v("e"):null;
+const AUTO={em:()=>{const a=v("es"),b=v("el");return a!==null&&b!==null?(a+b)/2:null},
+ees:()=>{const e=eV(),m=v("es");return e!==null&&m!==null&&m>0?e/m:null},
+eel:()=>{const e=eV(),m=v("el");return e!==null&&m!==null&&m>0?e/m:null},
+eem:()=>{const e=eV(),m=v("em");return e!==null&&m!==null&&m>0?e/m:null}};
+function auto(){for(const k of CALC){const el=$(k),x=AUTO[k](),d=k==="em"?100:10;
+  if(x===null){el.value="";delete el.dataset.ex}else{el.value=String(Math.round(x*d)/d).replace(".",",");el.dataset.ex=String(x)}}}
+function route(){const o=[];["lvad","cp","chm","htx","fa","ms","mr","mac","htp","hcm","rcm"].forEach(k=>ck(k)&&o.push(k));if(!o.length)o.push("ase");return o}
+function dx0(a,o){const nd={fn:"fonction diastolique indéterminée (données insuffisantes)",lap:"indéterminée (données insuffisantes)"};
+ if(!o)return nd;const t=o.t;
+ if(/requis|incomplètes|insuffisantes/i.test(t))return nd;
+ if(a==="cp")return{fn:t.charAt(0).toLowerCase()+t.slice(1),lap:null};
+ if(["lvad","rcm","chm"].includes(a)){const m=/(\d+) marqueur\(s\).* sur (\d+)/.exec(o.s||"");return{fn:null,lap:"non déterminée"+(m?` (${m[1]} marqueur(s) sur ${m[2]} en faveur d’une élévation)`:"")}}
+ let fn=null,lap="indéterminée";
+ if(t==="Fonction diastolique normale")fn="fonction diastolique normale";
+ else if(/^Grade I{1,3}$/.test(t))fn="dysfonction diastolique de "+t.replace("Grade","grade");
+ else if(t==="POG augmentée")fn="dysfonction diastolique de grade II ou III";
+ else if(/^Indéterminé/.test(t))fn="fonction diastolique indéterminée";
+ if(t==="POG élevée probable")lap="probablement élevée";else if(/POG élevée|POG ≥ 15|POG augmentée|^Grade I{2,3}$/.test(t))lap="élevée";
+ else if(/POG normale|POG < 15|^Fonction diastolique normale$|^Grade I$/.test(t))lap="normale";
+ else if(t==="POG probablement normale")lap="probablement normale";
+ else if(t==="Pression de remplissage élevée probable")lap="probablement élevée";
+ else if(t==="Pas de critère de pression élevée")lap="pas d’argument pour une élévation";
+ if(a==="ase"&&o.dd&&!/^Grade|^POG augmentée$/.test(t)){if(o.dd==="présente")fn="dysfonction diastolique présente (non gradée)";else if(o.dd==="absente"&&fn!=="fonction diastolique normale")fn="pas de dysfonction diastolique"}
+ return{fn,lap}}
+function dx(a,o){const r=dx0(a,o),l=r.lap||"";r.hl=/élevée/.test(l)?"h":/normale|pas d’argument/.test(l)?"l":null;return r}
+function mesures(){const vis=e=>{let p=e;while(p&&p!==document.body){if(p.style&&p.style.display==="none")return false;p=p.parentElement}return true},out=[];
+ document.querySelectorAll("#fcore label,#frest label,#supp label").forEach(l=>{const i=l.querySelector("input[type=text],select");if(!i||i.value===""||!vis(l))return;
+  if(i.tagName==="SELECT"){out.push(l.firstChild.textContent.trim()+" : "+(i.value==="1"?"oui":"non"));return}
+  const m=/^(.*?)\s*\((.*)\)\s*$/.exec(l.firstChild.textContent.trim()),n=m?m[1]:l.firstChild.textContent.trim(),u=m?m[2]:"";
+  if(i.id==="age"){out.push(i.value.trim()+" ans");return}
+  out.push(n+" "+i.value.trim().replace(".",",")+(u&&u!=="ans"?" "+u:""))});
+ document.querySelectorAll("#calc .cv").forEach(d=>{const i=d.querySelector("input");if(d.style.display!=="none"&&i.value!=="")out.splice(out.length,0,d.firstChild.textContent+" "+i.value+(i.id==="em"?" cm/s":""))});
+ if(ck("itna"))out.push("IT non mesurable");
+ return out.join(", ")}
+function reportText(){const it=LAST.out.map(({a,o})=>({a,...dx(a,o)}));
+ const grp=(k,none)=>{const v=it.filter(i=>i[k]!=null);if(!v.length)return none;const d=[...new Set(v.map(i=>i[k]))];return d.length===1?d[0]:v.map(i=>`${i[k]} (${SHORT[i.a]})`).join(" ; ")};
+ const f=grp("fn",null),L=[];
+ if(f)L.push(f.charAt(0).toUpperCase()+f.slice(1));
+ L.push("Pression dans l’OG : "+grp("lap","non évaluée"));
+ const M=mesures();if(M)L.push("Mesures : "+M+".");
+ return L.join("\n")}
+function flash(ok){document.querySelectorAll("[data-cp]").forEach(b=>{if(!b._h)b._h=b.innerHTML;b.innerHTML=ok?"✓ Copié":"Copie impossible";b.classList.toggle("done",ok);clearTimeout(b._t);b._t=setTimeout(()=>{b.innerHTML=b._h;b.classList.remove("done")},2200)});
+ $("cpmsg").textContent=ok?"Compte rendu copié dans le presse-papiers.":"Copie automatique impossible ici : sélectionnez le texte de l’aperçu ci-dessous et copiez-le."}
+function gc(p,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+async function copyReport(){gc("copie-compte-rendu","Copie du compte rendu");const t=reportText();$("rep").value=t;let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const x=document.createElement("textarea");x.value=t;x.setAttribute("readonly","");x.style.cssText="position:fixed;left:-9999px;top:0;font-size:16px";document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);ok=document.execCommand("copy");x.remove()}catch(e2){}}
+ flash(ok);if(!ok){$("prev").open=true;setTimeout(()=>{$("rep").focus();$("rep").select()},60)}}
+/* ===== Annexe : algorithmes affichés avec le cheminement suivi ===== */
+const ALGOPEN=new Set(),f2=x=>String(x).replace(".",",");
+function fv(id){const el=$(id);if(!el)return"";if(el.tagName==="SELECT")return el.value===""?"":el.value==="1"?"oui":"non";
+ if(id==="tr"&&ck("itna"))return"non mesurable (< 2,8)";const x=el.value;if(x==="")return"";
+ const f=F.find(f=>f[0]===id),m=f&&/\(([^)]*)\)\s*$/.exec(f[1]),u=m?m[1]:(id==="em"?"cm/s":"");return x.replace(".",",")+(u&&u!=="ans"?" "+u:"")}
+const It=(t,ids,fn)=>({t,ids:[].concat(ids),fn}),Lf=(t,cls)=>({t,cls}),Rl=(t,when,go)=>({t,when,go});
+const CR=(title,items,c)=>{const s=cnt(c);return{start:"A",steps:{A:{t:title,items,rules:[Rl("Au moins 1 critère positif",()=>s.p>=1,Lf("Pression de remplissage élevée probable","bad")),Rl("Aucun critère positif",()=>s.p==0&&s.n>0,Lf("Pas de critère de pression élevée","ok"))]}}}};
+const INFO=(title,items)=>({start:"A",steps:{A:{t:title,items,rules:[Rl("Pas de règle de décision validée : interprétation clinique",()=>true,null)]}}});
+const ALGO={
+ase(){const ps=v("pasp"),r=[eRed(),bb()?ge("eel",13):any([ge("ees",15),ge("eel",13),ge("eem",14)]),ps!==null?ps>=35:ge("tr",2.8)],k=r.filter(x=>x!==null).length,n=r.filter(x=>x===true).length,ea=v("ea"),
+  a=any([le("sd",.67),le("lars",18),gt("lavi",34),le("ivrt",70)]),sp=[ge("pr",2),ge("pad",16),ge("lw",50),gt("ara",30),ge("val",50)],t=eT(),g=v("age")===null?"≤":"<";
+ return{start:"A",steps:{
+ A:{t:"Étape 1 — Trois critères principaux",items:[
+  It(bb()?`e’ latéral réduit (${g} ${f2(t[1])} cm/s) — BBG / stimulation : latéral seul`:`e’ réduit : septal ${g} ${f2(t[0])}, latéral ${g} ${f2(t[1])} ou moyen ${g} ${f2(t[2])} cm/s`+(v("age")!==null?" (seuils selon l’âge)":""),bb()?["el"]:["es","el","em"],()=>r[0]),
+  It(bb()?"E/e’ latéral ≥ 13 (BBG / stimulation)":"E/e’ élevé : septal ≥ 15, latéral ≥ 13 ou moyen ≥ 14",bb()?["eel"]:["ees","eel","eem"],()=>r[1]),
+  It(ps!==null?"PAPS ≥ 35 mmHg (prioritaire sur la vitesse IT)":"Vitesse IT ≥ 2,8 m/s (ou PAPS ≥ 35 mmHg si la POD est estimable)",ps!==null?["pasp"]:["tr"],()=>r[2])],
+  rules:[Rl("Les 3 critères normaux",()=>n==0&&k==3,Lf("Fonction diastolique normale","ok")),
+   Rl("Les 3 critères anormaux",()=>n==3,"G"),
+   Rl("e’ réduit seul",()=>n==1&&r[0]===true,"E"),
+   Rl("1 ou 2 critères anormaux (autre combinaison)",()=>n>=1,"B"),
+   Rl("Aucun critère anormal, mais au moins un non renseigné",()=>n==0&&k>0&&k<3,Lf("Données incomplètes","warn"))]},
+ E:{t:"e’ réduit seul — rapport E/A",items:[It("E/A ≤ 0,8","ea",()=>le("ea",.8))],
+  rules:[Rl("E/A ≤ 0,8",()=>ea!==null&&ea<=.8,Lf("Grade I","ok")),Rl("E/A > 0,8",()=>ea!==null&&ea>.8,"B")]},
+ B:{t:"Étape 2 — Marqueurs additionnels",items:[It("VP S/D ≤ 0,67","sd",()=>le("sd",.67)),It("LARS ≤ 18 %","lars",()=>le("lars",18)),It("LAVi > 34 mL/m²","lavi",()=>gt("lavi",34)),It("IVRT ≤ 70 ms","ivrt",()=>le("ivrt",70))],
+  rules:[Rl("Au moins 1 marqueur positif",()=>a===true,"G"),Rl("Tous les marqueurs saisis négatifs",()=>a===false,Lf("POG probablement normale","ok")),Rl("Aucun marqueur disponible",()=>a===null,"C")]},
+ C:{t:"Étape 3 — Méthodes de secours",items:[It("PR télédiastolique ≥ 2 m/s","pr",()=>sp[0]),It("PA diastolique ≥ 16 mmHg","pad",()=>sp[1]),It("Onde L ≥ 0,5 m/s","lw",()=>sp[2]),It("Ar – A > 30 ms","ara",()=>sp[3]),It("Baisse de E/A ≥ 50 % au Valsalva","val",()=>sp[4])],
+  rules:[Rl("Au moins 1 méthode positive",()=>sp.includes(true),"G"),Rl("Toutes les méthodes saisies négatives",()=>sp.includes(false),Lf("Indéterminé","warn"))]},
+ G:{t:"POG augmentée — grade selon E/A",items:[It("E/A","ea",()=>null)],
+  rules:[Rl("E/A < 2",()=>ea!==null&&ea<2,Lf("Grade II","bad")),Rl("E/A ≥ 2",()=>ea!==null&&ea>=2,Lf("Grade III","bad"))]}}}},
+fa(){const c=[ge("e",100),gt("ees",11),any([gt("tr",2.8),gt("pasp",35)]),le("dt",160)],s=cnt(c),d=cnt([lt("lars",18),lt("sd",1),gt("bmi",30)]);
+ return{start:"A",steps:{
+ A:{t:"Étape 1 — Quatre critères",items:[It("E ≥ 1 m/s","e",()=>c[0]),It("E/e’ septal > 11","ees",()=>c[1]),It("Vitesse IT > 2,8 m/s ou PAPS > 35 mmHg",["tr","pasp"],()=>c[2]),It("TD de l’onde E ≤ 160 ms","dt",()=>c[3])],
+  rules:[Rl("≥ 3 critères positifs",()=>s.p>=3,Lf("POG élevée","bad")),Rl("≥ 3 critères négatifs",()=>s.n>=3,Lf("POG normale","ok")),Rl("Autres cas",()=>s.p+s.n>0,"B")]},
+ B:{t:"Étape 2 — Critères complémentaires",items:[It("LARS < 18 %","lars",()=>lt("lars",18)),It("VP S/D < 1","sd",()=>lt("sd",1)),It("IMC > 30 kg/m²","bmi",()=>gt("bmi",30))],
+  rules:[Rl("≥ 2 positifs",()=>d.p>=2,Lf("POG élevée","bad")),Rl("Aucun positif (au moins 2 négatifs)",()=>d.p==0&&d.n>=2,Lf("POG normale","ok")),Rl("Autres cas",()=>true,Lf("Indéterminée","warn"))]}}}},
+htx(){const x=v("eem"),s=v("srivr"),t=v("tr");return{start:"A",steps:{
+ A:{t:"E/e’ moyen",items:[It("E/e’ moyen","eem",()=>null)],rules:[Rl("< 7",()=>x!==null&&x<7,Lf("POG < 15 mmHg","ok")),Rl("> 14",()=>x!==null&&x>14,Lf("POG ≥ 15 mmHg","bad")),Rl("Entre 7 et 14",()=>x!==null,"B")]},
+ B:{t:"E/SRivr",items:[It("E/SRivr","srivr",()=>null)],rules:[Rl("≤ 200 cm",()=>s!==null&&s<=200,Lf("POG < 15 mmHg","ok")),Rl("> 200 cm",()=>s!==null&&s>200,Lf("POG ≥ 15 mmHg","bad")),Rl("Non mesuré",()=>s===null,"C")]},
+ C:{t:"Vitesse IT (CW)",items:[It("Vitesse IT","tr",()=>null)],rules:[Rl("≤ 2,8 m/s",()=>t!==null&&t<=2.8,Lf("POG < 15 mmHg","ok")),Rl("> 2,8 m/s",()=>t!==null&&t>2.8,Lf("POG ≥ 15 mmHg","bad"))]}}}},
+htp(){const ea=v("ea"),e=v("e"),r=eRed(),l=v("lars"),h=v("eel");return{start:"A",steps:{
+ A:{t:"Rapport E/A (point d’entrée)",items:[It("E/A","ea",()=>null),It("Onde E","e",()=>null)],
+  rules:[Rl("E/A ≤ 0,8 et E ≤ 0,5 m/s (HTP probablement précapillaire)",()=>ea!==null&&ea<=.8&&e!==null&&e<=50,Lf("POG normale","ok")),Rl("E/A ≥ 2",()=>ea!==null&&ea>=2,"E"),
+   Rl("E/A ≤ 0,8 et E > 0,5 m/s, ou E/A entre 0,8 et 2",()=>ea!==null&&ea<2&&(ea>.8||(e!==null&&e>50)),"L")]},
+ E:{t:"E/A ≥ 2 — e’ réduit ?",items:[It("e’ réduit (seuils selon l’âge)",["es","el","em"],()=>r)],rules:[Rl("Oui (HTP probablement postcapillaire)",()=>r===true,Lf("POG élevée","bad")),Rl("Non",()=>r===false,Lf("Indéterminée","warn"))]},
+ L:{t:"LARS",items:[It("LARS","lars",()=>null)],rules:[Rl("> 18 %",()=>l!==null&&l>18,Lf("POG normale","ok")),Rl("≤ 18 %",()=>l!==null&&l<=18,Lf("POG élevée","bad")),Rl("Non mesuré",()=>l===null,"H")]},
+ H:{t:"E/e’ latéral",items:[It("E/e’ latéral","eel",()=>null)],rules:[Rl("< 8",()=>h!==null&&h<8,Lf("POG normale","ok")),Rl("> 13",()=>h!==null&&h>13,Lf("POG élevée","bad")),Rl("Entre 8 et 13",()=>h!==null,Lf("Indéterminée","warn"))]}}}},
+mac(){const ea=v("ea"),i=v("ivrt");return{start:"A",steps:{
+ A:{t:"Rapport E/A",items:[It("E/A","ea",()=>null)],rules:[Rl("< 0,8",()=>ea!==null&&ea<.8,Lf("POG normale","ok")),Rl("> 1,8",()=>ea!==null&&ea>1.8,Lf("POG élevée","bad")),Rl("Entre 0,8 et 1,8",()=>ea!==null,"B")]},
+ B:{t:"IVRT",items:[It("IVRT","ivrt",()=>null)],rules:[Rl("≥ 80 ms",()=>i!==null&&i>=80,Lf("POG normale","ok")),Rl("< 80 ms",()=>i!==null&&i<80,Lf("POG élevée","bad"))]}}}},
+cp(){const ea=v("ea"),a=yn("ivc"),b=yn("sep"),m=v("es"),l=v("el"),h=v("hv"),sv=yn("svc"),rev=l!==null&&m!==null&&m>l,
+  base=m===null?"":m>8?"Péricardite constrictive":"Constriction et restriction mixtes",end=rev?"Constriction très probable":base;
+ return{start:"A",steps:{
+ A:{t:"Point d’entrée",items:[It("E/A > 0,8","ea",()=>gt("ea",.8)),It("VCI dilatée","ivc",()=>a)],rules:[Rl("E/A > 0,8 et VCI dilatée",()=>ea!==null&&a!==null&&ea>.8&&a,"S"),Rl("Sinon",()=>ea!==null&&a!==null,Lf("Constriction / restriction peu probable","ok"))]},
+ S:{t:"Étape 1 — Mouvement septal respirophasique",items:[It("Mouvement septal respirophasique","sep",()=>b)],rules:[Rl("Non",()=>b===false,Lf("Cardiomyopathie restrictive","warn")),Rl("Oui",()=>b===true,"M")]},
+ M:{t:"Étape 2 — e’ médial (septal)",items:[It("e’ médial","es",()=>null)],rules:[Rl("< 6 cm/s",()=>m!==null&&m<6,Lf("Cardiomyopathie restrictive","warn")),Rl("6 à 8 cm/s : constriction et restriction mixtes",()=>m!==null&&m>=6&&m<=8,"R"),Rl("> 8 cm/s : péricardite constrictive",()=>m!==null&&m>8,"R")]},
+ R:{t:"Étape 3 — Annulus reversus",items:[It("e’ septal > e’ latéral",["es","el"],()=>l===null||m===null?null:m>l)],rules:[Rl("Oui : constriction très probable, poursuivre",()=>rev,"H"),Rl("Non ou e’ latéral non mesuré : poursuivre",()=>!rev,"H")]},
+ H:{t:"Étape 4 — Veines hépatiques",items:[It("Rapport inversion expiratoire / flux direct ≥ 0,8","hv",()=>ge("hv",.8))],rules:[Rl("≥ 0,8",()=>h!==null&&h>=.8,Lf("Constriction certaine","bad")),Rl("< 0,8",()=>h!==null&&h<.8,"V"),Rl("Non mesuré",()=>h===null,Lf(end,rev?"bad":"warn"))]},
+ V:{t:"Étape 5 — Flux de la VCS",items:[It("Augmentation inspiratoire du flux systolique direct","svc",()=>sv)],rules:[Rl("Oui",()=>sv===true,Lf(rev?"Constriction très probable":"Variations exagérées de pression intrathoracique",rev?"bad":"warn")),Rl("Non ou non renseigné",()=>sv!==true,Lf(end,rev?"bad":"warn"))]}}}},
+hcm(){const c=[gt("eem",14),ge("ara",30),gt("tr",2.8),gt("lavi",34)],s=cnt(c),k=s.p+s.n;return{start:"A",steps:{
+ A:{t:"Indicateurs (règle de la majorité, ASE/EACVI 2016)",items:[It("E/e’ moyen > 14","eem",()=>c[0]),It("Ar – A ≥ 30 ms","ara",()=>c[1]),It("Vitesse IT > 2,8 m/s","tr",()=>c[2]),It("LAVi > 34 mL/m²","lavi",()=>c[3])],
+  rules:[Rl("Moins de 2 indicateurs renseignés",()=>k>0&&k<2,Lf("Données insuffisantes","warn")),Rl("> 50 % positifs",()=>k>=2&&s.p*2>k,Lf("POG élevée probable","bad")),Rl("< 50 % positifs",()=>k>=2&&s.p*2<k,Lf("POG probablement normale","ok")),Rl("50 % positifs",()=>k>=2&&s.p*2==k,Lf("Indéterminée","warn"))]}}}},
+ms(){const c=[lt("ivrt",60),gt("apk",1.5),lt("rt",4.2)];return CR("Critères (seuils ASE/EACVI 2016)",[It("IVRT < 60 ms","ivrt",()=>c[0]),It("A mitrale > 1,5 m/s","apk",()=>c[1]),It("IVRT / TE-e’ < 4,2","rt",()=>c[2])],c)},
+mr(){const c=[gt("ara",30),lt("rt",5.6),lt("ivrt",60),ck("fevgalt")?gt("eem",14):null];return CR("Critères",[It("Ar – A > 30 ms","ara",()=>c[0]),It("IVRT / TE-e’ < 5,6","rt",()=>c[1]),It("IVRT < 60 ms (ASE/EACVI 2016)","ivrt",()=>c[2]),It("E/e’ moyen > 14 (seulement si FEVG altérée)","eem",()=>c[3])],c)},
+lvad(){return INFO("Indicateurs de pressions de remplissage élevées (tableau 7)",[It("E/A > 2","ea",()=>gt("ea",2)),It("POD > 10 mmHg","rap",()=>gt("rap",10)),It("PAPS > 40 mmHg","pasp",()=>gt("pasp",40)),It("E/e’ moyen > 14 ou septal ≥ 15",["eem","ees"],()=>any([gt("eem",14),ge("ees",15)])),It("LAVi > 33 mL/m²","lavi",()=>gt("lavi",33))])},
+rcm(){return INFO("Indicateurs de pressions de remplissage élevées (tableau 7)",[It("E/e’ moyen > 14","eem",()=>gt("eem",14)),It("TD < 140 ms (spécifique, peu sensible)","dt",()=>lt("dt",140)),It("E/A > 2,5 (spécifique, peu sensible)","ea",()=>gt("ea",2.5)),It("IVRT < 50 ms (spécifique, peu sensible)","ivrt",()=>lt("ivrt",50))])},
+chm(){return INFO("Marqueurs après chirurgie mitrale / TEER",[It("Vitesse IT ≥ 2,8 m/s ou PAPS ≥ 35 mmHg",["tr","pasp"],()=>any([ge("tr",2.8),ge("pasp",35)])),It("Vitesse du shunt interauriculaire > 1,7 m/s (après TEER)","shv",()=>gt("shv",1.7)),It("POD (POG estimée = 4V² + POD)","rap",()=>null)])}};
+function walk(A){const path=[];let id=A.start,leaf=null,n=0;
+ while(id&&n++<20){const s=A.steps[id];let hit=-1;for(let i=0;i<s.rules.length;i++){let w=null;try{w=s.rules[i].when()}catch(e){}if(w===true){hit=i;break}}
+  path.push({id,hit});if(hit<0)break;const g=s.rules[hit].go;if(g&&typeof g==="object"){leaf=g;break}id=g}
+ return{path,leaf}}
+function algoHTML(a){if(!ALGO[a])return"";const A=ALGO[a](),{path}=walk(A),pm=new Map(path.map(p=>[p.id,p.hit]));
+ const tgt=g=>g==null?"":typeof g==="object"?` → <b class="lf ${g.cls||""}">${g.t}</b>`:` → <span class="go">${A.steps[g].t}</span>`;
+ const step=id=>{const s=A.steps[id],on=pm.has(id),hit=on?pm.get(id):-2;
+  return `<div class="as${on?" on":""}"><div class="ast">${s.t}${on&&hit<0?' <span class="await">en attente de données</span>':""}</div>`+
+  `<ul class="ai">${s.items.map(it=>{let st=null;try{st=it.fn()}catch(e){}const val=it.ids.map(fv).filter(Boolean).join(" · ");
+   return `<li class="${st===true?"p":st===false?"n":""}"><span class="am">${st===true?"✓":st===false?"✗":"·"}</span><span>${it.t}</span><span class="av">${val||"—"}</span></li>`}).join("")}</ul>`+
+  `<ul class="ar">${s.rules.map((r,i)=>`<li class="${hit===i?"hit":""}">${r.t}${tgt(r.go)}</li>`).join("")}</ul></div>`};
+ return `<details class="algo" data-alg="${a}"${ALGOPEN.has(a)?" open":""}><summary>Afficher l’algorithme et vérifier le cheminement</summary>`+
+  `<div class="algl"><span class="p">✓ critère rempli</span> · <span class="n">✗ non rempli</span> · — non renseigné · étapes et branches suivies surlignées</div>${Object.keys(A.steps).map(step).join("")}</details>`}
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("algo"))d.open?ALGOPEN.add(d.dataset.alg):ALGOPEN.delete(d.dataset.alg)},true);
+
+function upd(){document.querySelectorAll(".chip").forEach(l=>l.classList.toggle("on",l.firstElementChild.checked));const r=route();
+ $("why").innerHTML=(r.length>1?"Plusieurs situations cochées : un résultat par algorithme. ":"")+r.map(k=>`<span class="tag">${ALG[k]}</span>`).join("");
+ $("warns").innerHTML=MOD.filter(m=>WARN[m[0]]&&ck(m[0])).map(m=>`<div class="w">${WARN[m[0]]}</div>`).join("")+SURG.filter(m=>ck(m[0])).map(m=>`<div class="w">${SWARN[m[0]]}</div>`).join("");
+ document.querySelectorAll("#fields label").forEach(l=>l.style.display=l.dataset.a.split(" ").some(k=>r.includes(k))?"":"none");
+ $("suppd").style.display=r.includes("ase")?"":"none";
+ $("fh").innerHTML='Seuls les champs utilisés par l’algorithme sont affichés ; aucun n’est obligatoire — <span class="leg"></span>valeur anormale';
+ auto();$("tr").disabled=ck("itna");if(ck("itna"))$("tr").value="";markAb(r);showCalc(r);
+ const out=r.map(a=>{let o=run[a]();if(o&&ck("itna")&&["ase","fa","htx","hcm"].includes(a))o={...o,st:[...o.st,"IT non mesurable sans signe d’HTP → vitesse IT considérée < 2,8 m/s (convention locale, hors ASE)"]};return{a,o}});
+ if(!SUPPMAN){const need=out.some(x=>x.o&&x.o.t==="Indéterminé"&&x.o.s==="Marqueurs de POG manquants")||[...document.querySelectorAll("#supp input")].some(i=>i.value!=="");if($("suppd").open!==need){SUPPAUTO=true;$("suppd").open=need}}
+ LAST={r,out};const hl=out.map(x=>dx(x.a,x.o).hl),div=hl.includes("h")&&hl.includes("l");
+ $("res").innerHTML=(div?`<div class="w" style="margin:0 0 12px"><b>Résultats divergents</b> selon les contextes cochés : à interpréter avec le contexte clinique (voir chaque carte).</div>`:"")+`<div class="rgrid">`+out.map(({a,o})=>o?`<div class="rc ${o.cls}"><div class="hint">${ALG[a]}</div><div class="big">${o.t}</div>`+(o.s?`<div>${o.s}</div>`:"")+(o.ddt?`<div class="dd">${o.ddt}</div>`:"")+(o.x?`<div class="w">${o.x}</div>`:"")+(o.st.length?`<div class="hint" style="margin-top:8px">Cheminement :</div><ol>${o.st.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+algoHTML(a)+`</div>`:`<div class="rc"><div class="hint">${ALG[a]}</div><div class="hint">Saisissez les données.</div>${algoHTML(a)}</div>`).join("")+`</div>`;
+ sm([...out.filter(x=>x.o).map(x=>({a:x.a,cls:x.o.cls,t:x.o.t,s:/^Grade/.test(x.o.t)?x.o.s:""})),...(div?[{a:"",cls:"warn",t:"⚠ Résultats divergents"}]:[])]);
+ $("rep").value=reportText()}
+
+/* ===== Import copier-coller (ViewPoint / EchoPAC) ===== */
+const NUM="(-?\\d+(?:[.,]\\d+)?)",UNIT="(cm\\/s|mm\\/s|m\\/s|msec|ms|mmhg|%|ml\\/m²|ml\\/m2|ml|cm\\/m²|cm|kg\\/m²|kg\\/m2|ans|years|yrs|s)";
+/* [champ, motifs (regex), type d'unité] — les motifs les plus spécifiques d'abord */
+const IMP=[
+ ["ees_m",["MV E\\s*/\\s*E' ?Sept(?:al)?","E\\s*/\\s*E' ?sept\\.","E\\s*/\\s*E' ?sept(?:al)?","E\\s*/\\s*e' septal"],"x"],
+ ["eel_m",["MV E\\s*/\\s*E' ?Lat(?:eral|éral)?","E\\s*/\\s*E' ?lat\\.","E\\s*/\\s*E' ?lat(?:eral|éral)?"],"x"],
+ ["eem_m",["MV E\\s*/\\s*E' ?(?:Avg|Average|Mean|Moy(?:en)?)","E\\s*/\\s*E' ?(?:avg|average|mean|moy(?:en|\\.)?)","Average E\\s*/\\s*E'"],"x"],
+ ["em_m",["MV E' ?(?:Avg|Average|Mean|Moy(?:en)?)","(?<!/\\s?)E' ?(?:avg|average|mean|moy(?:en|\\.)?)"],"cms"],
+ ["es",["MV E' ?Sept(?:al)?","(?<!/\\s?)E' ?Sept(?:al)?\\.?","(?<!/\\s?)e' ?septal","Sep(?:tal)? E'","LV E'\\s?\\(s\\)","(?<!/\\s?)E' ?m[ée]d(?:ial)?"],"cms"],
+ ["el",["MV E' ?Lat(?:eral|éral)?","(?<!/\\s?)E' ?Lat(?:eral|éral)?\\.?","Lat(?:eral)? E'","LV E'\\s?\\(l\\)"],"cms"],
+ ["ea",["MV E\\s*/\\s*A(?: Ratio)?","(?<![\\w'])E\\s*/\\s*A(?: ratio)?(?!')","Rapport E\\s*/\\s*A"],"x"],
+ ["e",["MV (?:Peak )?E Vel(?:ocity)?\\.?","MV E Wave","(?<![\\w/])E Vel(?:ocity)?","Vit(?:esse|\\.)? (?:max )?E(?: VM| mitrale)?(?![\\w'/])","(?<!TD |DT )Onde E(?: mitrale)?(?![\\w'/])","Peak E(?![\\w'])"],"ms"],
+ ["apk",["MV (?:Peak )?A Vel(?:ocity)?\\.?","MV A Wave","(?<![\\w/])A Vel(?:ocity)?","Vit(?:esse|\\.)? (?:max )?A(?: VM| mitrale)?(?![\\w'/])","Onde A(?: mitrale)?(?![\\w'/])"],"ms"],
+ ["dt",["MV Dec\\.? ?T(?:ime)?","Td[ée]c\\.?","MV DecT","Dec(?:eleration)?\\.? Time","Temps de d[ée]c[ée]l[ée]ration","(?<![\\w])(?:TD|DT)(?: onde E| E)?(?![\\w/])"],"ms_t"],
+ ["tr",["TR Vmax","TR (?:Peak|Max) Vel(?:ocity)?","TR Vel(?:ocity)?","Vmax IT","IT Vmax","V(?:it(?:esse)?)?\\.? ?max(?:imale)? (?:de l'|d')?IT","Vitesse IT"],"ms"],
+ ["pasp",["RVSP","PSVD","PASP","sPAP","PAPS","PAP syst(?:olique)?","Pression art[ée]rielle pulmonaire systolique"],"x"],
+ ["rap",["RAP","POD(?: estim[ée]e)?","RA Pressure","Pression OD"],"x"],
+ ["lavi",["LA ?ESV (?:Index|i)","(?:VTS|Vol|V|VOG)\\.? ?ind\\.? ?OG","(?:VTS|Vol\\.?|V) ?OG ?ind(?:ex[ée]?)?\\.?","VOGind","LAESVi","LAVi?(?: ?Index)?","LA Vol(?:ume)?\\.? ?(?:Index|i)","LA Vol(?:ume)?\\.? (?:A-L|MOD|BP|biplan)[^\\d\\n]{0,15}(?:Index|i)","VOG ?(?:index[ée]?|i)","Vol(?:ume)? OG index[ée]?","Volume de l'OG index[ée]"],"x"],
+ ["ivrt",["IVRT","TRIV","Temps de relaxation isovolum[ée]trique"],"ms_t"],
+ ["pvs_m",["Vmax S (?:Veine Pulm(?:onaire)?|V\\.? ?Pulm\\.?|VP)","(?:PV|P ?Vein|Pulm(?:onary)? Vein) S (?:Vel(?:ocity)?|Vmax|Wave)","Onde S (?:VP|veine pulm(?:onaire)?)"],"ms"],
+ ["pvd_m",["Vmax D (?:Veine Pulm(?:onaire)?|V\\.? ?Pulm\\.?|VP)","(?:PV|P ?Vein|Pulm(?:onary)? Vein) D (?:Vel(?:ocity)?|Vmax|Wave)","Onde D (?:VP|veine pulm(?:onaire)?)"],"ms"],
+ ["ard_m",["Dur(?:[ée]e)? A(?:r)? (?:Veine Pulm(?:onaire)?|V\\.? ?Pulm\\.?|VP)","(?:PV|P ?Vein|Pulm(?:onary)? Vein) Ar? Dur(?:ation)?","Ar Dur(?:ation)?"],"ms_t"],
+ ["mad_m",["Dur(?:[ée]e)? A(?: VM| mitrale)","MV A Dur(?:ation)?"],"ms_t"],
+ ["sd",["PV S\\s*/\\s*D(?: Ratio)?","P ?Vein S\\s*/\\s*D(?: Ratio)?","Pulm(?:onary)? Vein S\\s*/\\s*D","VP S\\s*/\\s*D","Rapport S\\s*/\\s*D"],"x"],
+ ["lars",["LASr","LA ?S[- ]?r","LA Strain (?:Res(?:ervoir)?|R)","LA reservoir strain","LARS","Strain (?:de l'|d')?OG(?: en)? (?:phase )?r[ée]servoir","D[ée]f(?:ormation)? (?:de l')?OG (?:phase )?r[ée]servoir"],"pct"],
+ ["ara",["(?:PV )?Ar ?(?:Dur(?:ation)?)? ?- ?(?:MV )?A ?(?:Dur(?:ation)?)?","Ar-A","Ar - A"],"ms_t"],
+ ["bmi",["BMI","IMC"],"x"],
+ ["pr",["PR (?:End[- ]?Diast(?:olic)?|ED|Tél[ée]diast(?:olique)?) Vel(?:ocity)?","PR end[- ]diastolic velocity","Vitesse t[ée]l[ée]diastolique (?:de l')?IP"],"ms"],
+ ["pad",["PADP","PA ?Diast(?:olic)? (?:Pressure|P)","PAPd","PAP diast(?:olique)?"],"x"],
+ ["lw",["(?:MV )?L[- ]?Wave(?: Vel(?:ocity)?)?","Onde L(?: mitrale)?"],"ms"],
+ ["age",["(?:Patient )?Age","[ÂA]ge"],"age"]
+];
+const LBL={es:"e’ septal",el:"e’ latéral",e:"Onde E",apk:"Vitesse A mitrale",ea:"E/A",dt:"TD onde E",tr:"Vitesse IT",pasp:"PAPS",rap:"POD",lavi:"LAVi",ivrt:"IVRT",sd:"VP S/D",lars:"LARS",ara:"Ar – A",bmi:"IMC",pr:"PR télédiastolique",pad:"PA diastolique",lw:"Onde L",age:"Âge",ees_m:"E/e’ septal (machine)",eel_m:"E/e’ latéral (machine)",eem_m:"E/e’ moyen (machine)",em_m:"e’ moyen (machine)"};
+const UO={cms:"cm/s",ms:"m/s",ms_t:"ms",pct:"%",x:"",age:"ans"},UF={pasp:"mmHg",rap:"mmHg",pad:"mmHg",lavi:"mL/m²",bmi:"kg/m²"};
+function impNorm(t){return t.replace(/[￼﻿​-‍]/g,"").replace(/ | | /g," ").replace(/[’´`‘′ʹ]/g,"'").replace(/[–—−]/g,"-").replace(/[ \t]+/g," ")}
+function impConv(k,ty,x,u){u=(u||"").toLowerCase();
+ if(ty==="cms"){if(u==="m/s"||(!u&&x<1))return x*100;if(u==="mm/s")return x/10;return x}
+ if(ty==="ms"){if(u==="cm/s"||(!u&&x>6))return x/100;if(u==="mm/s")return x/1000;return x}
+ if(ty==="ms_t"){if(u==="s"||(!u&&x<1&&k!=="ara"))return x*1000;return x}
+ if(ty==="pct")return Math.abs(x);
+ return x}
+function impParse(txt){const t=impNorm(txt),found={},used=[];
+ for(const[k,pats,ty] of IMP){
+  const cands=[];
+  for(const p of pats){const re=new RegExp("(?<![\\w])("+p+")\\.?(?:[ \\t]?(?:VM|VT))?(?![\\w'/])[ \\t]*(?:\\([^)\\n]{0,25}\\))?\\s*[:=]?\\s*"+NUM+"(?![\\d])(?:\\s*"+UNIT+"(?![\\w/²]))?","gi");let m;
+   while((m=re.exec(t))){const a=m.index,b=a+m[0].length;if(k==="lavi"&&/^ml$/i.test(m[3]||""))continue;if(used.some(([x,y])=>a<y&&b>x)||cands.some(c=>a<c.b&&b>c.a))continue;cands.push({a,b,lab:m[1],raw:m[2],u:m[3]||"",full:m[0],pref:/\b(?:BP|BIP|biplan|MOD|MdD)\b/i.test(m[0])?1:0})}}
+  if(!cands.length)continue;
+  cands.sort((p,q)=>q.pref-p.pref||p.a-q.a);const c=cands[0];
+  for(const x of cands)used.push([x.a,x.b]);
+  const x=parseFloat(c.raw.replace(",","."));if(isNaN(x))continue;
+  let y=impConv(k,ty,x,c.u);y=Math.round(y*1000)/1000;
+  found[k]={lab:c.lab.trim(),raw:c.raw+(c.u?" "+c.u:""),val:y,ty,n:cands.length,full:c.full}}
+ if(!found.sd&&found.pvs_m&&found.pvd_m&&found.pvd_m.val>0)found.sd={lab:`calculé : S / D (${fmt(found.pvs_m.val)} / ${fmt(found.pvd_m.val)} m/s)`,raw:"",val:Math.round(found.pvs_m.val/found.pvd_m.val*100)/100,ty:"x",n:1,calc:1};
+ if(!found.ara&&found.ard_m&&found.mad_m)found.ara={lab:`calculé : Ar – A (${fmt(found.ard_m.val)} – ${fmt(found.mad_m.val)} ms)`,raw:"",val:Math.round(found.ard_m.val-found.mad_m.val),ty:"ms_t",n:1,calc:1};
+ IMPNOTE=found.ard_m&&!found.mad_m&&!found.ara?`Durée de l’onde Ar des veines pulmonaires trouvée (${fmt(found.ard_m.val)} ms) mais pas la durée de l’onde A mitrale : Ar – A non calculable.`:"";
+ delete found.pvs_m;delete found.pvd_m;delete found.ard_m;delete found.mad_m;
+ if(!found.ea&&found.e&&found.apk&&found.apk.val>0)found.ea={lab:"calculé : E / A",raw:"",val:Math.round(found.e.val/found.apk.val*100)/100,ty:"x",n:1,calc:1};
+ return found}
+const fmt=x=>String(x).replace(".",",");
+let IMPF=null,IMPNOTE="";
+function impShow(f){IMPF=f;const box=$("impr"),ok=$("impok");
+ if(!f){box.innerHTML="";ok.disabled=true;return}
+ const ks=Object.keys(f).filter(k=>!/_m$/.test(k)),cs=Object.keys(f).filter(k=>/_m$/.test(k));
+ if(!ks.length){box.innerHTML='<div class="w">Aucune mesure reconnue. Vérifiez que le texte contient les libellés et les valeurs (ex. « MV E’ Sept 11 cm/s »).</div>';ok.disabled=true;return}
+ box.innerHTML='<table class="impt"><tr><th></th><th>Champ</th><th>Valeur</th><th>Texte reconnu</th></tr>'+ks.map(k=>`<tr><td><input type="checkbox" data-keep data-imp="${k}" checked></td><td>${LBL[k]}</td><td class="n">${fmt(f[k].val)} ${UF[k]||UO[f[k].ty]}</td><td><small>${f[k].calc?f[k].lab:esc((f[k].full||f[k].lab+" "+f[k].raw).replace(/\s+/g," ").trim())}${f[k].n>1?" · "+f[k].n+" valeurs trouvées, "+(/\b(?:BP|BIP|biplan|MOD|MdD)\b/i.test(f[k].lab+" "+f[k].raw+" "+(f[k].full||""))?"biplan retenu":"la première retenue"):""}</small></td></tr>`).join("")+'</table>'+(cs.length?'<div class="hint">Valeurs calculées par l’appareil (non importées, servent de contrôle) : '+cs.map(k=>LBL[k].replace(" (machine)","")+" "+fmt(f[k].val)).join(" · ")+'</div>':"")+(IMPNOTE?'<div class="hint">'+IMPNOTE+'</div>':"")+'<div id="impchk"></div>';
+ ok.disabled=false}
+function esc(x){return x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function impApply(){const f=IMPF;if(!f)return;
+ if($("impclr").checked){document.querySelectorAll("#fields input:not([data-keep]),#supp input:not([data-keep])").forEach(i=>{i.type=="checkbox"?i.checked=false:i.value="";delete i.dataset.ex});document.querySelectorAll("#fields select").forEach(i=>i.value="")}
+ const done=[];document.querySelectorAll("#impr input[data-imp]").forEach(c=>{if(!c.checked)return;const k=c.dataset.imp,el=$(k);if(!el)return;el.value=fmt(f[k].val);done.push(k)});
+ let itn=false;if(done.includes("tr"))$("itna").checked=false;else if(!done.includes("pasp")){$("itna").checked=true;itn=true}
+ upd();
+ const chk=[["em_m","em",.1],["eem_m","eem",.1],["ees_m","ees",.1],["eel_m","eel",.1]].map(([m,c])=>{if(!f[m])return null;const a=f[m].val,b=v(c);if(b===null)return null;return Math.abs(a-b)>Math.max(.15*a,.3)?`${LBL[m].replace(" (machine)","")} : appareil ${fmt(a)}, outil ${fmt(Math.round(b*10)/10)}`:null}).filter(Boolean);
+ const msg=`${done.length} champ(s) rempli(s). Vérifiez les valeurs avant d’utiliser le résultat.`+(itn?"<br>Pas de vitesse IT dans le texte collé : « IT non mesurable » a été coché (vitesse IT considérée < 2,8 m/s). Décochez-le s’il existe des signes d’HTP ou si l’IT a simplement été oubliée.":"")+(chk.length?`<br><b>Écart avec les valeurs calculées par l’appareil</b> — ${chk.join(" ; ")}. Vérifiez e’ et E.`:"");
+ const vis=id=>{let e=$(id);while(e&&e!==document.body){if(e.style&&e.style.display==="none")return false;e=e.parentElement}return true};
+ const man=[["age","l’âge"],["lars","le LARS (strain de l’OG)"],["pasp","la PAPS"]].filter(([k])=>$(k)&&$(k).value===""&&vis(k)).map(x=>x[1]);
+ const msg2=msg+(man.length?`<br><b>À saisir à la main</b> (absent de l’export ViewPoint) : ${man.join(", ")}.`:"");
+ $("impt").value="";$("impr").innerHTML=`<div class="w">${msg2}</div>`;IMPF=null;$("impok").disabled=true;
+ $("fcore").scrollIntoView({behavior:"smooth",block:"start"})}
+$("impt").addEventListener("input",ev=>{ev.stopPropagation();const t=$("impt").value.trim();impShow(t?impParse(t):null)});
+$("impr").addEventListener("input",ev=>ev.stopPropagation());$("impclr").addEventListener("input",ev=>ev.stopPropagation());
+$("impok").addEventListener("click",impApply);
+$("imppaste").addEventListener("click",async()=>{try{const t=await navigator.clipboard.readText();if(!t.trim()){impShow(null);$("impr").innerHTML='<div class="w">Le presse-papiers est vide : copiez d’abord les mesures dans ViewPoint.</div>';return}$("impt").value=t;impShow(impParse(t))}catch(e){$("impt").focus();$("impr").innerHTML='<div class="w">Le navigateur n’autorise pas la lecture du presse-papiers : cliquez dans la zone puis faites Ctrl + V.</div>'}});$("impx").addEventListener("click",()=>{$("impt").value="";impShow(null)});
+
+function reset(){$("impt").value="";impShow(null);document.querySelectorAll("input:not([data-keep])").forEach(i=>{i.type=="checkbox"?i.checked=false:i.value="";delete i.dataset.ex});document.querySelectorAll("#fields select").forEach(i=>i.value="");SUPPMAN=false;SUPPAUTO=true;$("suppd").open=false;upd()}
+let SUPPMAN=false,SUPPAUTO=false;$("suppd").addEventListener("toggle",()=>{if(SUPPAUTO)SUPPAUTO=false;else SUPPMAN=true});
+document.addEventListener("input",()=>upd());document.addEventListener("change",ev=>{if(ev.target.tagName==="SELECT")upd()});auto();upd();
+</script>
+<script data-goatcounter="https://anakorn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
