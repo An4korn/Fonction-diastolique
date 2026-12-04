@@ -26,7 +26,8 @@ h1{font-size:28px;margin:0 0 4px;letter-spacing:.01em}
 .tool p{margin:0;font-size:13.5px;color:var(--mut)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
 .v{background:var(--ac);color:#12161c;border-radius:20px;padding:1px 10px;font-weight:700;font-size:12px}
-.go{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px;color:var(--ac)}
+.tool:not(.soon){flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+.go{flex:none;font-weight:700;font-size:20px;color:var(--ac)}
 .tool.soon{border-left-color:var(--bd);opacity:.6;pointer-events:none}
 .tool.soon h2{color:var(--tx)}
 .disc{font-size:12px;color:var(--mut);margin:26px 0 0;padding-top:12px;border-top:1px solid var(--bd);line-height:1.5}
@@ -42,10 +43,10 @@ h1{font-size:28px;margin:0 0 4px;letter-spacing:.01em}
 <div class="sec">Outils disponibles</div>
 <div class="tools">
 <a class="tool" href="diastolique.html">
-<h2>Fonction diastolique du VG</h2>
-<p>Sélecteur d’algorithmes selon le contexte clinique, calculs automatiques et compte rendu à copier.</p>
-<div class="meta"><span class="v">V4.2</span><span class="tag">ASE 2025</span></div>
-<span class="go">Ouvrir l’outil →</span>
+<h2>Analyse fonction diastolique</h2><span class="go" aria-hidden="true">→</span>
+</a>
+<a class="tool" href="valeurs-normales.html">
+<h2>Valeurs normales et anormales en écho</h2><span class="go" aria-hidden="true">→</span>
 </a>
 <div class="tool soon" aria-disabled="true">
 <h2>D’autres outils à venir</h2>

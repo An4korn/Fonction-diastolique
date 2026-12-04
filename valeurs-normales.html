@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12161c">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFXUlEQVR4nO3dS64URxBG4cDyZu7ITJEXY5bmxRgx9exux4OSyi26I7semRl/RJ5PDBAgURl5Kvtxm8uXP/76x4BXfou+AOgiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7ROP79+8/oS5hKc71fBL9J7eOkvn7/EXglEygvVi6Ol/eQ2tS60F+p1sOKd7pqnrp3pFip0MlxZC5SN9Y1iZapEsepO0ZkdmelW6NEHNfOUoXxHZR0gfFx3HyUDZ9gW+rVBcfR6/mXYCIFlhb5aqXjM3OpJ/lWZWlhJ8egNYcfIZXWFRPH6LshZJT1FhUQx7Rzcto0661oMzuO+Y+gQwdabDm/mPqENOS51bi/tNhyns07OcJfUHS85yqtpWFSHOHT3N0ca5mFHDEjDp2B7i5MtsYqThkeh+BMdweHW2AJ14yNQ3msu8Z8s1//TQPj0Jnsz4+P/effPj+f/8DL+epc/1uD+hgVh85kH8vYvOzDHkasc/HHjehjSBw6w30uY+P1kVr3PrQ+Q9qXV0b7t7CrHAduKhvH27OBw+OtsnHgvppxcCp0UTOOg2iorWAcbHkvBeM4hZIaqsXBZndULQ50VCqOa8cGh42nThzscXd14kB3ReK4eWxw6rxUJI63Sn6NfrQKcby977cy6OOsCnF0wSPLs/RxHDw2cEH6OE5ph8Lh8YvfZ/5l86c/+tgI6WnaWbjWyWFdJ1v+pKkcx4UOyu/3KZXjGGqFjMrG0Tg2eP1yUNk4LjtyJKxwbFjVOIaeDYuUYYPiiPp+j98+P7cfR/7khOuZacTMR50c8/uY8xpV89gYNO2Bb4J9/f7jl39RXe9+fRS1unH34djnHOHfT7jhwlvpjWOjXhk24Qmpch+nCD6gjJ7tjFcrsn30ut1Djo0JU530Ula2j4bHo0Lt2Jgzz3nvc2TsY9MuY/6xMW2SU98EE+zj5tYWLsPmv0Mq2EfDz48PqQeUydMLePs8Vx8Nk4+N+XOL+dqKVB/X9rh8GRb4hTepPsRFzSryq7J5+5h5bAROKf7/lTWNb2p7/InntDLCbx6Jz3OET0GQwkwk4jCBWRw8D+YcG+HT2KjEYTITCaczB6E4TGkuL004NqQmoBWHhU6nvferlWGCcZjejOYQXLViHBb6EeVTv96LYBkmG4fJ9HHw4+x3aJZhIm+CNSi8PzaUbBmmfHJslGd3n/jq1OMw+Qlepr+uBHFYhjmelWJFOeKwJNM8KMta0sRheWbalmgVmeKwVJN9Kdf1J4vDss33UborzxeHJZyy5bzmlHFYtlnnutpd1jgsz8SzXOezxHFYhrnrX2FD7jhMe/rK13ZE+jhMdQ80r+qUCnGY3k6oXc81ReIwpf3QuZKb6sRhGruicA29lIrDovemUhlWLw6L26FiZVjJOCxin+qVYVXjsLm7VbIM0/+A8X1DP6JcNYtN2ZNjN27/apdhK8RhY3axfBm2SBzWey9XKMPWicP67egiZdhScViPfV2nDFstDru3u0uVYQvGYVf3eLUybM047PxOL1iGLRuHndnvNcuwleOwY7u+bBm2eBz2bu9XLsOIw/wCFi/DiGPz3AFlGHHsHmugjA1x/G9rgjJ29T/Pgcs4OeAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuP4DpQXJj+iDkW4AAAAASUVORK5CYII=">
+<meta name="description" content="Labo Echo : valeurs normales et anormales en échocardiographie (référentiel RBH) et analyse des mesures collées.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyZjVmYzQiLz48cGF0aCBkPSJNMzIgNTJDMTQgMzggMTAgMjggMTAgMjJhMTEgMTEgMCAwIDEgMjItMyAxMSAxMSAwIDAgMSAyMiAzYzAgNi00IDE2LTIyIDMweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xNCAzMWgxMGw0LTggNiAxNiA0LThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M2MjgyOCIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
+<title>Labo Echo – Valeurs normales et anormales</title>
+<style>
+/* VOICE clinique, sobre — IDEA le livret de valeurs de référence du labo d'écho — PICTURE les tableaux eux-mêmes, colorés par sévérité
+   COLOUR palette sombre du site (bleu #7aa2f7, vert/ambre/rouge de sévérité) — TYPE system-ui comme le site — LAYOUT une colonne, menu déroulant de rubriques et recherche collants */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark;--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mut:#9aa6b5;--bd:#2f3946;--ac:#7aa2f7;--ok:#4cc38a;--warn:#f0b429;--bad:#ff7b7b;--mild:#b7c7f5;--okb:#183326;--wb:#3a2f12;--bb:#3a1f1f;--lb:#1f2a40}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0 2px;text-align:center;text-wrap:balance}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px;text-align:center}
+.vb{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:12.5px;color:var(--mut)}.vb b{color:var(--tx)}.vb .v{background:var(--ac);color:#12161c;border-radius:20px;padding:1px 10px;font-weight:700;font-size:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;scroll-margin-top:190px}
+.card h2{font-size:16px;margin:0 0 8px;color:var(--ac)}h3{font-size:14px;margin:12px 0 6px}
+.hint,.disc{color:var(--mut);font-size:12.5px;margin:4px 0}.disc{font-size:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<a href="index.html" style="display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 4px;color:var(--ac);font-size:14px;text-decoration:none">← Labo Echo</a>
+<div class="vb" role="note"><span class="v">V1.3</span><span><b>Version de référence du 04/12/2026</b> · Auteur : Thomas Charlier · Revue prévue : 06/2027 · Source : valeurs RBH (Royal Brompton &amp; Harefield), avril 2019</span></div>
+<h1>Valeurs normales et anormales en échocardiographie</h1>
+<p class="sub">Analyse de vos mesures et recensement complet du document RBH « Echo Normal Values » — 19 rubriques</p>
+
+<style>
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 220px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px}
+#q:focus-visible,.chip:focus-within,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;margin:0;padding:7px 13px;border:1px solid var(--bd);border-radius:20px;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.25;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.chip input{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}.chip.on{background:var(--ac);border-color:var(--ac);color:#12161c;font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#cnt{font-size:12px;color:var(--mut);margin-left:auto}
+#go{flex:1 1 260px;padding:9px 34px 9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237aa2f7' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--tx);font-size:16px;appearance:none;-webkit-appearance:none;cursor:pointer}
+#go:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#top{flex:none;min-height:44px;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px;cursor:pointer}
+.row+.row{margin-top:8px}
+@media(max-width:600px){#leg{display:none}.bar{padding:8px 10px}#go,#q{padding:8px 10px}.bar .chip{padding:6px 10px;font-size:13px}#q{flex-basis:100%}.rs{font-size:12.5px}}
+</style>
+<div class="bar">
+ <div class="row">
+  <select id="go" aria-label="Aller à une rubrique"></select>
+  <button type="button" id="top" aria-label="Revenir en haut">↑ Haut</button>
+ </div>
+ <div class="row">
+  <input id="q" type="search" placeholder="Rechercher un paramètre (ex. TAPSE, SOR, VCI, PHT…)" autocomplete="off" aria-label="Rechercher un paramètre">
+  <label class="chip on"><input type="radio" name="sx" value="" checked><span>H + F</span></label>
+  <label class="chip"><input type="radio" name="sx" value="H"><span>Homme</span></label>
+  <label class="chip"><input type="radio" name="sx" value="F"><span>Femme</span></label>
+ </div>
+ <div class="leg" id="leg"><span><i style="background:var(--ok)"></i>Normal</span><span><i style="background:var(--mild)"></i>Léger</span><span><i style="background:var(--warn)"></i>Modéré, possible ou anormal non gradé</span><span><i style="background:var(--bad)"></i>Sévère / significatif</span><span id="cnt"></span></div>
+ <div class="rs hid" id="rs" role="status" aria-live="polite"></div>
+</div>
+<style>
+.rs{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);font-size:13px;cursor:pointer}
+.rs b{color:var(--tx)}.pl{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:700;color:#12161c;white-space:nowrap}
+.pl.n{background:var(--ok)}.pl.l{background:var(--mild)}.pl.m{background:var(--warn)}.pl.s{background:var(--bad)}.pl.x{background:var(--bd);color:var(--tx)}
+#paste{width:100%;min-height:110px;font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
+#paste:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.btns button{padding:9px 14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;cursor:pointer;font-size:14px;min-height:44px}
+.btns button.pr{background:var(--ac);border-color:var(--ac);color:#12161c;font-weight:700}
+.btns button.done{background:var(--ok);border-color:var(--ok);color:#12161c}
+#ares td{vertical-align:middle}#ares td:nth-child(2){white-space:nowrap}
+#ares .sub2{display:block;font-size:11.5px;color:var(--mut);font-weight:400}
+#ares h3{margin-top:14px}
+</style>
+<div class="card" id="an">
+ <h2>Analyse de mesures</h2>
+ <p class="hint">Collez les mesures du compte rendu ou de l’échographe, une ou plusieurs par ligne (ex. « TAPSE : 15 mm », « VTD VG 2D 68 mL/m² », « SOR IM 0,35 »). Le sexe se règle avec les pastilles du bandeau. Les valeurs restent dans votre navigateur.</p>
+ <textarea id="paste" spellcheck="false" aria-label="Mesures à analyser" placeholder="FEVG 48 %&#10;TAPSE 15 mm&#10;VOG indexé 39 mL/m²&#10;VCI 2,3 cm, collapsus 30 %"></textarea>
+ <div class="btns">
+  <button type="button" class="pr" id="cpy" data-cp>Copier le compte rendu</button>
+  <button type="button" id="ex">Insérer un exemple</button>
+  <button type="button" id="clr">Effacer</button>
+ </div>
+ <div id="ares"></div>
+</div>
+
+<style>
+.tw{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--bd);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:center;vertical-align:top}
+th{font-size:12.5px;background:var(--bg);font-weight:700;color:var(--mut)}
+td:first-child,th:first-child{text-align:left;color:var(--tx);font-weight:600}
+td:first-child{min-width:150px}
+tr:last-child td{border-bottom:0}
+th.n{color:var(--ok)}th.l{color:var(--mild)}th.m{color:var(--warn)}th.s{color:var(--bad)}
+td.n{background:var(--okb)}td.l{background:var(--lb)}td.m{background:var(--wb)}td.s{background:var(--bb)}
+td.t{text-align:left;font-size:13px}td.e{color:var(--mut)}
+.sx{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:1px 9px;margin-right:6px;background:var(--bg);border:1px solid var(--bd);color:var(--ac)}
+.nt{font-size:12.5px;color:var(--mut);margin:4px 0 0;padding-left:18px}.nt li{margin:2px 0}
+.w{background:var(--wb);border:1px solid var(--warn);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13px}
+.ref{font-size:11.5px;color:var(--mut);margin:8px 0 0;font-style:italic}
+mark{background:#7aa2f733;color:inherit;border-radius:3px}
+.hid{display:none!important}
+.empty{text-align:center;color:var(--mut);padding:20px}
+details{margin:10px 0 0;font-size:12.5px;color:var(--mut)}details summary{cursor:pointer;color:var(--ac);padding:4px 0}
+@media(max-width:600px){table{font-size:12.5px}th,td{padding:6px 6px}td:first-child{min-width:120px}}
+@media print{.bar{display:none}.card{break-inside:avoid}}
+</style>
+<div id="out"></div>
+<div class="empty hid" id="none">Aucun paramètre ne correspond à la recherche.</div>
+
+<p class="disc">Valeurs de référence recopiées du document source pour faciliter la consultation ; à confronter au contexte clinique. Certaines références datent de 2009–2017 et ont pu être actualisées depuis.</p>
+<details><summary>Abréviations</summary><p class="disc">SC : surface corporelle · VTD / VTS : volume télédiastolique / télésystolique · FEVG : fraction d’éjection du VG · DTDVG : diamètre télédiastolique du VG · OG / OD : oreillette gauche / droite · VD : ventricule droit · FAC : fraction de raccourcissement de surface · TAPSE : excursion systolique de l’anneau tricuspide · MPI : indice de performance myocardique (Tei) · VCI : veine cave inférieure · POD : pression dans l’OD · PAPS : pression artérielle pulmonaire systolique · PSVD : pression systolique du VD · IT : insuffisance tricuspide · CCVD / CCVG : chambre de chasse du VD / VG · ITV : intégrale temps-vitesse · RVP : résistances vasculaires pulmonaires (UW : unités Wood) · SVA : surface valvulaire aortique · GM : gradient moyen · PHT : temps de demi-pression · DSI / DVI / DPI : indice de perméabilité Doppler · SOE : surface orificielle effective · SOR : surface de l’orifice régurgitant · VR / FR : volume / fraction régurgitant(e) · VC : vena contracta · TA : temps d’accélération · PPM : mismatch patient-prothèse.</p></details>
+<p class="disc">Aide à l’interprétation à confronter au contexte clinique ; elle ne remplace pas le jugement du médecin.</p>
+<details><summary>Analyse des mesures : fonctionnement et limites</summary><div class="disc">
+<p>L’analyse reconnaît les intitulés français et anglais usuels et le format d’export des échographes (libellé, valeur et unité sur des lignes séparées). Les valeurs normales appliquées sont celles des tableaux ci-dessous ; les seuils manquants dans le document sont signalés :</p>
+<ul class="nt">
+<li>Diamètres aortiques : dilatation au-delà de la moyenne + 2 écarts-types (z-score), indexée à la SC si elle est fournie, sinon à la taille.</li>
+<li>PAPS estimée = gradient maximal d’IT (ou 4 × Vmax IT²) + POD estimée par la VCI ; grades d’HTP du document.</li>
+<li>Surface corporelle déduite d’un volume donné à la fois en mL et en mL/m², pour indexer les autres volumes.</li>
+<li>Strain de la paroi libre du VD classé selon son amplitude (−22 % normal, −15 % anormal).</li>
+<li>Sans précision de valve, VC, VR, FR et SOR sont lus comme une IM ; une mesure aortique, mitrale ou tricuspide non qualifiée est lue avec les seuils prothétiques si une prothèse de cette valve est mentionnée dans le texte.</li>
+<li>Non interprétés : fonction diastolique du VG (voir l’outil dédié), strain global du VG, paramètres absents du référentiel RBH.</li>
+</ul>
+<p>Les valeurs collées ne sont ni enregistrées ni transmises : tout est calculé dans votre navigateur. Seul le choix Homme / Femme est mémorisé sur cet appareil.</p><p><b>Statistiques d’usage :</b> la page utilise GoatCounter, un compteur anonyme sans cookie, qui enregistre uniquement le nombre de visites et de copies du compte rendu. Aucune valeur saisie n’est transmise.</p></div></details>
+<details><summary>Historique des versions</summary><div class="disc">
+<b>V1.3</b> — Relecture complète : RM sévère classé sévère, légende harmonisée, valeurs sous la normale signalées, prothèse détectée dans le texte, alias ambigus retirés, affichage mobile.<br>
+<b>V1.2</b> — Lecture des exports d’échographe, strain VD (GE), VCI insp/exp, PAPS estimée, SC déduite.<br>
+<b>V1.1</b> — Analyse des mesures collées, diamètres aortiques (z-score).<br>
+<b>V1.0</b> — Recensement des valeurs RBH (19 rubriques), recherche, filtre Homme / Femme, menu des rubriques.<br>
+Prochaine revue : juin 2027.</div></details>
+<p class="disc" style="text-align:center">Créé par Thomas Charlier · Version V1.3 · 04/12/2026</p>
+</main>
+<script>
+{
+const N="n",L="l",M="m",S="s",X="";
+const H4=["Normal","Légèrement anormal","Modérément anormal","Sévèrement anormal"],C4=[N,L,M,S];
+const LANG="Lang RM, et al. Recommendations for Chamber Quantification: An Update. Eur Heart J Cardiovasc Imaging 2015;16(3):233–271.";
+const RUD="Rudski LG, et al. Guidelines for the Echocardiographic Assessment of the Right Heart in Adults. J Am Soc Echocardiogr 2010;23:685–713.";
+const ZOG="Zoghbi WA, et al. Recommendations for Evaluation of Prosthetic Valves with Echocardiography and Doppler Ultrasound. J Am Soc Echocardiogr 2009;22:975–1014.";
+const BAU09="Baumgartner H, et al. Echocardiographic Assessment of Valve Stenosis: EAE/ASE Recommendations for Clinical Practice. J Am Soc Echocardiogr 2009;22:1–23.";
+const T=(h,c,r,o={})=>({k:"t",h,c,r,...o});
+const P=(html)=>({k:"p",html});
+
+const SEC=[
+{id:"vg-volumes",t:"VG – volumes et fraction d’éjection",b:[
+ T(["Paramètre",...H4],[X,...C4],[
+  ["VTD 2D indexé (mL/m²)","34–74","75–89","90–100","> 100"],
+  ["VTS 2D indexé (mL/m²)","11–31","32–38","39–45","> 45"],
+  ["VTD 3D indexé (mL/m²)","≤ 79","—","—","—"],
+  ["VTS 3D indexé (mL/m²)","≤ 32","—","—","—"],
+  ["FEVG (%)","> 52","41–51","30–40","< 30"]],{sx:"H"}),
+ T(["Paramètre",...H4],[X,...C4],[
+  ["VTD 2D indexé (mL/m²)","29–61","62–70","71–80","> 80"],
+  ["VTS 2D indexé (mL/m²)","8–24","25–32","33–40","> 40"],
+  ["VTD 3D indexé (mL/m²)","≤ 71","—","—","—"],
+  ["VTS 3D indexé (mL/m²)","≤ 28","—","—","—"],
+  ["FEVG (%)","> 54","41–53","30–40","< 30"]],{sx:"F"}),
+ {k:"w",html:"En cas d’insuffisance mitrale significative, une FEVG &lt; 60 % est anormale."},P("Le document écrit « &gt; 52 » et « &gt; 54 » ; 52 % (homme) et 54 % (femme) sont des bornes basses de la normale dans Lang 2015 et sont comptés comme normaux par l’analyse.")],ref:LANG},
+
+{id:"vg-dimensions",t:"VG – dimensions et épaisseurs",b:[
+ T(["Paramètre",...H4],[X,...C4],[
+  ["DTDVG / SC (cm/m²)","2,3–3,1","3,2–3,4","3,5–3,7","> 3,7"],
+  ["Septum interventriculaire (cm)","0,6–1,0","1,1–1,3","1,4–1,6","> 1,6"],
+  ["Paroi postérieure (cm)","0,6–1,0","1,1–1,3","1,4–1,6","> 1,6"]],{sx:"H"}),
+ T(["Paramètre",...H4],[X,...C4],[
+  ["DTDVG / SC (cm/m²)","2,2–3,0","3,1–3,3","3,4–3,6","> 3,6"],
+  ["Septum interventriculaire (cm)","0,6–0,9","1,0–1,2","1,3–1,5","> 1,5"],
+  ["Paroi postérieure (cm)","0,6–0,9","1,0–1,2","1,3–1,5","> 1,5"]],{sx:"F"})],ref:LANG},
+
+{id:"og",t:"Oreillette gauche – volume biplan indexé (homme et femme)",b:[
+ T(["Paramètre",...H4],[X,...C4],[["Volume OG / SC (mL/m²)","16–34","35–41","42–48","> 48"]])],ref:LANG},
+
+{id:"cavites-droites",t:"Cavités droites – dimensions normales",b:[
+ T(["OD / VD","Normal homme","Normal femme"],[X,N,N],[
+  ["Volume OD (mL/m²)","≤ 39","≤ 33"],
+  ["Diamètre OD (cm/m²)","≤ 2,2","≤ 2,2"],
+  ["Longueur OD (cm/m²)","≤ 2,7","≤ 2,8"],
+  ["Surface télédiastolique VD 2D (cm²/m²)","5–12,6","4,5–11,5"],
+  ["Surface télésystolique VD 2D (cm²/m²)","3–15","3–11"],
+  ["VTD VD 3D (mL/m²)","35–87","32–74"],
+  ["VTS VD 3D (mL/m²)","10–44","8–36"]],{t:"Oreillette et ventricule droits (indexés)"}),
+ T(["VD en coupe apicale centrée sur le VD","Normal (mm)"],[X,N],[
+  ["Diamètre basal du VD","≤ 41"],["Diamètre médian du VD","≤ 35"],["Longueur base-apex","≤ 83"],
+  ["Chambre de chasse VD (parasternale grand axe)","≤ 30"],["Épaisseur de la paroi libre du VD (sous-costale)","≤ 5"]],{t:"Diamètres du VD"}),
+ P("Diamètre et longueur de l’OD figurent en grisé dans le document. Pour le VD, donner en plus une estimation qualitative du degré de dilatation (rubrique suivante).")],ref:LANG},
+
+{id:"vd-taille",t:"VD – taille (évaluation qualitative)",b:[
+ T(["Taille du VD","Critères"],[X,X],[
+  ["Normale","Surface ou diamètre médian du VD inférieur à ceux du VG ; l’apex est formé par le VG"],
+  ["Dilatation modérée","Surface du VD comparable à celle du VG ; le VD peut partager l’apex"],
+  ["Dilatation sévère","Surface du VD supérieure à celle du VG ; le VD forme l’apex"]],{cls:[X,"t"],rc:[N,M,S]})],ref:RUD},
+
+{id:"vd-systolique",t:"VD – fonction systolique",b:[
+ T(["Paramètre","Normal"],[X,N],[
+  ["FAC (%)","> 35"],["TAPSE (mm)","> 17"],["Onde S’ tricuspide en DTI pulsé (cm/s)","> 9,5"],
+  ["Strain longitudinal de la paroi libre du VD","> −20 %"],
+  ["MPI (Doppler pulsé)","< 0,43"],["MPI (DTI)","< 0,54"],["FEVD 3D","> 45 %"]]),
+ P("MPI = (TCO − TEVD) / TEVD, où TCO est l’intervalle entre la fin de l’onde A et le début de l’onde E tricuspide (fermeture-ouverture) et TEVD le temps d’éjection du VD.")],ref:LANG},
+
+{id:"vd-diastolique",t:"VD – fonction diastolique",b:[
+ T(["Profil","Critères"],[X,X],[
+  ["Relaxation altérée","E/A tricuspide < 0,8"],
+  ["Pseudonormal","E/A tricuspide 0,8–2,1 et E/e’ > 6, ou flux veineux sus-hépatique à prédominance diastolique"],
+  ["Restrictif","E/A tricuspide > 2,1 et temps de décélération < 120 ms"]],{cls:[X,"t"],rc:[L,M,S]}),
+ P("La fonction diastolique du VD dépend des fonctions systolique et diastolique du cœur gauche : rapporter aussi la pression artérielle systémique.")],ref:RUD},
+
+{id:"pod",t:"Estimation de la pression dans l’OD (POD)",b:[
+ T(["POD estimée","Diamètre VCI","Collapsus au sniff"],[X,X,X],[
+  ["Normale – 3 mmHg","≤ 2,1 cm","> 50 %"],
+  ["Intermédiaire – 8 mmHg","≤ 2,1 cm","< 50 %"],
+  ["Intermédiaire – 8 mmHg","> 2,1 cm","> 50 %"],
+  ["Élevée – 15 mmHg","> 2,1 cm","< 50 %"]],{rc:[N,M,M,S]}),
+ P("Signes secondaires de POD élevée : remplissage tricuspide restrictif, E/e’ tricuspide &gt; 6, fraction de remplissage systolique sus-hépatique &lt; 55 %.")],ref:RUD},
+
+{id:"pulmonaire",t:"Hémodynamique pulmonaire",b:[
+ T(["Résistances vasculaires pulmonaires","Valeur"],[X,X],[["Normales","< 1,2 UW"],["Élevées","> 3 UW"]],{rc:[N,S]}),
+ T(["Hypertension pulmonaire (PAPS)","Valeur"],[X,X],[["Légère","35–45 mmHg"],["Modérée","46–59 mmHg"],["Sévère","≥ 60 mmHg"]],{rc:[L,M,S],t:"Grades d’HTP (valeurs TPCH)"}),
+ P("<b>RVP (UW) = Vmax IT (m/s) / ITV CCVD (cm) × 10 + 0,16</b> (Abbas AE, et al. J Am Coll Cardiol 2003;41:1021–7)."),
+ P("L’estimation des RVP n’est pas assez validée pour un usage systématique ; elle peut aider quand la PAPS est surestimée par un volume d’éjection élevé ou faussement basse (malgré des RVP élevées) par un volume d’éjection réduit.")],ref:RUD},
+
+{id:"aorte",t:"Dimensions aortiques (adulte normal)",b:[
+ T(["Niveau","Absolu (cm)","Indexé à la taille (cm/m)","Indexé à la SC (cm/m²)"],[X,N,N,N],[
+  ["Anneau aortique","2,34 ± 0,24","1,37 ± 0,14","1,26 ± 0,15"],
+  ["Sinus de Valsalva","3,37 ± 0,36","1,97 ± 0,21","1,81 ± 0,25"],
+  ["Jonction sino-tubulaire","2,81 ± 0,32","1,64 ± 0,18","1,50 ± 0,21"],
+  ["Aorte ascendante","3,11 ± 0,32","1,82 ± 0,20","1,66 ± 0,22"]]),
+ P("Méthode : 2D, coupe parasternale grand axe, télédiastole, bord d’attaque à bord d’attaque. Le document ne fixe pas de seuil d’anomalie ; l’analyse des mesures considère comme dilatée une valeur au-delà de la moyenne + 2 écarts-types (indexée à la SC si elle est fournie, sinon à la taille, sinon absolue). Moyenne ± écart-type d’une population normotendue (n = 110 ; 74 hommes, 36 femmes ; 55 ± 12 ans, 25 à 88 ans).")],
+ ref:"Kim M, Roman MJ, Cavallini C, et al. Effect of Hypertension on Aortic Root Size and Prevalence of Aortic Regurgitation. Hypertension 1996;28:47–52."},
+
+{id:"ra",t:"Rétrécissement aortique",b:[
+ T(["Paramètre","Léger","Modéré","Sévère"],[X,L,M,S],[
+  ["Vitesse maximale (m/s)","2,6–2,9","3,0–4,0","> 4,0"],
+  ["Gradient moyen (mmHg)","< 20","20–40","> 40"],
+  ["SVA (cm²)","> 1,5","1,0–1,5","< 1,0"],
+  ["SVA indexée (cm²/m²)","> 0,85","0,60–0,85","< 0,60"],
+  ["Indice de perméabilité (DSI)","> 0,50","0,25–0,50","< 0,25"]]),
+ P("Indexer la SVA à la SC si SC &lt; 1,6 m² ou &gt; 2,0 m²."),
+ T(["RA bas débit – bas gradient","Seuil"],[X,S],[
+  ["Débit transvalvulaire (mL/s)","< 200"],["SVA effective (cm²)","< 1,0"],["Gradient moyen (mmHg)","< 40"],["FEVG (%)","< 50"],["Volume d’éjection indexé (mL/m²)","< 35"]],{t:"Rétrécissement aortique bas débit – bas gradient"})],
+ ref:"Baumgartner H, et al. Recommendations on the echocardiographic assessment of aortic valve stenosis: a focused update from the EACVI and the ASE. Eur Heart J Cardiovasc Imaging 2017;18:254–275. Débit : Chahal N, et al. JACC Cardiovasc Imaging 2015;8:1133–9."},
+
+{id:"rm",t:"Rétrécissement mitral",b:[
+ T(["Paramètre","Léger","Sévère","Très sévère"],[X,L,S,S],[
+  ["Surface mitrale, planimétrie (cm²)","1,5–2,0","1,0–1,5","< 1,0"],
+  ["PHT (ms)","< 150","≥ 150","≥ 220"],
+  ["Gradient moyen (mmHg)*","< 5","5–10","> 10"],
+  ["PAPS (mmHg)*","> 30 (sic)","30–50","> 50"]]),
+ {k:"w",html:"Surface mitrale &lt; 1,5 cm² : rapporter un <b>« rétrécissement mitral cliniquement significatif »</b> (seuil d’indication d’intervention)."},
+ P("* Valable pour une fréquence de 60 à 80 bpm, en rythme sinusal, sans IM significative ni FA. Gradient moyen et PAPS ne figurent plus dans les recommandations pour le RM au repos (lignes grisées dans le document). La valeur « &gt; 30 » de PAPS pour le RM léger est reproduite telle quelle."),
+ T(["Grade","Mobilité","Épaississement sous-valvulaire","Épaississement des feuillets","Calcifications"],[X,X,X,X,X],[
+  ["1","Valve très mobile, seule l’extrémité des feuillets est restreinte","Épaississement minime juste sous les feuillets","Feuillets d’épaisseur quasi normale (4–5 mm)","Une seule zone d’hyperéchogénicité"],
+  ["2","Partie moyenne et base des feuillets de mobilité normale","Épaississement des cordages sur le tiers proximal","Partie moyenne normale, bords nettement épaissis (5–8 mm)","Zones brillantes éparses limitées aux bords"],
+  ["3","La valve avance encore en diastole, surtout par sa base","Épaississement jusqu’au tiers distal des cordages","Épaississement de tout le feuillet (5–8 mm)","Brillance gagnant la partie moyenne des feuillets"],
+  ["4","Mouvement antérieur diastolique nul ou minime","Épaississement et raccourcissement de tous les cordages jusqu’aux piliers","Épaississement important de tout le tissu valvulaire (> 8–10 mm)","Brillance étendue à la majeure partie du feuillet"]],
+  {cls:[X,"t","t","t","t"],t:"Score de Wilkins (faisabilité de la valvuloplastie) – score total = somme des 4 items (4 à 16)",ref2:"Wilkins GT, et al. Br Heart J 1988;60:299."})],
+ ref:"Baumgartner H, et al. 2017 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J 2017;38:2739–2791."},
+
+{id:"rt",t:"Rétrécissement tricuspide",b:[
+ T(["Paramètre","Léger","Modéré","Sévère"],[X,L,M,S],[
+  ["Gradient moyen (mmHg)","< 2","2–4","≥ 5"],["Surface tricuspide (cm²)","—","—","≤ 1,0"]])],ref:BAU09},
+
+{id:"rp",t:"Rétrécissement pulmonaire",b:[
+ T(["Paramètre","Léger","Modéré","Sévère"],[X,L,M,S],[
+  ["Vitesse maximale (m/s)","< 3","3–4","> 4"],["Gradient maximal (mmHg)","< 36","36–64","> 64"]]),
+ T(["Gradient pulmonaire maximal","Calcul de la PAPS"],[X,X],[
+  ["≤ 64 mmHg","PAPS = PSVD − gradient pulmonaire moyen"],["> 64 mmHg","PAPS = PSVD − gradient pulmonaire maximal"]],
+  {t:"PAPS en cas d’obstacle pulmonaire ou sur la CCVD",cls:[X,"t"],ref2:"Silvilairat S, et al. J Am Soc Echocardiogr 2005;18:1143–1148."})],ref:BAU09},
+
+{id:"fuites",t:"Insuffisances valvulaires – paramètres quantitatifs",b:[
+ T(["Paramètre","Grade 1/4","Grade 2/4","Grade 3/4","Grade 4/4"],[X,N,L,M,S],[
+  ["Vena contracta (mm)","< 3","—","—","≥ 7"],
+  ["Volume régurgitant (mL)","< 30","30–44","45–59","≥ 60"],
+  ["Fraction régurgitante (%)","< 30","30–39","40–49","≥ 50"],
+  ["SOR (cm²)","< 0,20","0,20–0,29","0,30–0,39","≥ 0,40"]],{t:"Insuffisance mitrale",ref2:"Lancellotti P, et al. Eur J Echocardiogr 2010;11:223–244."}),
+ T(["Paramètre","Grade 1/4","Grade 2/4","Grade 3/4","Grade 4/4"],[X,N,L,M,S],[
+  ["Vena contracta (mm)","< 3","—","—","> 6"],
+  ["PHT (ms)","> 500","—","—","< 200"],
+  ["Volume régurgitant (mL)","< 30","30–44","45–59","≥ 60"],
+  ["Fraction régurgitante (%)","< 30","30–39","40–49","≥ 50"],
+  ["SOR (cm²)","< 0,10","0,10–0,19","0,20–0,29","≥ 0,30"]],{t:"Insuffisance aortique",ref2:"Lancellotti P, et al. Eur J Echocardiogr 2010;11:307–332."}),
+ P("Le grade 1/4 n’est pas un état normal mais une fuite minime ; il est coloré en vert pour la lisibilité.")]},
+
+{id:"carpentier",t:"Classification fonctionnelle de Carpentier (IM)",b:[
+ T(["Type","Mouvement des feuillets","Lésions anatomiques"],[X,X,X],[
+  ["Type I","Normal","Dilatation annulaire ; perforation d’un feuillet ; fente (cleft)"],
+  ["Type II (prolapsus)","Excessif","Rupture ou élongation de cordage ; rupture ou élongation de pilier"],
+  ["Type IIIa (rhumatismal)","Restreint en systole et en diastole","Épaississement ou rétraction des feuillets ; calcifications ; fusion des cordages ; fusion commissurale"],
+  ["Type IIIb (ischémique)","Restreint en systole seulement","Déplacement des piliers ou traction (tethering) des feuillets ; dilatation ventriculaire ; épaississement ou raccourcissement des cordages"]],{cls:[X,"t","t"]})]},
+
+{id:"prothese-aortique",t:"Prothèse aortique (mécanique et bioprothèse stentée)",b:[
+ T(["Paramètre","Normal","Sténose possible","En faveur d’une sténose significative"],[X,N,M,S],[
+  ["Vitesse maximale (m/s) †","< 3","3–4","> 4"],
+  ["Gradient moyen (mmHg) †","< 20","20–35","> 35"],
+  ["DVI (indice de perméabilité)","≥ 0,30","0,25–0,29","< 0,25"],
+  ["SOE (cm²)","> 1,2","0,8–1,2","< 0,8"],
+  ["Contour du jet","Triangulaire, pic précoce","Triangulaire à intermédiaire","Arrondi, symétrique"],
+  ["Temps d’accélération (ms)","< 80","80–100","> 100"]]),
+ P("Valeurs valables pour un volume d’éjection normal ou proche de la normale (50–70 mL). † Paramètres plus dépendants du débit, y compris d’une IA associée."),
+ T(["Mismatch patient-prothèse","« Normal »","Modéré","Sévère"],[X,N,M,S],[["SOE indexée (cm²/m²)","> 0,85","0,65–0,85","< 0,65"]],{t:"Mismatch patient-prothèse (PPM)"}),
+ T(["DVI","Temps d’accélération (contour)","Interprétation"],[X,X,X],[
+  ["≥ 0,30","> 100 ms (arrondi)","Évoquer une sténose de prothèse avec rétrécissement sous-valvulaire, un gradient sous-estimé, ou une vitesse CCVG mal mesurée (échantillon PW trop près de la valve, surtout si Vmax CW ≥ 4 m/s)"],
+  ["≥ 0,30","< 100 ms (triangulaire)","Prothèse normale → SOE indexée : haut débit ou mismatch"],
+  ["0,25–0,29","< 100 ms (triangulaire)","Prothèse normale → SOE indexée : haut débit ou mismatch"],
+  ["0,25–0,29","> 100 ms (arrondi)","En faveur d’une sténose de prothèse"],
+  ["< 0,25","> 100 ms (arrondi)","En faveur d’une sténose de prothèse"],
+  ["< 0,25","< 100 ms (triangulaire)","Évoquer une vitesse CCVG mal mesurée (échantillon PW trop apical, surtout si Vmax 3–3,9 m/s)"]],
+  {t:"Algorithme si vitesse maximale > 3 m/s",cls:[X,X,"t"],rc:[M,N,N,S,S,M]}),
+ P("Une sténose se confirme en comparant la SOE aux valeurs de référence du modèle et de la taille de la prothèse ; radioscopie et ETO aident, surtout pour les valves à double ailette.")],ref:ZOG},
+
+{id:"prothese-mitrale",t:"Prothèse mitrale",b:[
+ T(["Paramètre","Normal","Sténose possible ‡","En faveur d’une sténose significative ‡"],[X,N,M,S],[
+  ["Vitesse maximale (onde E, m/s) † §","< 1,9","1,9–2,5","> 2,5"],
+  ["Gradient moyen (mmHg) † §","≤ 5","6–10","> 10"],
+  ["Rapport ITV prothèse / ITV CCVG † §","< 2,2","2,2–2,5","> 2,5"],
+  ["SOE (cm²)","≥ 2,0","1–2","< 1"],
+  ["PHT (ms)","< 130","130–200","> 200"]]),
+ {k:"ul",items:["La spécificité est meilleure si la majorité des paramètres sont normaux ou anormaux.","† Seuils parfois un peu plus élevés pour certaines bioprothèses.","‡ Doit faire rechercher un débit augmenté, une tachycardie ou un mismatch.","§ Également anormaux en cas d’IM prothétique significative."]},
+ T(["Onde E (m/s)","ITV prothèse / CCVG","PHT (ms)","n","Dysfonction","Fuite","Obstruction"],[X,X,X,X,X,X,X],[
+  ["< 1,9","< 2,2","< 130","44","2 %","2 %","0 %"],
+  ["< 1,9","≥ 2,2","< 130","14","14 %","14 %","0 %"],
+  ["< 1,9","≥ 2,2","≥ 130","2","100 %","0 %","100 %"],
+  ["≥ 1,9","< 2,2","< 130","14","29 %","29 %","0 %"],
+  ["≥ 1,9","≥ 2,2","< 130","36","83 %","80 %","3 %"],
+  ["≥ 1,9","≥ 2,2","≥ 130","20","100 %","95 %","5 %"]],
+  {t:"Arbre décisionnel – dysfonction de prothèse mitrale mécanique (n = 134)",rc:[N,L,S,M,S,S],ref2:"Fernandes V, et al. Am J Cardiol 2002;89:704–710. Probabilité de dysfonction significative en bout de branche."})],ref:ZOG},
+
+{id:"prothese-tricuspide",t:"Prothèse tricuspide",b:[
+ T(["Paramètre","En faveur d’une sténose significative"],[X,S],[
+  ["Vitesse maximale (m/s) †","> 1,7"],["Gradient moyen (mmHg) †","≥ 6"],["PHT (ms)","≥ 230"],["SOE et indice ITV","Pas de données disponibles"]]),
+ P("Moyenner au moins 5 cycles (variations respiratoires). † Peuvent aussi être augmentés par une fuite.")],ref:ZOG}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SXL={H:"Homme",F:"Femme"};
+function tbl(b){
+ const head=`<tr>${b.h.map((h,i)=>`<th class="${b.c[i]||""}" scope="col">${esc(h)}</th>`).join("")}</tr>`;
+ const rows=b.r.map((r,ri)=>`<tr>${r.map((v,i)=>{let c="";
+  if(i===0)c=b.rc?(b.rc[ri]||""):"";
+  else if(v==="—")c="e";
+  else if(b.cls&&b.cls[i]==="t")c="t";
+  else c=b.rc?(b.rc[ri]||""):(b.c[i]||"");
+  return `<td class="${c}">${esc(v)}</td>`}).join("")}</tr>`).join("");
+ return `<div class="blk"${b.sx?` data-sx="${b.sx}"`:""}>${b.t||b.sx?`<h3>${b.sx?`<span class="sx">${SXL[b.sx]}</span>`:""}${esc(b.t||"")}</h3>`:""}<div class="tw"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>${b.ref2?`<p class="ref">${esc(b.ref2)}</p>`:""}</div>`}
+function blk(b){
+ if(b.k==="t")return tbl(b);
+ if(b.k==="w")return `<div class="w blk">${b.html}</div>`;
+ if(b.k==="ul")return `<ul class="nt blk">${b.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ return `<p class="hint blk">${b.html}</p>`}
+const $=i=>document.getElementById(i);
+$("out").innerHTML=SEC.map(s=>`<section class="card" id="${s.id}"><h2>${esc(s.t)}</h2>${s.b.map(blk).join("")}${s.ref?`<p class="ref">Référence : ${esc(s.ref)}</p>`:""}</section>`).join("");
+const GRP=[["Cavités cardiaques et hémodynamique",["vg-volumes","vg-dimensions","og","cavites-droites","vd-taille","vd-systolique","vd-diastolique","pod","pulmonaire","aorte"]],["Valves natives",["ra","rm","rt","rp","fuites","carpentier"]],["Prothèses valvulaires",["prothese-aortique","prothese-mitrale","prothese-tricuspide"]]];
+const ST=Object.fromEntries(SEC.map(s=>[s.id,s.t]));
+$("go").innerHTML=`<option value="">Aller à une rubrique…</option>`+GRP.map(([g,ids])=>`<optgroup label="${esc(g)}">${ids.filter(i=>ST[i]).map(i=>`<option value="${i}">${esc(ST[i])}</option>`).join("")}</optgroup>`).join("");
+const goTo=el=>{const b=document.querySelector(".bar").getBoundingClientRect().height;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-b-12,behavior:"smooth"})};
+$("go").addEventListener("change",e=>{const s=$(e.target.value);if(s)goTo(s);e.target.value="";e.target.blur()});
+$("top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"'");
+document.querySelectorAll("tbody tr").forEach(tr=>tr.dataset.k=norm(tr.textContent));
+const total=document.querySelectorAll("tbody tr").length;
+let SX="";try{SX=localStorage.getItem("rbh-sx")||""}catch(e){}
+function apply(){
+ const q=norm($("q").value.trim());let shown=0,secs=0;
+ document.querySelectorAll("section.card").forEach(sec=>{
+  const title=norm(sec.querySelector("h2").textContent),secHit=!q||title.includes(q);let any=false;
+  sec.querySelectorAll(".blk").forEach(b=>{
+   const sxOk=!SX||!b.dataset.sx||b.dataset.sx===SX;
+   const trs=b.querySelectorAll("tbody tr");
+   if(!trs.length){const vis=sxOk&&(secHit||norm(b.textContent).includes(q));b.classList.toggle("hid",!vis);if(vis&&!q)any=true;if(vis&&q)any=true;return}
+   let n=0;trs.forEach(tr=>{const hit=secHit||tr.dataset.k.includes(q);tr.classList.toggle("hid",!hit);if(hit)n++});
+   const vis=sxOk&&n>0;b.classList.toggle("hid",!vis);if(vis){any=true;shown+=n}});
+  sec.classList.toggle("hid",!any);if(any)secs++});
+ $("none").classList.toggle("hid",secs>0);
+ $("cnt").textContent=q?`${shown} ligne(s) dans ${secs} rubrique(s)`:`${total} lignes · ${SEC.length} rubriques`;
+ document.querySelectorAll("#go option[value]:not([value=''])").forEach(o=>{const s=$(o.value);o.disabled=!s||s.classList.contains("hid")})}
+document.querySelectorAll("input[name=sx]").forEach(r=>{r.checked=r.value===SX;r.addEventListener("change",()=>{SX=r.value;try{localStorage.setItem("rbh-sx",SX)}catch(e){}chips();apply()})});
+function chips(){document.querySelectorAll(".bar .chip").forEach(l=>l.classList.toggle("on",l.firstElementChild.checked))}
+$("q").addEventListener("input",apply);
+
+/* ---------- Analyse des mesures collées ---------- */
+function gc(p,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+const nrm="Normal",an="Anormal",LA="Léger ou absent";
+const OP={"<":(x,t)=>x<t,"<=":(x,t)=>x<=t,">":(x,t)=>x>t,">=":(x,t)=>x>=t,"*":()=>true};
+const band=(x,c)=>{for(const [o,t,k,s] of c)if(OP[o](x,t))return [k,s];return ["x","—"]};
+const s4=(a,n,l,m)=>[["<",a,L,"Inférieur à la normale"],["<=",n,N,nrm],["<=",l,L,"Légèrement anormal"],["<=",m,M,"Modérément anormal"],["*",0,S,"Sévèrement anormal"]];
+const rng=(a,b)=>[["<",a,L,"Inférieur à la normale"],["<=",b,N,nrm],["*",0,M,an]];
+const gt_=t=>[[">",t,N,nrm],["*",0,M,an]],lt_=t=>[["<",t,N,nrm],["*",0,M,an]],le_=t=>[["<=",t,N,nrm],["*",0,M,an]];
+const g4=(a,b,c)=>[["<",a,N,"Grade 1/4"],["<",b,L,"Grade 2/4"],["<",c,M,"Grade 3/4"],["*",0,S,"Grade 4/4"]];
+const QA="(?:ao|aortique|av|va|vao)",QM="(?:m|mit[a-z]*|mv|vm)",QT="(?:t|tric[a-z]*|tv|vt)",QP="(?:p|pulm[a-z]*|pv|vp|ap)";
+const PA="(?:pva|avr|rva|(?:bio)?prothese ?ao[a-z]*)",PM="(?:pvm|mvr|rvm|(?:bio)?prothese ?mit[a-z]*)",PT="(?:pvt|tvr|(?:bio)?prothese ?tric[a-z]*)";
+const mm=x=>x<10?x*10:x,cm=x=>x>3?x/10:x;
+const A=(id,l,u,a,c,o={})=>({id,l,u,a,c,...o});
+const PR=[
+A("bsa","Surface corporelle","m²",["sc","bsa","surface corporelle"],null,{info:1}),
+A("lvedv","VTD VG 2D indexé","mL/m²",["vtd ?ind[a-z]*(?: ?vg)?","vtd ?vg(?: ?2d)?(?: ?index[a-z]*| ?i)?","vtdvg ?i?","lvedv ?i?(?: ?2d)?","2d ?lvedv ?i?","vtd(?: ?2d)?(?: ?index[a-z]*)?","volume telediastolique(?: ?du)?(?: ?vg)?"],{H:s4(34,74,89,100),F:s4(29,61,70,80)},{ix:"vol",rf:{H:"34–74",F:"29–61"}}),
+A("lvesv","VTS VG 2D indexé","mL/m²",["vts ?ind[a-z]*(?: ?vg)?","vts ?vg(?: ?2d)?(?: ?index[a-z]*| ?i)?","vtsvg ?i?","lvesv ?i?(?: ?2d)?","2d ?lvesv ?i?","vts(?: ?2d)?(?: ?index[a-z]*)?","volume telesystolique(?: ?du)?(?: ?vg)?"],{H:s4(11,31,38,45),F:s4(8,24,32,40)},{ix:"vol",rf:{H:"11–31",F:"8–24"}}),
+A("lvedv3","VTD VG 3D indexé","mL/m²",["vtd ?vg ?3d","vtd ?3d","3d ?vtd(?: ?vg)?","lvedv ?i? ?3d","3d ?lvedv ?i?"],{H:le_(79),F:le_(71)},{rf:{H:"≤ 79",F:"≤ 71"}}),
+A("lvesv3","VTS VG 3D indexé","mL/m²",["vts ?vg ?3d","vts ?3d","3d ?vts(?: ?vg)?","lvesv ?i? ?3d","3d ?lvesv ?i?"],{H:le_(32),F:le_(28)},{rf:{H:"≤ 32",F:"≤ 28"}}),
+A("fevg","FEVG","%",["fevg(?: ?(?:simpson|biplan|2d|3d))?","fe ?vg","lvef","ef","fe","fraction d'ejection(?: ?du)?(?: ?vg)?"],{H:[[">=",52,N,nrm],[">=",41,L,"Légèrement altérée"],[">=",30,M,"Modérément altérée"],["*",0,S,"Sévèrement altérée"]],F:[[">=",54,N,nrm],[">=",41,L,"Légèrement altérée"],[">=",30,M,"Modérément altérée"],["*",0,S,"Sévèrement altérée"]]},{rf:{H:"≥ 52",F:"≥ 54"},nt:"IM significative : FEVG < 60 % anormale."}),
+A("dtdvg","DTDVG indexé","cm/m²",["dtdvg ?/ ?sc","dtdvg ?index[a-z]*","dtdvg ?i","lvedd ?/ ?bsa","lvedd ?i","lvidd ?i","dtdvg","dtd ?vg","lvedd","lvidd","diametre telediastolique(?: ?du)? ?vg"],{H:s4(2.3,3.1,3.4,3.7),F:s4(2.2,3.0,3.3,3.6)},{ix:"dim",rf:{H:"2,3–3,1",F:"2,2–3,0"}}),
+A("siv","Septum interventriculaire","cm",["siv ?d?","septum(?: ?interventriculaire)?","ivs ?d?"],{H:s4(0.6,1.0,1.3,1.6),F:s4(0.6,0.9,1.2,1.5)},{cv:cm,rf:{H:"0,6–1,0",F:"0,6–0,9"}}),
+A("pp","Paroi postérieure","cm",["pp ?d?","ppvg","paroi posterieure(?: ?du ?vg)?","lvpw ?d?","pwd"],{H:s4(0.6,1.0,1.3,1.6),F:s4(0.6,0.9,1.2,1.5)},{cv:cm,rf:{H:"0,6–1,0",F:"0,6–0,9"}}),
+A("vog","Volume OG indexé","mL/m²",["vog ?i?","volume ?(?:de l')?og(?: ?biplan)?(?: ?index[a-z]*| ?i)?","vol ?og(?: ?i)?","og ?index[a-z]*","lav ?i?","la ?vol(?:ume)?(?: ?i(?:ndex)?)?"],s4(16,34,41,48),{ix:"vol",rf:"16–34"}),
+A("vod","Volume OD indexé","mL/m²",["vod ?i?","volume ?(?:de l')?od(?: ?index[a-z]*| ?i)?","vol ?od(?: ?i)?","rav ?i?","ra ?vol(?:ume)?(?: ?i(?:ndex)?)?"],{H:le_(39),F:le_(33)},{ix:"vol",rf:{H:"≤ 39",F:"≤ 33"}}),
+A("rveda","Surface télédiastolique VD indexée","cm²/m²",["s(?:urface)? ?td ?vd","std ?vd","rveda ?i?"],{H:rng(5,12.6),F:rng(4.5,11.5)},{rf:{H:"5–12,6",F:"4,5–11,5"}}),
+A("rvesa","Surface télésystolique VD indexée","cm²/m²",["s(?:urface)? ?ts ?vd","sts ?vd","rvesa ?i?"],{H:rng(3,15),F:rng(3,11)},{rf:{H:"3–15",F:"3–11"}}),
+A("rvedv3","VTD VD 3D indexé","mL/m²",["vtd ?vd(?: ?3d)?","rvedv ?i?(?: ?3d)?","3d ?rvedv ?i?"],{H:rng(35,87),F:rng(32,74)},{rf:{H:"35–87",F:"32–74"}}),
+A("rvesv3","VTS VD 3D indexé","mL/m²",["vts ?vd(?: ?3d)?","rvesv ?i?(?: ?3d)?","3d ?rvesv ?i?"],{H:rng(10,44),F:rng(8,36)},{rf:{H:"10–44",F:"8–36"}}),
+A("vdb","Diamètre basal du VD","mm",["vd ?basal","diam[a-z]* ?basal(?: ?(?:du ?)?vd)?","rvd ?1","rv ?basal","basal ?rv"],le_(41),{cv:mm,rf:"≤ 41"}),
+A("vdm","Diamètre médian du VD","mm",["vd ?median","diam[a-z]* ?median(?: ?(?:du ?)?vd)?","rvd ?2","rv ?mid","mid ?rv"],le_(35),{cv:mm,rf:"≤ 35"}),
+A("vdl","Longueur base-apex du VD","mm",["longueur ?(?:du ?)?vd","vd ?longueur","rvd ?3","rv ?length"],le_(83),{cv:x=>x<15?x*10:x,rf:"≤ 83"}),
+A("ccvd","Chambre de chasse VD (PLAX)","mm",["ccvd ?(?:plax|prox[a-z]*)","ccvd","rvot ?(?:plax|prox[a-z]*)"],le_(30),{cv:mm,rf:"≤ 30"}),
+A("pvd","Épaisseur paroi libre VD","mm",["paroi ?(?:libre ?)?(?:du ?)?vd","epaisseur ?(?:de la ?)?(?:paroi ?)?(?:libre ?)?(?:du ?)?vd","rvwt","rv ?wall(?: ?thickness)?"],le_(5),{cv:x=>x<1.5?x*10:x,rf:"≤ 5"}),
+A("fac","FAC","%",["fac(?: ?vd)?","rv ?fac","fraction de raccourcissement de surface(?: ?du ?vd)?"],gt_(35),{rf:"> 35"}),
+A("tapse","TAPSE","mm",["tapse"],gt_(17),{cv:x=>x<4?x*10:x,rf:"> 17"}),
+A("sp","Onde S’ tricuspide","cm/s",["(?:onde ?)?s' ?(?:vd|tric[a-z]*|tdi|dti)?","rv ?s'","s ?prime(?: ?vd)?"],gt_(9.5),{rf:"> 9,5"}),
+A("slvd","Strain paroi libre VD","%",["strain ?(?:longitudinal ?)?(?:de la ?)?(?:paroi ?libre ?)?(?:du ?)?vd","rv ?(?:fw|free wall) ?(?:gls|strain|sl)","rvfwsl","g ?peak ?sl(?: ?full)? ?\\(a4c ?fw\\)","(?:rv ?)?fw ?(?:sl|strain|gls|pssl)","rv ?strain","slvd","gls ?vd"],[["<=",-20,N,nrm],["*",0,M,an]],{cv:x=>x>0?-x:x,rf:"> −20 %",na:"Classé selon l’amplitude : −22 % normal, −15 % anormal"}),
+A("mpi","MPI (Doppler pulsé)","",["(?:mpi|tei|rimp)(?: ?vd)?(?: ?(?:pw|pulse|doppler pulse))?"],lt_(0.43),{rf:"< 0,43"}),
+A("mpid","MPI (DTI)","",["(?:mpi|tei|rimp)(?: ?vd)? ?(?:dti|tdi)"],lt_(0.54),{rf:"< 0,54"}),
+A("fevd","FEVD 3D","%",["fevd(?: ?3d)?","fe ?vd(?: ?3d)?","rvef(?: ?3d)?","3d ?rvef"],gt_(45),{rf:"> 45"}),
+A("aoan","Anneau aortique","cm",["(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?anneau(?: ?aortique)?","(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?annulus(?: ?ao[a-z]*)?","aortic annulus"],null,{info:1,cv:x=>x>10?x/10:x}),
+A("aosv","Sinus de Valsalva","cm",["(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?sinus(?: ?de ?valsalva)?","(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?valsalva","sdv","sov","(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?racine(?: ?aortique| ?de l'aorte)?","(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?culot(?: ?aortique)?","aortic root"],null,{info:1,cv:x=>x>10?x/10:x}),
+A("aojst","Jonction sino-tubulaire","cm",["(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?jonction ?sino ?tubulaire","jst","stj","sino ?tubular ?junction","st ?junction"],null,{info:1,cv:x=>x>10?x/10:x}),
+A("aoasc","Aorte ascendante","cm",["(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?aorte ?asc[a-z]*","(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?ao ?asc[a-z]*","ascending ?aorta","asc ?ao(?:rta)?","(?:diam[a-z]* ?(?:de l'|du |de la |d')?)?aorte ?tubulaire"],null,{info:1,cv:x=>x>10?x/10:x}),
+A("haut","Taille","m",["taille","height"],null,{info:1,cv:x=>x>3?x/100:x}),
+A("vcii","VCI inspiratoire","cm",["vci ?insp[a-z]*"],null,{info:1,cv:x=>x>5?x/10:x}),
+A("vci","VCI","cm",["vci ?exp[a-z]*","vci","ivc","veine cave inf[a-z]*"],null,{info:1,cv:x=>x>5?x/10:x}),
+A("col","Collapsus VCI","%",["ic ?vci","ind(?:ex|ice) ?de ?collaps[a-z]*(?: ?(?:de la ?)?vci)?","collapsus(?: ?(?:de la ?)?(?:vci|inspiratoire|au sniff))?","collapse","variation ?(?:de la ?)?vci","compliance ?vci"],null,{info:1}),
+A("eat","E/A tricuspide","",["e/a ?"+QT,QT+" ?e/a"],null,{info:1}),
+A("eet","E/e’ tricuspide","",["e/e' ?"+QT,QT+" ?e/e'"],null,{info:1}),
+A("tdt","Temps de décélération tricuspide","ms",["(?:td|dt) ?"+QT,"tdt"],null,{info:1}),
+A("paps","PAPS","mmHg",["paps","pasp","psap","rvsp","psvd","pression arterielle pulmonaire systolique"],[["<",35,N,"Pas d’HTP"],["<=",45,L,"HTP légère"],["<",60,M,"HTP modérée"],["*",0,S,"HTP sévère"]],{rf:"< 35"}),
+A("rvp","RVP","UW",["rvp","pvr","resistances? vasculaires? pulmonaires?"],[["<",1.2,N,"Normales"],["<=",3,L,"Intermédiaires"],["*",0,S,"Élevées"]],{rf:"< 1,2"}),
+A("vit","Vitesse IT","m/s",["v(?:max|it)? ?it","vit[a-z]* ?(?:max[a-z]* ?)?(?:de l')?it","trv(?:max)?","tr ?v(?:max|el[a-z]*)?"],null,{info:1}),
+A("git","Gradient IT","mmHg",["g(?:p ?)? ?max ?it","pg ?it","gradient ?(?:max[a-z]* ?)?(?:de l')?it"],null,{info:1}),
+A("itvd","ITV CCVD","cm",["itv ?ccvd","rvot ?vti","vti ?rvot"],null,{info:1}),
+A("rav","Vmax aortique","m/s",["vmax ?"+QA,QA+" ?vmax","v ?max ?"+QA,"av ?peak ?vel[a-z]*","vitesse max[a-z]* ?aortique"],[["<",2.6,N,"Pas de RA"],["<",3,L,"RA léger"],["<=",4,M,"RA modéré"],["*",0,S,"RA sévère"]],{rf:"< 2,6"}),
+A("ragm","Gradient moyen aortique","mmHg",["g(?:p ?)?(?:m|moy) ?"+QA,"gradient moyen ?(?:trans)?aortique",QA+" ?mean ?(?:pg|gradient)"],[["<",20,L,LA],["<=",40,M,"RA modéré"],["*",0,S,"RA sévère"]],{rf:"< 20"}),
+A("sva","SVA","cm²",["sva","ava","surface ?valv[a-z]* ?aortique"],[[">",1.5,L,LA],[">=",1,M,"RA modéré"],["*",0,S,"RA sévère"]],{rf:"> 1,5"}),
+A("svai","SVA indexée","cm²/m²",["svai","avai","sva ?index[a-z]*","ava ?i(?:ndex[a-z]*)?"],[[">",0.85,L,LA],[">=",0.6,M,"RA modéré"],["*",0,S,"RA sévère"]],{rf:"> 0,85"}),
+A("dsi","DSI / DVI (valve native)","",["dsi","dvi","dpi","ind(?:ex|ice) ?de ?permeabilite(?: ?-? ?itv)?"],[[">",0.5,L,LA],[">=",0.25,M,"RA modéré"],["*",0,S,"RA sévère"]],{rf:"> 0,50"}),
+A("sm","Surface mitrale (planimétrie)","cm²",["sm(?: ?planim[a-z]*)?","mva(?: ?planim[a-z]*)?","surface ?mitrale(?: ?planim[a-z]*)?"],[[">",2,N,"Pas de RM"],[">=",1.5,L,"RM léger"],[">=",1,S,"RM sévère (significatif)"],["*",0,S,"RM très sévère"]],{rf:"> 2,0"}),
+A("rmpht","PHT mitral","ms",["(?:pht|t ?1/2) ?"+QM,"temps de demi[- ]?pression mitral"],[["<",150,L,LA],["<",220,S,"RM sévère"],["*",0,S,"RM très sévère"]],{rf:"< 150"}),
+A("rmgm","Gradient moyen mitral","mmHg",["g(?:p ?)?(?:m|moy) ?"+QM,"gradient moyen ?(?:trans)?mitral",QM+" ?mean ?(?:pg|gradient)"],[["<",5,L,LA],["<=",10,S,"RM sévère"],["*",0,S,"RM très sévère"]],{rf:"< 5"}),
+A("rtgm","Gradient moyen tricuspide","mmHg",["g(?:p ?)?(?:m|moy) ?"+QT,"gradient moyen ?(?:trans)?tricuspid[a-z]*",QT+" ?mean ?(?:pg|gradient)"],[["<",2,L,LA],["<",5,M,"RT modéré"],["*",0,S,"RT sévère"]],{rf:"< 2"}),
+A("stv","Surface tricuspide","cm²",["stv","tva","surface ?(?:valv[a-z]* ?)?tricuspid[a-z]*"],[["<=",1,S,"RT sévère"],["*",0,N,"Pas de critère de RT sévère"]],{rf:"> 1,0"}),
+A("rpv","Vmax pulmonaire","m/s",["vmax ?"+QP,QP+" ?vmax","v ?max ?"+QP,"vitesse max[a-z]* ?pulmonaire"],[["<",3,L,LA],["<=",4,M,"RP modéré"],["*",0,S,"RP sévère"]],{rf:"< 3"}),
+A("rpg","Gradient maximal pulmonaire","mmHg",["g(?:p ?)? ?max ?"+QP,"gradient max[a-z]* ?pulmonaire",QP+" ?(?:max|peak) ?(?:pg|gradient)"],[["<",36,L,LA],["<=",64,M,"RP modéré"],["*",0,S,"RP sévère"]],{rf:"< 36"}),
+A("rpgm","Gradient moyen pulmonaire","mmHg",["g(?:p ?)?(?:m|moy) ?"+QP,"gradient moyen ?pulmonaire"],null,{info:1}),
+A("vcim","Vena contracta IM","mm",["vc ?(?:im|mr)","vena contracta ?(?:im|mr|mitral[a-z]*)","vc","vena contracta"],[["<",3,N,"Grade 1/4"],["<",7,M,"Intermédiaire (grade 2–3)"],["*",0,S,"Grade 4/4"]],{rf:"< 3"}),
+A("vrim","Volume régurgitant IM","mL",["(?:vr|rvol) ?(?:im|mr)","volume ?regurgit[a-z]* ?(?:im|mr|mitral[a-z]*)","vr","rvol","volume ?regurgit[a-z]*"],g4(30,45,60),{rf:"< 30"}),
+A("frim","Fraction régurgitante IM","%",["(?:fr|rf) ?(?:im|mr)","fraction ?regurgit[a-z]* ?(?:im|mr|mitral[a-z]*)","fr","rf","fraction ?regurgit[a-z]*"],g4(30,40,50),{rf:"< 30"}),
+A("sorim","SOR IM","cm²",["(?:sor|eroa|ero) ?(?:im|mr|mitral[a-z]*)","sor(?: ?pisa)?","eroa","ero"],g4(0.2,0.3,0.4),{rf:"< 0,20"}),
+A("vcia","Vena contracta IA","mm",["vc ?(?:ia|ar)","vena contracta ?(?:ia|ar|aortique)"],[["<",3,N,"Grade 1/4"],["<=",6,M,"Intermédiaire (grade 2–3)"],["*",0,S,"Grade 4/4"]],{rf:"< 3"}),
+A("vria","Volume régurgitant IA","mL",["(?:vr|rvol) ?(?:ia|ar)","volume ?regurgit[a-z]* ?(?:ia|ar|aortique)"],g4(30,45,60),{rf:"< 30"}),
+A("fria","Fraction régurgitante IA","%",["(?:fr|rf) ?(?:ia|ar)","fraction ?regurgit[a-z]* ?(?:ia|ar|aortique)"],g4(30,40,50),{rf:"< 30"}),
+A("soria","SOR IA","cm²",["(?:sor|eroa|ero) ?(?:ia|ar|aortique)"],g4(0.1,0.2,0.3),{rf:"< 0,10"}),
+A("phtia","PHT IA","ms",["pht ?(?:ia|ar|ao|aortique)"],[[">",500,N,"Grade 1/4"],[">=",200,M,"Intermédiaire (grade 2–3)"],["*",0,S,"Grade 4/4"]],{rf:"> 500"}),
+A("pav","Vmax prothèse aortique","m/s",["v ?max ?"+PA,PA+" ?v ?max"],[["<",3,N,nrm],["<=",4,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"< 3"}),
+A("pagm","Gradient moyen prothèse aortique","mmHg",["g(?:p ?)?(?:m|moy) ?"+PA,PA+" ?g(?:m|moy)","gradient moyen ?"+PA],[["<",20,N,nrm],["<=",35,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"< 20"}),
+A("dvi","DVI prothèse aortique","",["(?:dvi|dpi|dsi) ?"+PA,PA+" ?(?:dvi|dpi|dsi)"],[[">=",0.3,N,nrm],[">=",0.25,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"≥ 0,30"}),
+A("pasoe","SOE prothèse aortique","cm²",["(?:soe|eoa) ?"+PA],[[">",1.2,N,nrm],[">=",0.8,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"> 1,2"}),
+A("pata","Temps d’accélération prothèse aortique","ms",["ta ?"+PA,"temps d'acceleration(?: ?"+PA+")?","at ?"+PA],[["<",80,N,nrm],["<=",100,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"< 80"}),
+A("soei","SOE indexée (mismatch)","cm²/m²",["soe ?i(?:ndex[a-z]*)?(?: ?"+PA+")?","soei","eoa ?i(?:ndex[a-z]*)?","eoai"],[[">",0.85,N,"Pas de mismatch"],[">=",0.65,M,"Mismatch modéré"],["*",0,S,"Mismatch sévère"]],{rf:"> 0,85"}),
+A("pme","Vmax (onde E) prothèse mitrale","m/s",["(?:e|v ?max) ?"+PM,PM+" ?(?:e|v ?max)"],[["<",1.9,N,nrm],["<=",2.5,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"< 1,9"}),
+A("pmgm","Gradient moyen prothèse mitrale","mmHg",["g(?:p ?)?(?:m|moy) ?"+PM,PM+" ?g(?:m|moy)","gradient moyen ?"+PM],[["<=",5,N,nrm],["<=",10,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"≤ 5"}),
+A("pmitv","ITV prothèse / ITV CCVG","",["itv ?"+PM+" ?/ ?itv ?ccvg","itv ?(?:pm|prothese) ?/ ?(?:itv ?)?ccvg","vti ?(?:prv|pmv|mvr) ?/ ?(?:vti ?)?lvot","mvr ?index","dvi ?(?:pvm|mvr|mitral[a-z]*)","rapport ?itv(?: ?"+PM+")?"],[["<",2.2,N,nrm],["<=",2.5,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"< 2,2"}),
+A("pmsoe","SOE prothèse mitrale","cm²",["(?:soe|eoa) ?"+PM],[[">=",2,N,nrm],[">=",1,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"≥ 2,0"}),
+A("pmpht","PHT prothèse mitrale","ms",["(?:pht|t ?1/2) ?"+PM],[["<",130,N,nrm],["<=",200,M,"Sténose possible"],["*",0,S,"Sténose significative probable"]],{rf:"< 130"}),
+A("ptv","Vmax prothèse tricuspide","m/s",["(?:e|v ?max) ?"+PT],[[">",1.7,S,"Sténose significative probable"],["*",0,N,"Pas de critère de sténose"]],{rf:"≤ 1,7"}),
+A("ptgm","Gradient moyen prothèse tricuspide","mmHg",["g(?:p ?)?(?:m|moy) ?"+PT,"gradient moyen ?"+PT],[[">=",6,S,"Sténose significative probable"],["*",0,N,"Pas de critère de sténose"]],{rf:"< 6"}),
+A("ptpht","PHT prothèse tricuspide","ms",["(?:pht|t ?1/2) ?"+PT],[[">=",230,S,"Sténose significative probable"],["*",0,N,"Pas de critère de sténose"]],{rf:"< 230"})
+];
+const UR=new RegExp("^\\s*(?:mm ?hg|ml ?/ ?m[²2]|ml|cm[²2]? ?/ ?m[²2]?|cm ?/ ?s|cm[²2]|cm|mm|m ?/ ?s|ms|%|m[²2])\\s*$");
+const UN="(mm ?hg|ml ?/ ?m[²2]|ml|cm[²2]? ?/ ?m[²2]?|cm ?/ ?s|cm[²2]|cm|mm|m ?/ ?s|ms|%|m[²2])";
+PR.forEach(p=>{p.re=p.a.map(a=>new RegExp(`(?<![a-z0-9'])(${a})(?![a-z0-9'])(?:\\s*\\(([^)]{0,16})\\))?\\s*[:=]?\\s*(?:[–-]\\s+)?(-?\\d+(?:[.,]\\d+)?)(?:\\s*${UN}(?![a-z]))?`,"g"))});
+const nl=s=>s.replace(/[\ufffc\u200b\ufeff\u00a0]/g," ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’‘´`]/g,"'").replace(/([a-z])[-_]([a-z])/g,"$1 $2").replace(/[ \t]+/g," ");
+const pu=u=>u.replace(/ /g,"").replace(/mmhg/,"mmHg").replace(/ml/,"mL").replace(/([a-z])2$/,"$1²").replace(/m2/,"m²");
+const fx=(x,d=2)=>String(Math.round(x*10**d)/10**d).replace(".",",");
+function sexOf(t){if(SX)return {s:SX,d:false};
+ if(/(?<![a-z])(?:femme|feminin|female|sexe ?:? ?f)(?![a-z])/.test(t))return {s:"F",d:true};
+ if(/(?<![a-z])(?:homme|masculin|male|sexe ?:? ?m)(?![a-z])/.test(t))return {s:"H",d:true};return {s:"",d:false}}
+let RES=[];
+function parse(raw){
+ const lines=raw.split(/\r?\n/),nls=lines.map(nl),t=nls.join("\n"),cand=[];
+ for(const p of PR)for(const re of p.re){re.lastIndex=0;let m;while((m=re.exec(t))){cand.push({p,s:m.index,e:m.index+m[0].length,al:m[1].length,x:+m[3].replace(",","."),u:((m[2]&&UR.test(m[2])?m[2]:"")+" "+(m[4]||"")).trim()});if(m[0].length===0)re.lastIndex++}}
+ cand.sort((a,b)=>b.al-a.al||a.s-b.s);const acc=[];
+ for(const c of cand)if(!acc.some(a=>c.s<a.e&&a.s<c.e))acc.push(c);
+ acc.sort((a,b)=>a.s-b.s);const V={},VA={},IX=c=>/\/ ?m/.test(c.u);for(const c of acc){(VA[c.p.id]=VA[c.p.id]||[]).push(c);const o=V[c.p.id];if(!o||(!IX(o)&&IX(c)))V[c.p.id]=c}
+ const un=[],UO=/^(?:mm ?hg|ml ?\/ ?m.?|ml|cm.? ?\/ ?m.?|cm ?\/ ?s|cm.?|mm|m ?\/ ?s|ms|%|bpm)$/,NUM=/(?<![a-z\d])-?\d+(?:[.,]\d+)?(?![a-z\d])/;let off=0,last="";
+ lines.forEach((l,i)=>{const s=off,e=off+nls[i].length;off=e+1;const L=nls[i].trim();if(!L)return;
+  if(acc.some(a=>a.s<e&&s<a.e)){last="";return}
+  if(UO.test(L)||/^\[.*\]$/.test(L))return;
+  if(!NUM.test(L)){last=l.trim();return}
+  const lab=/[a-z]{2,}/.test(L.replace(/mm ?hg|ml|cm|mm|ms|bpm|m\/s/g,""))?l.trim():last?`${last} : ${l.trim()}`:l.trim();last="";
+  if(!un.includes(lab))un.push(lab)});
+ return {V,VA,un,t}}
+function evaluate(raw){
+ const {V,VA,un,t}=parse(raw),sx=sexOf(t),out=[],num=id=>V[id]?(PR.find(p=>p.id===id).cv||(x=>x))(V[id].x):null;let bsa=num("bsa"),bsaN="";
+ if(!bsa)for(const id of ["lvedv","lvesv","vog","vod"]){const Lc=VA[id]||[],a=Lc.find(c=>/ml/.test(c.u)&&!/\/ ?m/.test(c.u)),i=Lc.find(c=>/\/ ?m/.test(c.u));if(a&&i&&i.x>0){bsa=a.x/i.x;bsaN=`Surface corporelle déduite : ${fx(bsa)} m² (${PR.find(p=>p.id===id).l.replace(/ 2D indexé| indexé/,"")} absolu / indexé)`;break}}
+ const CX=[[/(?<![a-z])(?:pva|avr|rva|tavi|tavr|(?:bio)?prothese ?(?:valvulaire ?)?ao[a-z]*|valve ?(?:mecanique ?)?ao[a-z]* ?mecanique|valve ?mecanique ?ao[a-z]*|remplacement valvulaire aortique)(?![a-z])/,{rav:"pav",ragm:"pagm",sva:"pasoe",svai:"soei",dsi:"dvi"},"prothèse aortique"],
+  [/(?<![a-z])(?:pvm|mvr|rvm|(?:bio)?prothese ?(?:valvulaire ?)?mit[a-z]*|valve ?mecanique ?mit[a-z]*|remplacement valvulaire mitral)(?![a-z])/,{rmgm:"pmgm",rmpht:"pmpht"},"prothèse mitrale"],
+  [/(?<![a-z])(?:pvt|tvr|(?:bio)?prothese ?(?:valvulaire ?)?tric[a-z]*)(?![a-z])/,{rtgm:"ptgm"},"prothèse tricuspide"]],ctx=[];
+ for(const [re,mp,nm] of CX)if(re.test(t)){let used=false;for(const s in mp)if(V[s]&&!V[mp[s]]){V[mp[s]]={...V[s],p:PR.find(q=>q.id===mp[s]),rm:nm};delete V[s];used=true}if(used)ctx.push(nm)}
+ for(const p of PR){const c=V[p.id];if(!c||p.info)continue;let x=(p.cv||(y=>y))(c.x),note=c.rm?`Lu comme ${c.rm} (mentionnée dans le texte)`:"",shown=`${fx(c.x)}${c.u?" "+pu(c.u):""}`;
+  if(p.ix){const u=c.u.replace(/ /g,"");let abs=false;
+   if(/\/m/.test(u))abs=false;else if(p.ix==="vol")abs=/ml/.test(u);else abs=/mm|cm/.test(u)||x>3.9;
+   if(abs){const cmv=p.ix==="dim"?(/mm/.test(u)||x>15?x/10:x):x;
+    if(!bsa){out.push({p,shown,k:"x",r:"Valeur absolue : SC nécessaire",rf:"",note:"Ajoutez « SC 1,85 » pour indexer."});continue}
+    x=cmv/bsa;note=`Indexé : ${fx(x)} ${p.u}, SC ${fx(bsa)} m²`}
+   else if(!u&&p.ix==="vol")note="Supposé indexé (pas d’unité)"}
+  const ref=p.rf&&typeof p.rf==="object"?p.rf:{H:p.rf,F:p.rf},cut=p.c&&!Array.isArray(p.c)?p.c:{H:p.c,F:p.c};
+  if(cut.H!==cut.F&&!sx.s){const h=band(x,cut.H),f=band(x,cut.F),k=[h[0],f[0]].sort((a,b)=>RK[b]-RK[a])[0];
+   out.push({p,shown,k,r:h[1]===f[1]?h[1]:`Homme : ${h[1]} · Femme : ${f[1]}`,rf:ref.H===ref.F?ref.H:`H ${ref.H} · F ${ref.F}`,note:[note,"Sexe non précisé"].filter(Boolean).join(" · ")})}
+  else{const s=sx.s||"H",[k,r]=band(x,cut[s]);out.push({p,shown,k,r,rf:ref[s],note:[note,p.nt&&k!==N?p.nt:"",p.na||""].filter(Boolean).join(" · ")})}}
+ const AOR={aoan:[2.34,0.24,1.37,0.14,1.26,0.15],aosv:[3.37,0.36,1.97,0.21,1.81,0.25],aojst:[2.81,0.32,1.64,0.18,1.50,0.21],aoasc:[3.11,0.32,1.82,0.20,1.66,0.22]},ht=num("haut");
+ for(const id in AOR){const x=num(id);if(x===null)continue;const [m,s,mh,sh,mb,sb]=AOR[id],p=PR.find(q=>q.id===id);
+  let z,base,ref;if(bsa){z=(x/bsa-mb)/sb;base=`indexé SC : ${fx(x/bsa)} cm/m²`;ref=`≤ ${fx(mb+2*sb)} cm/m² indexé SC`}
+  else if(ht){z=(x/ht-mh)/sh;base=`indexé taille : ${fx(x/ht)} cm/m`;ref=`≤ ${fx(mh+2*sh)} cm/m indexé taille`}
+  else{z=(x-m)/s;base="valeur absolue, non indexée";ref=`≤ ${fx(m+2*s)} cm`}
+  const k=z>2?(z>3?S:M):N,r=z>3?"Dilaté (z > 3)":z>2?"Dilaté (z > 2)":"Normal";
+  out.push({p,shown:`${fx(x)} cm`,k,r,rf:ref,note:`z = ${z>=0?"+":""}${fx(z,1)}, ${base}`+(bsa||ht?"":" · ajoutez SC ou taille pour indexer")})}
+ const vci=num("vci"),vcii=num("vcii");let col=num("col"),pod=null;if(col===null&&vci!==null&&vcii!==null&&vci>0)col=Math.max(0,(vci-vcii)/vci*100);
+ if(vci!==null&&col!==null){const lo=vci<=2.1,hc=col>=50,[k,r]=lo&&hc?[N,"POD normale ≈ 3 mmHg"]:!lo&&!hc?[S,"POD élevée ≈ 15 mmHg"]:[M,"POD intermédiaire ≈ 8 mmHg"];pod=lo&&hc?3:!lo&&!hc?15:8;
+  out.push({p:{l:"POD estimée (VCI + collapsus)",u:""},shown:`VCI ${fx(vci)} cm · collapsus ${fx(col,0)} %`,k,r,rf:"VCI ≤ 2,1 cm et collapsus > 50 %"})}
+ else if(vci!==null||col!==null)out.push({p:{l:"POD estimée",u:""},shown:vci!==null?`VCI ${fx(vci)} cm`:`Collapsus ${fx(col,0)} %`,k:"x",r:"Incomplet : VCI et collapsus nécessaires",rf:""});
+ const ea=num("eat"),ee=num("eet"),td=num("tdt");
+ if(ea!==null){let k,r;if(ea<0.8){k=L;r="Relaxation altérée"}else if(ea>2.1){if(td===null){k="x";r="E/A > 2,1 : TD tricuspide nécessaire"}else if(td<120){k=S;r="Profil restrictif"}else{k="x";r="E/A > 2,1 sans TD < 120 ms : non classé"}}
+  else if(ee===null){k="x";r="E/A 0,8–2,1 : E/e’ tricuspide nécessaire"}else if(ee>6){k=M;r="Pseudonormal"}else{k=N;r="Pas d’argument pour une dysfonction"}
+  out.push({p:{l:"Fonction diastolique du VD",u:""},shown:[`E/A ${fx(ea)}`,ee!==null?`E/e’ ${fx(ee)}`:"",td!==null?`TD ${fx(td,0)} ms`:""].filter(Boolean).join(" · "),k,r,rf:"E/A 0,8–2,1 et E/e’ ≤ 6"})}
+ const vit=num("vit"),itv=num("itvd");
+ if(vit!==null&&itv!==null&&itv>0&&!V.rvp){const x=vit/itv*10+0.16,[k,r]=band(x,PR.find(p=>p.id==="rvp").c);out.push({p:{l:"RVP calculées",u:"UW"},shown:`${fx(x)} UW`,k,r,rf:"< 1,2",note:`IT ${fx(vit)} m/s / ITV CCVD ${fx(itv)} cm × 10 + 0,16`})}
+ const gi0=num("git"),gi=gi0!==null?gi0:(vit!==null?4*vit*vit:null),PC=PR.find(p=>p.id==="paps").c;
+ if(!V.paps&&gi!==null){if(pod!==null){const x=gi+pod,[k,r]=band(x,PC);out.push({p:{l:"PAPS estimée (gradient IT + POD)",u:"mmHg"},shown:`${fx(x,0)} mmHg`,k,r,rf:"< 35",note:`${gi0!==null?"Gradient max IT":"4 × Vmax IT²"} ${fx(gi,0)} + POD ${pod} mmHg`})}
+  else out.push({p:{l:"PAPS",u:"mmHg"},shown:`Gradient IT ${fx(gi,0)} mmHg`,k:"x",r:"POD nécessaire (VCI + collapsus)",rf:""})}
+ const ps=V.paps?V.paps.x:null,gp=num("rpgm"),gx=V.rpg?V.rpg.x:null;
+ if(ps!==null&&gx!==null){const sub=gx<=64?gp:gx;if(sub!==null){const x=ps-sub;out.push({p:{l:"PAPS corrigée (obstacle pulmonaire)",u:"mmHg"},shown:`${fx(x,0)} mmHg`,k:band(x,PR.find(p=>p.id==="paps").c)[0],r:band(x,PR.find(p=>p.id==="paps").c)[1],rf:"< 35",note:gx<=64?"PSVD − gradient pulmonaire moyen":"PSVD − gradient pulmonaire maximal"})}}
+ const GV=[["rav","ragm","sva","svai","dsi"],["sm","rmpht","rmgm"],["rtgm","stv"],["rpv","rpg"]];
+ for(const g of GV){const rs=out.filter(o=>g.includes(o.p.id));if(rs.length&&!rs.some(o=>[L,M,S].includes(o.k)&&o.r!==LA))rs.forEach(o=>{if(o.r===LA){o.k=N;o.r="Pas de sténose significative"}})}
+ return {out,un,sx,bsaN,ctx}}
+const RK={s:4,m:3,l:2,x:1,n:0};
+const KT={n:"Normal",l:"Léger",m:"Modéré",s:"Sévère",x:"À compléter"};
+function analyze(){
+ const raw=$("paste").value;if(!raw.trim()){RES=[];$("ares").innerHTML="";summary(null);return}
+ const {out,un,sx,bsaN,ctx}=evaluate(raw);RES=out;out.sort((a,b)=>RK[b.k]-RK[a.k]);
+ const ab=out.filter(o=>o.k!==N&&o.k!=="x").length;
+ let h=(sx.d?`<p class="hint">Sexe détecté dans le texte : <b>${sx.s==="F"?"femme":"homme"}</b>.</p>`:"")+(bsaN?`<p class="hint">${esc(bsaN)}.</p>`:"")+(ctx.length?`<p class="hint">Prothèse mentionnée dans le texte (${esc(ctx.join(", "))}) : les mesures non qualifiées de cette valve sont lues avec les seuils prothétiques.</p>`:"");
+ if(out.length)h+=`<h3>${out.length} mesure(s) reconnue(s), dont ${ab} hors normes</h3><div class="tw"><table><thead><tr><th>Paramètre</th><th>Valeur</th><th>Résultat</th><th>Normal</th></tr></thead><tbody>${out.map(o=>`<tr><td>${esc(o.p.l)}${o.note?`<span class="sub2">${esc(o.note)}</span>`:""}</td><td>${esc(o.shown)}</td><td class="${o.k==="x"?"":o.k}"><span class="pl ${o.k}">${esc(o.r)}</span></td><td>${esc(o.rf||"—")}${o.rf&&o.p.u&&!/[a-z%]/i.test(o.rf)?" "+esc(o.p.u):""}</td></tr>`).join("")}</tbody></table></div>`;
+ else h+=`<p class="hint">Aucune mesure reconnue.</p>`;
+ const DIA=/(?:^|[^a-z])(?:e'|e\/e'|vit ?e|onde ?e|t ?dec|e\/a|lars|s\/d)(?![a-z])/,ud=un.filter(l=>DIA.test(nl(l))),uo=un.filter(l=>!DIA.test(nl(l)));
+ if(ud.length)h+=`<details><summary>${ud.length} paramètre(s) de fonction diastolique du VG, non interprété(s) ici</summary><ul class="nt">${ud.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><p class="disc">À analyser avec l’outil <a href="diastolique.html" style="color:var(--ac)">Fonction diastolique – sélecteur d’algorithmes</a>.</p></details>`;
+ if(uo.length)h+=`<details${out.length?"":" open"}><summary>${uo.length} ligne(s) non interprétée(s)</summary><ul class="nt">${uo.slice(0,40).map(l=>`<li>${esc(l)}</li>`).join("")}</ul><p class="disc">Paramètre absent du référentiel RBH ou intitulé non reconnu. Pour les paramètres ambigus, précisez la valve (ex. « PHT IA », « GM prothèse mitrale », « SOR IA ») ; sans précision, VC, VR, FR et SOR sont lus comme une IM.</p></details>`;
+ $("ares").innerHTML=h;summary(out)}
+function summary(out){const e=$("rs");if(!out||!out.length){e.classList.add("hid");e.innerHTML="";return}
+ const c={};out.forEach(o=>c[o.k]=(c[o.k]||0)+1);const worst=out[0];
+ e.innerHTML=`<b>Résultat :</b> ${["s","m","l","n","x"].filter(k=>c[k]).map(k=>`<span class="pl ${k}">${c[k]} ${KT[k].toLowerCase()}</span>`).join("")}`+(worst.k!==N&&worst.k!=="x"?`<span>· ${esc(worst.p.l)} : ${esc(worst.r)}</span>`:"");
+ e.classList.remove("hid")}
+function report(){const ab=RES.filter(o=>o.k!==N&&o.k!=="x"),ok=RES.filter(o=>o.k===N),inc=RES.filter(o=>o.k==="x"),L2=[];
+ const ln=o=>`${o.p.l} : ${o.shown}${o.note&&/^(Indexé|z =)/.test(o.note)?" ("+o.note.split(" · ")[0].replace(/^I/,"i")+")":""} — ${o.r}${o.rf?` (normal ${o.rf}${o.p.u&&!/[a-z%]/i.test(o.rf)?" "+o.p.u:""})`:""}`;
+ if(ab.length)L2.push("Valeurs anormales :",...ab.map(o=>"- "+ln(o)));
+ if(ok.length)L2.push((L2.length?"\n":"")+"Valeurs normales : "+ok.map(o=>`${o.p.l} ${o.shown}${o.note&&/^Indexé/.test(o.note)?" ("+o.note.split(" · ")[0].replace(/^Indexé : /,"").replace(/, SC.*$/,"")+")":""}`).join(" ; "));
+ if(inc.length)L2.push((L2.length?"\n":"")+"À compléter : "+inc.map(o=>`${o.p.l} (${o.r})`).join(" ; "));
+ L2.push("\nRéférence : valeurs normales RBH (avril 2019).");return L2.join("\n")}
+$("cpy").addEventListener("click",async()=>{gc("valeurs-copie-compte-rendu","Valeurs normales – copie du compte rendu");const b=$("cpy"),t=report();let ok=false;
+ if(RES.length){try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;left:-9999px;top:0;font-size:16px";document.body.appendChild(x);x.select();ok=document.execCommand("copy");x.remove()}catch(e2){}}}
+ b.textContent=!RES.length?"Rien à copier":ok?"✓ Copié":"Copie impossible";b.classList.toggle("done",ok);clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent="Copier le compte rendu";b.classList.remove("done")},2200)});
+$("ex").addEventListener("click",()=>{$("paste").value="Exemple fictif – femme\nSC 1,72 m²\nFEVG Simpson 48 %\nVTD VG 2D 66 ml/m²\nDTDVG 52 mm\nSIV 11 mm\nVOG indexé 39 mL/m²\nTAPSE 15 mm\nS' VD 9 cm/s\nVCI 2,3 cm, collapsus 30 %\nPAPS 48 mmHg\nVmax Ao 3,4 m/s\nGM Ao 28 mmHg\nSVA 1,2 cm²\nSOR IM 0,32 cm²";analyze()});
+$("clr").addEventListener("click",()=>{$("paste").value="";analyze();$("paste").focus()});
+$("paste").addEventListener("input",analyze);
+$("rs").addEventListener("click",()=>goTo($("an")));
+document.querySelectorAll("input[name=sx]").forEach(r=>r.addEventListener("change",analyze));
+
+chips();apply();analyze();
+}
+</script>
+<script data-goatcounter="https://anakorn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
