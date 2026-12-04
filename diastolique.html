@@ -129,9 +129,14 @@ button{margin:4px 0}
 .dd{margin:8px 0;padding-left:9px;border-left:3px solid var(--ac);font-size:13.5px;line-height:1.45}
 #suppd{margin:10px 0 0}#suppd .g2{margin-top:8px}
 button,.chip,summary{touch-action:manipulation}
+
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 14px;padding:8px 18px 8px 14px;border:1.5px solid var(--ac);border-radius:24px;background:rgba(122,162,247,.12);color:var(--ac);font-size:15px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+.home svg{width:18px;height:18px;flex:none}
+.home:hover,.home:focus-visible{background:var(--ac);color:#12161c;outline:none}
+.vb.foot{margin:22px 0 6px;justify-content:center;text-align:center}
+@media print{.home{display:none}}
 </style></head><body><main>
-<a href="./" style="display:inline-block;font-size:13px;color:var(--mut);text-decoration:none;margin:0 0 8px">← Labo Echo</a>
-<div class="vb" role="note"><span class="v">V4.2</span><span><b>Version de référence du 02/12/2026</b> · Auteur : Thomas Charlier, en collaboration avec Dr Lydia Meraihi · Revue prévue : 06/2027</span></div>
+<a class="home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Retour à l’accueil</a>
 <h1>Fonction diastolique du VG</h1>
 <p class="sub">Sélecteur d’algorithmes selon le contexte (ASE 2025)</p>
 <div class="sum" id="sum"><div id="sumi"><b>Saisissez les données</b></div><div class="sumb"><button type="button" class="mini rmini" onclick="reset()" aria-label="Réinitialiser toutes les données" title="Réinitialiser toutes les données"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Réinitialiser</span></button><button type="button" class="mini" data-cp onclick="copyReport()" aria-label="Copier le compte rendu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Copier</button></div></div>
@@ -175,7 +180,7 @@ button,.chip,summary{touch-action:manipulation}
 <b>V2.1 à V3.0</b> — Calculs automatiques (e’ moyen, E/e’), virgule décimale, mode sombre, chirurgie mitrale / TEER, LVAD, restrictive ; alignement sur l’ASE 2025 (E/e’ moyen = E / e’ moyen).<br>
 <b>V2</b> — Fichier d’origine.<br>
 Prochaine revue : juin 2027, ou dès la publication d’une mise à jour de l’ASE.</div></details>
-<p class="disc" style="text-align:center">Créé par Thomas Charlier, en collaboration avec Dr Lydia Meraihi · Version V4.2 · 02/12/2026</p>
+<div class="vb foot" role="note"><span class="v">V4.2</span><span><b>Version de référence du 02/12/2026</b> · Auteur : Thomas Charlier, en collaboration avec Dr Lydia Meraihi · Revue prévue : 06/2027</span></div>
 </main>
 <script>
 const $=i=>document.getElementById(i),v=i=>{if(i==="tr"&&$("itna")&&$("itna").checked)return 2.7;const el=$(i),x=(el.dataset.ex!==undefined?el.dataset.ex:el.value).trim().replace(",",".");if(x===""||isNaN(+x))return null;if(MS.includes(i))return +x>3?+x:Math.round(+x*1000)/10;return +x},ck=i=>$(i).checked;
