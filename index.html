@@ -49,6 +49,15 @@ h1{font-size:28px;margin:0 0 4px;letter-spacing:.01em}
 .brand::after{content:"";position:absolute;left:30%;right:30%;top:calc(100% + .2em);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#7cc4ff,transparent);box-shadow:0 0 8px #7aa2f7}
 .brand .l{font-weight:300;color:#eef4ff;text-shadow:0 0 12px rgba(122,162,247,.55)}
 .brand .e{font-weight:700;background:linear-gradient(90deg,#9cc9ff,#7aa2f7 55%,#4f7fe8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(122,162,247,.45))}
+.tool{position:relative;overflow:hidden}
+.rip{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,rgba(156,201,255,.55),rgba(122,162,247,.15) 60%,transparent 70%);transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(40);opacity:0}}
+.tool.on{animation:press .45s ease-out;border-color:var(--ac);box-shadow:0 0 28px rgba(122,162,247,.45)}
+.tool.on .ic{animation:icp .45s ease-out}
+@keyframes press{0%{transform:scale(1)}30%{transform:scale(.96)}100%{transform:scale(1.02)}}
+@keyframes icp{0%{transform:scale(1)}40%{transform:scale(1.25);box-shadow:0 0 22px rgba(122,162,247,.8)}100%{transform:scale(1)}}
+main{transition:opacity .3s ease .15s}
+body.leave main{opacity:0}
 </style></head><body><main>
 <header class="hero">
 <div class="lw"><img class="logo" src="logo.jpg" width="600" height="600" alt="Logo Labo d’Échocardiographie"><svg class="la" viewBox="0 0 1254 1254" aria-hidden="true"><defs><filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle class="ring" cx="627" cy="630" r="594" filter="url(#gl)"/><g transform="translate(0 4)"><path class="spark" pathLength="1000" filter="url(#gl)" d="M220 708H455C465 708 468 677 477 677S490 708 498 708H506L520 722 543 600 567 772 585 708H650C660 708 662 672 671 672S682 708 692 708H860"/></g><g transform="translate(0 2)"><path class="heart" filter="url(#gl)" d="M858 700C830 665 840 610 890 600C925 594 950 620 955 642C962 620 985 594 1020 600C1068 610 1075 660 1050 690L952 797M858 700L926 784"/></g></svg><h1 class="brand"><span class="l">Labo</span><span class="e">Echo</span></h1></div>
@@ -56,8 +65,7 @@ h1{font-size:28px;margin:0 0 4px;letter-spacing:.01em}
 <div class="aud"><span class="tag">Cardiologues</span><span class="tag">Internes</span><span class="tag">Échographistes</span><span class="tag">Étudiants</span></div>
 </header>
 
-<div class="sec">Outils disponibles</div>
-<div class="tools">
+<div class="tools" style="margin-top:22px">
 <a class="tool" href="diastolique.html">
 <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h3l3-11 3 11h2l2.5-6 2.5 6h4"/></svg></span>
 <h2>Analyse fonction diastolique</h2><p>Recommandations ASE 2025</p>
@@ -75,5 +83,13 @@ h1{font-size:28px;margin:0 0 4px;letter-spacing:.01em}
 <p class="disc">Ces outils sont des aides à l’interprétation, à confronter au contexte clinique. Ils ne remplacent pas le jugement du médecin. Aucune donnée saisie n’est enregistrée ni transmise ; seul un compteur de visites anonyme et sans cookie (GoatCounter) est utilisé.</p>
 <p class="auth">Conçu par Thomas Charlier, en collaboration avec Dr Lydia Meraihi</p>
 </main>
+<script>{const rm=matchMedia("(prefers-reduced-motion:reduce)");
+document.querySelectorAll("a.tool").forEach(a=>a.addEventListener("click",e=>{
+ if(rm.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
+ e.preventDefault();const r=a.getBoundingClientRect(),s=document.createElement("span");
+ s.className="rip";s.style.left=(e.clientX?e.clientX-r.left:r.width/2)+"px";s.style.top=(e.clientY?e.clientY-r.top:r.height/2)+"px";
+ a.appendChild(s);a.classList.add("on");document.body.classList.add("leave");
+ setTimeout(()=>{location.href=a.href},450)}));
+addEventListener("pageshow",()=>{document.body.classList.remove("leave");document.querySelectorAll(".tool.on").forEach(a=>a.classList.remove("on"));document.querySelectorAll(".rip").forEach(s=>s.remove())})}</script>
 <script data-goatcounter="https://anakorn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
