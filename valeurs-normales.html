@@ -63,7 +63,20 @@ main{max-width:900px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0 2
 .rs{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);font-size:13px;cursor:pointer}
 .rs b{color:var(--tx)}.pl{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:700;color:#12161c;white-space:nowrap}
 .pl.n{background:var(--ok)}.pl.l{background:var(--mild)}.pl.m{background:var(--warn)}.pl.s{background:var(--bad)}.pl.x{background:var(--bd);color:var(--tx)}
-#paste{width:100%;min-height:110px;font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
+.imp{margin:0 0 6px;padding:12px 14px;border:2px dashed var(--ac);border-radius:12px;background:color-mix(in srgb,var(--ac) 8%,transparent);font-size:13.5px;color:var(--tx)}
+.imp.drag{background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.imphd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.imphd>svg{width:34px;height:34px;color:var(--ac);flex:none}
+.imphd h3{margin:0;font-size:16px;color:var(--ac)}
+.imphd small{color:var(--mut);font-size:12.5px}
+.impbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.impbtn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;margin:0;border:0;border-radius:10px;background:var(--ac);color:#12161c;font-weight:700;font-size:14.5px;cursor:pointer}
+.impbtn svg{width:18px;height:18px}
+.impor{color:var(--mut);font-size:12.5px}
+.impfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:6px}
+.impfoot button{padding:8px 14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font-size:14px}
+.imp .hint{margin-top:6px}
+#paste{width:100%;min-height:64px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
 #paste:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .btns button{padding:9px 14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;cursor:pointer;font-size:14px;min-height:44px}
@@ -75,14 +88,17 @@ main{max-width:900px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0 2
 </style>
 <div class="card" id="an">
  <h2>Analyse de mesures</h2>
- <p class="hint">Collez les mesures du compte rendu ou de l’échographe, une ou plusieurs par ligne (ex. « TAPSE : 15 mm », « VTD VG 2D 68 mL/m² », « SOR IM 0,35 »). Le sexe se règle avec les pastilles du bandeau. Les valeurs restent dans votre navigateur.</p>
- <textarea id="paste" spellcheck="false" aria-label="Mesures à analyser" placeholder="FEVG 48 %&#10;TAPSE 15 mm&#10;VOG indexé 39 mL/m²&#10;VCI 2,3 cm, collapsus 30 %"></textarea>
- <div class="btns">
-  <button type="button" class="pr" id="cpy" data-cp>Copier le compte rendu</button>
-  <button type="button" id="ex">Insérer un exemple</button>
-  <button type="button" id="clr">Effacer</button>
- </div>
+ <section id="impd" class="imp" aria-labelledby="imph">
+ <div class="imphd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9 14l3 3 3-3"/></svg><div><h3 id="imph">Importer depuis ViewPoint</h3><small>Copiez les mesures dans ViewPoint (ou dans un compte rendu), puis collez-les ici : chaque valeur est classée automatiquement.</small></div></div>
+ <div class="impbar"><button type="button" id="imppaste" class="impbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Coller depuis le presse-papiers</button><span class="impor">ou collez dans la zone (Ctrl + V)</span></div>
+ <textarea id="paste" rows="3" spellcheck="false" aria-label="Mesures à analyser" placeholder="Collez ici les mesures, une ou plusieurs par ligne (ex. « TAPSE : 15 mm », « VTD VG 2D 68 mL/m² », « SOR IM 0,35 »)…"></textarea>
+ <div id="impmsg"></div>
+ <div class="impfoot"><span class="hint">Le sexe se règle avec les pastilles du bandeau.</span>
+ <span><button type="button" id="ex">Insérer un exemple</button> <button type="button" id="clr">Vider</button></span></div>
+ <div class="hint">Analyse faite uniquement dans ce navigateur : rien n’est envoyé ni enregistré.</div>
+ </section>
  <div id="ares"></div>
+ <div class="btns"><button type="button" class="pr" id="cpy" data-cp>Copier le compte rendu</button></div>
 </div>
 
 <style>
@@ -125,12 +141,13 @@ details{margin:10px 0 0;font-size:12.5px;color:var(--mut)}details summary{cursor
 </ul>
 <p>Les valeurs collées ne sont ni enregistrées ni transmises : tout est calculé dans votre navigateur. Seul le choix Homme / Femme est mémorisé sur cet appareil.</p><p><b>Statistiques d’usage :</b> la page utilise GoatCounter, un compteur anonyme sans cookie, qui enregistre uniquement le nombre de visites et de copies du compte rendu. Aucune valeur saisie n’est transmise.</p></div></details>
 <details><summary>Historique des versions</summary><div class="disc">
+<b>V1.4</b> — Encadré d’import identique aux autres outils du Labo (bouton « Coller depuis le presse-papiers », glisser-déposer, mêmes boutons).<br>
 <b>V1.3</b> — Relecture complète : RM sévère classé sévère, légende harmonisée, valeurs sous la normale signalées, prothèse détectée dans le texte, alias ambigus retirés, affichage mobile.<br>
 <b>V1.2</b> — Lecture des exports d’échographe, strain VD (GE), VCI insp/exp, PAPS estimée, SC déduite.<br>
 <b>V1.1</b> — Analyse des mesures collées, diamètres aortiques (z-score).<br>
 <b>V1.0</b> — Recensement des valeurs RBH (19 rubriques), recherche, filtre Homme / Femme, menu des rubriques.<br>
 Prochaine revue : juin 2027.</div></details>
-<div class="vb foot" role="note"><span class="v">V1.3</span><span><b>Version de référence du 04/12/2026</b> · Auteur : Thomas Charlier, en collaboration avec Dr Lydia Meraihi · Revue prévue : 06/2027 · Source : valeurs RBH (Royal Brompton &amp; Harefield), avril 2019</span></div>
+<div class="vb foot" role="note"><span class="v">V1.4</span><span><b>Version de référence du 07/12/2026</b> · Auteur : Thomas Charlier, en collaboration avec Dr Lydia Meraihi · Revue prévue : 06/2027 · Source : valeurs RBH (Royal Brompton &amp; Harefield), avril 2019</span></div>
 </main>
 <script>
 {
@@ -568,8 +585,10 @@ $("cpy").addEventListener("click",async()=>{gc("valeurs-copie-compte-rendu","Val
  if(RES.length){try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;left:-9999px;top:0;font-size:16px";document.body.appendChild(x);x.select();ok=document.execCommand("copy");x.remove()}catch(e2){}}}
  b.textContent=!RES.length?"Rien à copier":ok?"✓ Copié":"Copie impossible";b.classList.toggle("done",ok);clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent="Copier le compte rendu";b.classList.remove("done")},2200)});
 $("ex").addEventListener("click",()=>{$("paste").value="Exemple fictif – femme\nSC 1,72 m²\nFEVG Simpson 48 %\nVTD VG 2D 66 ml/m²\nDTDVG 52 mm\nSIV 11 mm\nVOG indexé 39 mL/m²\nTAPSE 15 mm\nS' VD 9 cm/s\nVCI 2,3 cm, collapsus 30 %\nPAPS 48 mmHg\nVmax Ao 3,4 m/s\nGM Ao 28 mmHg\nSVA 1,2 cm²\nSOR IM 0,32 cm²";analyze()});
-$("clr").addEventListener("click",()=>{$("paste").value="";analyze();$("paste").focus()});
-$("paste").addEventListener("input",analyze);
+$("clr").addEventListener("click",()=>{$("paste").value="";$("impmsg").innerHTML="";analyze();$("paste").focus()});
+$("paste").addEventListener("input",()=>{$("impmsg").innerHTML="";analyze()});
+$("imppaste").addEventListener("click",async()=>{try{const t=await navigator.clipboard.readText();if(!t.trim()){$("impmsg").innerHTML='<div class="w">Le presse-papiers est vide : copiez d’abord les mesures dans ViewPoint.</div>';return}$("impmsg").innerHTML="";$("paste").value=t;analyze()}catch(e){$("paste").focus();$("impmsg").innerHTML='<div class="w">Le navigateur n’autorise pas la lecture du presse-papiers : cliquez dans la zone puis faites Ctrl + V.</div>'}});
+{const dz=$("impd");["dragenter","dragover"].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add("drag")}));["dragleave","drop"].forEach(e=>dz.addEventListener(e,()=>dz.classList.remove("drag")));dz.addEventListener("drop",ev=>{ev.preventDefault();const t=ev.dataTransfer.getData("text");if(t){$("paste").value=t;analyze()}})}
 $("rs").addEventListener("click",()=>goTo($("an")));
 document.querySelectorAll("input[name=sx]").forEach(r=>r.addEventListener("change",analyze));
 
