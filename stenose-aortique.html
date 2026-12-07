@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12161c">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFXUlEQVR4nO3dS64URxBG4cDyZu7ITJEXY5bmxRgx9exux4OSyi26I7semRl/RJ5PDBAgURl5Kvtxm8uXP/76x4BXfou+AOgiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7ROP79+8/oS5hKc71fBL9J7eOkvn7/EXglEygvVi6Ol/eQ2tS60F+p1sOKd7pqnrp3pFip0MlxZC5SN9Y1iZapEsepO0ZkdmelW6NEHNfOUoXxHZR0gfFx3HyUDZ9gW+rVBcfR6/mXYCIFlhb5aqXjM3OpJ/lWZWlhJ8egNYcfIZXWFRPH6LshZJT1FhUQx7Rzcto0661oMzuO+Y+gQwdabDm/mPqENOS51bi/tNhyns07OcJfUHS85yqtpWFSHOHT3N0ca5mFHDEjDp2B7i5MtsYqThkeh+BMdweHW2AJ14yNQ3msu8Z8s1//TQPj0Jnsz4+P/effPj+f/8DL+epc/1uD+hgVh85kH8vYvOzDHkasc/HHjehjSBw6w30uY+P1kVr3PrQ+Q9qXV0b7t7CrHAduKhvH27OBw+OtsnHgvppxcCp0UTOOg2iorWAcbHkvBeM4hZIaqsXBZndULQ50VCqOa8cGh42nThzscXd14kB3ReK4eWxw6rxUJI63Sn6NfrQKcby977cy6OOsCnF0wSPLs/RxHDw2cEH6OE5ph8Lh8YvfZ/5l86c/+tgI6WnaWbjWyWFdJ1v+pKkcx4UOyu/3KZXjGGqFjMrG0Tg2eP1yUNk4LjtyJKxwbFjVOIaeDYuUYYPiiPp+j98+P7cfR/7khOuZacTMR50c8/uY8xpV89gYNO2Bb4J9/f7jl39RXe9+fRS1unH34djnHOHfT7jhwlvpjWOjXhk24Qmpch+nCD6gjJ7tjFcrsn30ut1Djo0JU530Ula2j4bHo0Lt2Jgzz3nvc2TsY9MuY/6xMW2SU98EE+zj5tYWLsPmv0Mq2EfDz48PqQeUydMLePs8Vx8Nk4+N+XOL+dqKVB/X9rh8GRb4hTepPsRFzSryq7J5+5h5bAROKf7/lTWNb2p7/InntDLCbx6Jz3OET0GQwkwk4jCBWRw8D+YcG+HT2KjEYTITCaczB6E4TGkuL004NqQmoBWHhU6nvferlWGCcZjejOYQXLViHBb6EeVTv96LYBkmG4fJ9HHw4+x3aJZhIm+CNSi8PzaUbBmmfHJslGd3n/jq1OMw+Qlepr+uBHFYhjmelWJFOeKwJNM8KMta0sRheWbalmgVmeKwVJN9Kdf1J4vDss33UborzxeHJZyy5bzmlHFYtlnnutpd1jgsz8SzXOezxHFYhrnrX2FD7jhMe/rK13ZE+jhMdQ80r+qUCnGY3k6oXc81ReIwpf3QuZKb6sRhGruicA29lIrDovemUhlWLw6L26FiZVjJOCxin+qVYVXjsLm7VbIM0/+A8X1DP6JcNYtN2ZNjN27/apdhK8RhY3axfBm2SBzWey9XKMPWicP67egiZdhScViPfV2nDFstDru3u0uVYQvGYVf3eLUybM047PxOL1iGLRuHndnvNcuwleOwY7u+bBm2eBz2bu9XLsOIw/wCFi/DiGPz3AFlGHHsHmugjA1x/G9rgjJ29T/Pgcs4OeAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuIgDLuKAizjgIg64iAMu4oCLOOAiDriIAy7igIs44CIOuP4DpQXJj+iDkW4AAAAASUVORK5CYII=">
+<meta name="description" content="Labo Echo : sténose aortique, grade de sévérité (légère, modérée, sévère) et analyse des formes discordantes en échocardiographie (ESC/EACTS 2025, EACVI/ASE).">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyZjVmYzQiLz48cGF0aCBkPSJNMzIgNTJDMTQgMzggMTAgMjggMTAgMjJhMTEgMTEgMCAwIDEgMjItMyAxMSAxMSAwIDAgMSAyMiAzYzAgNi00IDE2LTIyIDMweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xNCAzMWgxMGw0LTggNiAxNiA0LThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M2MjgyOCIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
+<title>Labo Echo – Sténose aortique</title>
+<style>
+:root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark;--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mut:#9aa6b5;--bd:#2f3946;--ac:#7aa2f7;--ok:#4cc38a;--warn:#f0b429;--bad:#ff7b7b;--okb:#183326;--wb:#3a2f12;--bb:#3a1f1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:780px;margin:0 auto;padding:16px}
+a{color:var(--ac)}
+.vb{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:12.5px;color:var(--mut)}
+.vb b{color:var(--tx)}.vb .v{background:var(--ac);color:#12161c;border-radius:20px;padding:1px 10px;font-weight:700;font-size:12px}
+.vb.foot{margin:22px 0 6px;justify-content:center;text-align:center}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 14px;padding:8px 18px 8px 14px;border:1.5px solid var(--ac);border-radius:24px;background:rgba(122,162,247,.12);color:var(--ac);font-size:15px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+.home svg{width:18px;height:18px;flex:none}
+.home:hover,.home:focus-visible{background:var(--ac);color:#12161c;outline:none}
+button,.chip,summary{touch-action:manipulation}
+.chip:focus-within,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#cpmsg{position:absolute;left:-9999px}
+@media print{.home,.imp,.acts,#impd,details:not(.prog){display:none}}
+h1{font-size:22px;margin:4px 0 2px;text-align:center}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px;text-align:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 8px;color:var(--ac)}
+.sec{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:12px 0 6px}
+.hint{color:var(--mut);font-size:12.5px;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--bd);border-radius:20px;background:var(--bg);color:var(--tx);font-size:14px;cursor:pointer;user-select:none}
+.chip input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#12161c;font-weight:600}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.g2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.g2>label{display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--tx);line-height:1.3}
+input[type=text]{width:100%;margin-top:5px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px}
+label.ab{color:var(--bad)}label.ab input{border:2px solid var(--bad);background:var(--bb)}
+.cvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+@media(min-width:640px){.cvg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cv{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mut);padding:7px 9px;border:1px dashed var(--bd);border-radius:8px}
+.cv b{font-size:19px;color:var(--tx);line-height:1.2}.cv b small{font-size:12px;font-weight:400;color:var(--mut)}
+.cv.ab{border:2px solid var(--bad);background:var(--bb)}.cv.nu b{opacity:.45}
+.w{background:var(--wb);border:1px solid var(--warn);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13px;line-height:1.45}
+.i{background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid var(--ac);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13px;line-height:1.45}
+.res{border:2px solid var(--bd)}.res.ok{border-color:var(--ok)}.res.warn{border-color:var(--warn)}.res.bad{border-color:var(--bad)}
+.big{font-size:23px;font-weight:700;line-height:1.25;margin:2px 0 6px}
+.cat{display:inline-block;font-size:12.5px;border:1px solid var(--bd);border-radius:20px;padding:1px 10px;color:var(--mut);margin-bottom:6px}
+ol{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+td,th{border-bottom:1px solid var(--bd);padding:5px 6px;text-align:left}
+th{color:var(--mut);font-weight:600;font-size:12px}
+td.s-ok{color:var(--ok)}td.s-warn{color:var(--warn)}td.s-bad{color:var(--bad)}td.s-nu{color:var(--mut)}
+#dse{display:none}#dse.on{display:block}
+.acts{display:flex;gap:10px;margin:12px 0 4px}
+.cta{flex:3;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:0;border-radius:12px;background:var(--ac);color:#12161c;font-size:16px;font-weight:700;cursor:pointer}
+.cta.done{background:var(--ok)}
+.cta svg{width:22px;height:22px;flex:none}.rst:hover{background:var(--bb)}.rst svg{width:20px;height:20px;flex:none}
+.rst{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:2px solid var(--bad);border-radius:12px;background:transparent;color:var(--bad);font-size:15px;font-weight:700;cursor:pointer}
+#rep{width:100%;min-height:120px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
+details{margin:10px 0 0;font-size:12.5px;color:var(--mut)}details summary{cursor:pointer;color:var(--ac);padding:4px 0}
+.disc{font-size:12px;color:var(--mut);margin-top:10px}
+.imp{margin:0 0 14px;padding:12px 14px;border:2px dashed var(--ac);border-radius:12px;background:color-mix(in srgb,var(--ac) 8%,transparent);font-size:13.5px;color:var(--tx)}
+.imp.drag{background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.imphd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.imphd>svg{width:34px;height:34px;color:var(--ac);flex:none}
+.imphd h3{margin:0;font-size:16px;color:var(--ac)}
+.imphd small{color:var(--mut);font-size:12.5px}
+.impbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.impbtn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;margin:0;border:0;border-radius:10px;background:var(--ac);color:#12161c;font-weight:700;font-size:14.5px;cursor:pointer}
+.impbtn svg{width:18px;height:18px}
+.impor{color:var(--mut);font-size:12.5px}
+.impfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:6px}
+.imp .hint{margin-top:6px}
+#impt{width:100%;min-height:64px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
+.impt{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.impt td,.impt th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left;vertical-align:top}
+.impt th{font-weight:600;color:var(--mut);font-size:12px}
+.impt td.n{white-space:nowrap;font-weight:600}
+.impt small{color:var(--mut)}
+#impok:not([disabled]){background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+.c{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:14px;margin:3px 0}
+.impfoot button{padding:8px 14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font-size:14px}
+.g2>label{position:relative}label.ded input{border:1px dashed var(--warn);padding-right:70px}label.ded::after{content:"déduite";position:absolute;right:8px;bottom:11px;color:var(--warn);font-size:11.5px;pointer-events:none}
+.exs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.exs button{padding:7px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font-size:13px}.exs button:hover{border-color:var(--ac)}
+.prog{margin-top:10px;font-size:13px;color:var(--tx)}.prog ul{margin:6px 0 0;padding-left:20px}
+.hist{font-size:12.5px;color:var(--mut)}.hist li{margin:3px 0}
+.ok{background:var(--okb);border:1px solid var(--ok);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13px;line-height:1.45}
+@media(max-width:420px){.cta{font-size:15px;padding:13px 10px;gap:8px}.rst{font-size:14px;padding:13px 8px;gap:6px}}
+</style></head><body><main>
+<a class="home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Retour à l’accueil</a>
+<h1>Sténose aortique</h1>
+<p class="sub">Grade de sévérité et analyse des formes discordantes (ESC/EACTS 2025, EACVI/ASE)</p>
+
+<section id="impd" class="imp" aria-labelledby="imph">
+<div class="imphd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9 14l3 3 3-3"/></svg><div><h3 id="imph">Importer depuis ViewPoint</h3><small>Copiez les mesures dans ViewPoint, puis collez-les ici : les champs se remplissent automatiquement.</small></div></div>
+<div class="impbar"><button type="button" id="imppaste" class="impbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Coller depuis le presse-papiers</button><span class="impor">ou collez dans la zone (Ctrl + V)</span></div>
+<textarea id="impt" rows="3" placeholder="Collez ici les mesures ViewPoint (ex. « Vmax VAo 4,2 m/s », « Gr. moy. VAo 45 mmHg », « Diam. CCVG 21 mm », « ITV CCVG 20 cm »…)" spellcheck="false"></textarea>
+<div id="impr"></div>
+<div class="impfoot"><label class="c"><input type="checkbox" id="impclr" checked> Effacer les mesures déjà saisies avant l’import</label>
+<span><button type="button" id="impok" disabled>Remplir les champs</button> <button type="button" id="impx">Vider</button></span></div>
+<div class="hint">Analyse faite uniquement dans ce navigateur : rien n’est envoyé ni enregistré. Les données de dobutamine se saisissent à la main.</div>
+</section>
+<div class="card"><h2>1. Patient</h2>
+<div class="sec">Rythme</div>
+<div class="chips" data-group="rhy"><label class="chip on"><input type="radio" name="rhy" value="sr" checked>Sinusal</label><label class="chip"><input type="radio" name="rhy" value="af">FA / irrégulier</label></div>
+<div class="sec">Mensurations et contexte</div>
+<div class="g2">
+<label>Taille (cm)<input type="text" inputmode="decimal" id="ht"></label>
+<label>Poids (kg)<input type="text" inputmode="decimal" id="wt"></label>
+<label>Surface corporelle (m²)<input type="text" inputmode="decimal" id="bsa" placeholder="si taille / poids absents"></label>
+<label>FEVG (%)<input type="text" inputmode="decimal" id="ef"></label>
+<label>GLS VG (%, facultatif)<input type="text" inputmode="decimal" id="gls"></label>
+<label>PAS pendant l’examen (mmHg)<input type="text" inputmode="decimal" id="sbp"></label>
+</div>
+<p class="hint">Si taille et poids sont saisis, la surface corporelle est calculée (Mosteller) et le champ « Surface corporelle » est ignoré.</p></div>
+
+<div class="card"><h2>2. Valve aortique et Doppler au repos</h2>
+<div class="sec">Aspect de la valve (2D)</div>
+<div class="chips" data-group="cusp"><label class="chip on"><input type="radio" name="cusp" value="" checked>Non précisé</label><label class="chip"><input type="radio" name="cusp" value="tri">Tricuspide</label><label class="chip"><input type="radio" name="cusp" value="bi">Bicuspide</label></div>
+<div style="height:6px"></div><div class="chips" data-group="calc"><label class="chip on"><input type="radio" name="calc" value="" checked>Calcifications ?</label><label class="chip"><input type="radio" name="calc" value="abs">Absentes</label><label class="chip"><input type="radio" name="calc" value="mod">Modérées</label><label class="chip"><input type="radio" name="calc" value="imp">Importantes</label></div>
+<div style="height:6px"></div><div class="chips" data-group="open"><label class="chip on"><input type="radio" name="open" value="" checked>Ouverture ?</label><label class="chip"><input type="radio" name="open" value="norm">Conservée</label><label class="chip"><input type="radio" name="open" value="red">Réduite</label></div>
+<div class="sec">Fenêtres explorées pour la Vmax</div>
+<div class="chips" data-group="win"><label class="chip on"><input type="radio" name="win" value="" checked>Non précisé</label><label class="chip"><input type="radio" name="win" value="api">Apicale seule</label><label class="chip"><input type="radio" name="win" value="multi">Multiples (parasternale droite, sus-sternale, Pedoff)</label></div>
+<div class="sec">Mesures</div>
+<div class="g2">
+<label>Vmax aortique (m/s)<input type="text" inputmode="decimal" id="vmax"></label>
+<label>Gradient moyen (mmHg)<input type="text" inputmode="decimal" id="mg"></label>
+<label>ITV aortique (cm)<input type="text" inputmode="decimal" id="vtia"></label>
+<label>Diamètre CCVG (mm)<input type="text" inputmode="decimal" id="lvotd"></label>
+<label>ITV CCVG (cm)<input type="text" inputmode="decimal" id="vtil"></label>
+<label>Fréquence cardiaque (/min)<input type="text" inputmode="decimal" id="hr"></label>
+<label>Vmax CCVG (m/s, facultatif)<input type="text" inputmode="decimal" id="vlvot"></label>
+<label>Aorte ascendante, jonction sino-tubulaire (mm)<input type="text" inputmode="decimal" id="aoasc"></label>
+<label>Temps d’éjection (ms, facultatif)<input type="text" inputmode="decimal" id="etr"></label>
+<label>PHT de l’IA (ms, si IA)<input type="text" inputmode="decimal" id="pht"></label>
+</div>
+<p class="hint">Vmax et gradient : meilleure fenêtre (apicale, parasternale droite, sus-sternale). En FA, moyenner au moins 5 cycles.</p>
+<div class="sec">Calculs automatiques</div>
+<div class="cvg" id="calc"></div>
+<div id="cw"></div>
+</div>
+
+<div class="card" id="dse"><h2>3. Échographie de stress à la dobutamine</h2>
+<p class="hint">Proposée pour une sténose bas débit – bas gradient à FEVG réduite. Laisser vide si non réalisée.</p>
+<div class="g2">
+<label>Vmax au pic (m/s)<input type="text" inputmode="decimal" id="dvmax"></label>
+<label>Gradient moyen au pic (mmHg)<input type="text" inputmode="decimal" id="dmg"></label>
+<label>ITV CCVG au pic (cm)<input type="text" inputmode="decimal" id="dvtil"></label>
+<label>ITV aortique au pic (cm)<input type="text" inputmode="decimal" id="dvtia"></label>
+<label>Temps d’éjection au pic (ms)<input type="text" inputmode="decimal" id="etp"></label>
+</div>
+<p class="hint">Avec le temps d’éjection au repos (section 2), le temps d’éjection au pic permet de calculer la surface projetée (débit normalisé de 250 ml/s).</p>
+<div class="cvg" id="dcalc"></div>
+</div>
+
+<div class="card res" id="res"><h2>Résultat</h2>
+<div id="out"><b>Saisissez au minimum la Vmax ou le gradient moyen.</b></div>
+<div class="sec">Paramètres de sévérité</div>
+<table id="tab"><thead><tr><th>Paramètre</th><th>Valeur</th><th>Classement</th></tr></thead><tbody></tbody></table>
+<div id="nxt"></div>
+<div class="sec">Compte rendu</div>
+<textarea id="rep" readonly></textarea>
+<div class="acts"><button type="button" class="cta" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Copier le compte rendu</button><button type="button" class="rst" id="rs" aria-label="Réinitialiser toutes les données"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Réinitialiser</button></div>
+<span id="cpmsg" role="status" aria-live="polite"></span>
+</div>
+
+<details><summary>Formules et seuils utilisés</summary>
+<p>SC (Mosteller) = √(taille × poids / 3600). Surface CCVG = π × (D/2)². VES = surface CCVG × ITV CCVG ; VESi = VES / SC. Surface aortique (continuité) = VES / ITV aortique ; SAi = SA / SC. Indice de perméabilité (DVI) = ITV CCVG / ITV aortique. Gradient maximal = 4 × Vmax². Débit transvalvulaire (Q) = VES / temps d’éjection. Impédance valvulo-artérielle (Zva) = (PAS + gradient moyen) / VESi. IMC = poids / taille². Gradient max corrigé (si VCCVG &gt; 1,5 m/s) = 4 × (Vmax² − VCCVG²). Energy loss index (ELI) = [SA × Aa / (Aa − SA)] / SC, Aa = section de l’aorte ascendante à la jonction sino-tubulaire.</p>
+<p>Sévère : Vmax ≥ 4 m/s, gradient moyen ≥ 40 mmHg, SA ≤ 1,0 cm², SAi ≤ 0,6 cm²/m², DVI &lt; 0,25. Modérée : Vmax 3,0–3,9 m/s, gradient 20–39 mmHg, SA 1,0–1,5 cm². Légère : Vmax 2,6–2,9 m/s, gradient &lt; 20 mmHg, SA &gt; 1,5 cm². Bas débit : VESi ≤ 35 ml/m² (débit transvalvulaire &lt; 200 ml/s en argument complémentaire). Débit élevé : VESi &gt; 58 ml/m². ELI ≤ 0,6 cm²/m² : sévère (corrige la récupération de pression, surtout si aorte ascendante ≤ 30 mm). Zva élevée (pronostic) : ≥ 3,5 mmHg/ml/m². IMC ≥ 30 : surface indexée non fiable. IA : PHT &lt; 200 ms en faveur d’une IA importante, 200–500 ms à quantifier.</p>
+<p>Dobutamine : réserve contractile si VES +20 % ou plus ; sténose vraie sévère si gradient moyen ≥ 40 mmHg ou Vmax ≥ 4 m/s avec SA ≤ 1,0 cm² ; surface projetée à 250 ml/s &lt; 1,0 cm² en faveur d’une sténose sévère.</p>
+</details>
+<details><summary>Exemples</summary>
+<p class="hint">Valeurs fictives, pour découvrir l’outil. Le chargement d’un exemple remplace les données saisies.</p>
+<div class="exs" id="exs"></div>
+</details>
+<p class="disc">Aide à l’interprétation à confronter au contexte clinique ; elle ne remplace pas le jugement du médecin.</p>
+<details><summary>Références et limites d’utilisation</summary>
+<p class="disc"><b>Références :</b> Praz F, Borger MA, Lanz J, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J 2025;46:4635–4736. Baumgartner H, Hung J, Bermejo J, et al. Recommendations on the echocardiographic assessment of aortic valve stenosis: a focused update from the EACVI and the ASE. Eur Heart J Cardiovasc Imaging 2017;18:254–275. Otto CM, Nishimura RA, Bonow RO, et al. 2020 ACC/AHA Guideline for the management of patients with valvular heart disease (seuil de sténose très sévère).</p>
+<p class="disc">Outil réservé à la sténose aortique valvulaire native de l’adulte : il ne s’applique pas aux prothèses valvulaires, aux obstacles sous- ou sus-valvulaires ni à l’enfant. Les éléments de prise en charge (indication d’intervention, symptômes, examens hors échographie) ne sont pas traités.</p>
+<p class="disc"><b>Statistiques d’usage :</b> la page utilise GoatCounter, un compteur anonyme sans cookie, qui enregistre uniquement le nombre de visites et de copies du compte rendu. Aucune valeur saisie, aucune donnée patient n’est transmise : tous les calculs se font dans votre navigateur.</p>
+</details>
+<details><summary>Historique des versions</summary><div class="disc">
+<b>V1.0</b> — Première version publiée. Import des mesures ViewPoint (libellés FR/EN, conversion des unités, aperçu avant remplissage, ITV aortique et surface corporelle déduites si absentes de l’export, contrôle de la surface et du VES de l’appareil) ; aspect de la valve et fenêtres explorées ; calculs automatiques (VES indexé, surface par équation de continuité, DVI, gradient corrigé si VCCVG &gt; 1,5 m/s, energy loss index, débit transvalvulaire) ; contrôles de cohérence des mesures ; échographie de stress à la dobutamine (réserve contractile, surface projetée) ; grade (sclérose, légère, modérée, sévère, très sévère) et formes discordantes (haut gradient à surface &gt; 1 cm², bas débit – bas gradient à FEVG réduite ou préservée, débit normal – bas gradient, récupération de pression) ; éléments pronostiques séparés du grade ; compte rendu prêt à copier ; exemples.
+</div></details>
+<div class="vb foot" role="note"><span class="v">V1.0</span><span><b>Version de référence du 07/12/2026</b> · Auteur : Thomas Charlier, en collaboration avec Dr Lydia Meraihi · Revue prévue : 06/2027</span></div>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const num=i=>{const x=$(i).value.trim().replace(",",".");return x===""||isNaN(+x)?null:+x};
+const radio=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+const f=(x,d)=>x==null?"—":x.toFixed(d).replace(".",",");
+// valeurs déduites (marquées sur le libellé, effacées si l'utilisateur modifie le champ)
+function setDed(id,v,src){const e=$(id);e.value=v==null?"":String(v).replace(".",",");e.dataset.src=src||"";e.parentElement.classList.toggle("ded",!!src)}
+const dedOf=id=>$(id).dataset.src||"";
+function syncChips(){document.querySelectorAll(".chips").forEach(g=>g.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.querySelector("input").checked)))}
+document.querySelectorAll(".chips").forEach(g=>g.addEventListener("change",()=>{syncChips();run()}));
+document.querySelectorAll("input[type=text]").forEach(e=>e.addEventListener("input",()=>{if(e.dataset.src){e.dataset.src="";e.parentElement.classList.remove("ded")}run()}));
+
+function gradeV(v){if(v==null)return null;if(v>=5)return["Très sévère","bad"];if(v>=4)return["Sévère","bad"];if(v>=3)return["Modérée","warn"];if(v>=2.6)return["Légère","ok"];return["Sclérose / non significative","ok"]}
+function gradeG(g){if(g==null)return null;if(g>=60)return["Très sévère","bad"];if(g>=40)return["Sévère","bad"];if(g>=20)return["Modérée","warn"];return["Légère ou non significative","ok"]}
+function gradeA(a){if(a==null)return null;if(a<=1)return["Sévère","bad"];if(a<=1.5)return["Modérée","warn"];return["Légère","ok"]}
+function gradeAi(a){if(a==null)return null;return a<=0.6?["Sévère","bad"]:a<=0.85?["Modérée","warn"]:["Légère","ok"]}
+function gradeD(d){if(d==null)return null;return d<0.25?["En faveur d’une sténose sévère","bad"]:d<0.5?["Intermédiaire","warn"]:["Non sévère","ok"]}
+const VAL={cusp:{tri:"tricuspide",bi:"bicuspide"},calc:{abs:"sans calcification",mod:"calcifications modérées",imp:"calcifications importantes"},open:{norm:"ouverture conservée",red:"ouverture réduite"}};
+
+function run(){
+ const af=radio("rhy")==="af",cusp=radio("cusp"),calc=radio("calc"),open=radio("open"),win=radio("win");
+ const ht=num("ht"),wt=num("wt"),bsaIn=num("bsa"),ef=num("ef"),vmax=num("vmax"),mg=num("mg"),vtia=num("vtia"),d=num("lvotd"),vtil=num("vtil"),hr=num("hr"),gls=num("gls"),sbp=num("sbp"),etr=num("etr"),pht=num("pht"),vl=num("vlvot"),aod=num("aoasc");
+ const bsaCalc=ht&&wt?Math.sqrt(ht*wt/3600):null;
+ const bsa=bsaCalc!=null?bsaCalc:bsaIn;
+ const bsaSrc=bsaCalc!=null?"":bsaIn!=null?(dedOf("bsa")?"déduite de l’export":"saisie"):"";
+ const bmi=ht&&wt?wt/Math.pow(ht/100,2):null;
+ const csa=d?Math.PI*Math.pow(d/20,2):null;
+ const sv=csa&&vtil?csa*vtil:null, svi=sv&&bsa?sv/bsa:null;
+ const ava=sv&&vtia?sv/vtia:null, avai=ava&&bsa?ava/bsa:null;
+ const dvi=vtil&&vtia?vtil/vtia:null, pg=vmax?4*vmax*vmax:null;
+ const pgc=vmax&&vl&&vl>1.5?4*(vmax*vmax-vl*vl):null;
+ const ci=sv&&hr&&bsa?sv*hr/1000/bsa:null;
+ const q=sv&&etr?sv/(etr/1000):null;
+ const zva=sbp&&mg!=null&&svi?(sbp+mg)/svi:null;
+ const aa=aod?Math.PI*Math.pow(aod/20,2):null;
+ const eli=ava&&aa&&bsa&&aa>ava?(ava*aa/(aa-ava))/bsa:null;
+ const lowSV=svi!=null&&svi<=35;
+ const ab=(id,c)=>$(id).parentElement.classList.toggle("ab",!!c);
+ ab("vmax",vmax!=null&&vmax>=4);ab("mg",mg!=null&&mg>=40);ab("ef",ef!=null&&ef<50);ab("vlvot",vl!=null&&vl>1.5);
+ const cv=(t,v,u,bad)=>`<div class="cv${v==="—"?" nu":""}${bad?" ab":""}">${t}<b>${v} <small>${u}</small></b></div>`;
+ $("calc").innerHTML=cv("Surface corporelle"+(bsaSrc?" ("+bsaSrc+")":""),f(bsa,2),"m²")+cv("Gradient max",f(pg,0),"mmHg",pg>=64)+(pgc!=null?cv("Gradient max corrigé",f(pgc,0),"mmHg",pgc>=64):"")+cv("Surface CCVG",f(csa,2),"cm²")+cv("VES",f(sv,0),"ml")+cv("VES indexé",f(svi,0),"ml/m²",lowSV)+cv("Surface aortique",f(ava,2),"cm²",ava!=null&&ava<=1)+cv("Surface indexée",f(avai,2),"cm²/m²",avai!=null&&avai<=0.6)+cv("DVI",f(dvi,2),"",dvi!=null&&dvi<0.25)
+  +(aod!=null?cv("Energy loss index",f(eli,2),"cm²/m²",eli!=null&&eli<=0.6):"")+(etr!=null?cv("Débit transvalvulaire",f(q,0),"ml/s",q!=null&&q<200):"")+(bmi!=null?cv("IMC",f(bmi,1),"kg/m²",bmi>=30):"");
+
+ // contrôles de cohérence et de qualité de mesure
+ const cw=[];
+ if(d!=null&&(d<17||d>27))cw.push("Diamètre CCVG inhabituel ("+f(d,0)+" mm) : une erreur de 1 mm modifie la surface d’environ 10 %. Vérifier la mesure (mi-systole, zoom, 0,5–1 cm sous l’anneau).");
+ if(dvi!=null&&ava!=null&&((dvi<0.25)!==(ava<=1)))cw.push("Surface et DVI discordants : penser à une erreur de mesure du CCVG (le DVI ne dépend pas du diamètre).");
+ if(vmax!=null&&mg!=null){const exp=2.4*vmax*vmax;if(Math.abs(mg-exp)/exp>0.3)cw.push("Gradient moyen peu cohérent avec la Vmax (attendu ≈ "+f(exp,0)+" mmHg) : vérifier l’enveloppe Doppler.")}
+ if(vl!=null&&vl>1.5)cw.push("Vitesse CCVG > 1,5 m/s : le gradient simplifié (4 V²) surestime la sévérité"+(pgc!=null?" ; gradient max corrigé = 4 (Vmax² − VCCVG²) = "+f(pgc,0)+" mmHg":"")+". Rechercher un haut débit ou un obstacle sous-valvulaire (bourrelet septal, CMH obstructive).");
+ if(af)cw.push("Rythme irrégulier : moyenner au moins 5 cycles pour chaque mesure.");
+ if(sv!=null&&bsa==null)cw.push("Surface corporelle manquante : saisir taille et poids (ou la surface corporelle) pour indexer le VES et la surface.");
+ if(svi!=null&&svi>58)cw.push("Débit élevé (VESi > 58 ml/m²) : les gradients peuvent surestimer la sévérité (anémie, fistule, IA importante, hyperthyroïdie…).");
+ if(q!=null&&q<200&&svi!=null&&svi>35)cw.push("Débit transvalvulaire bas (< 200 ml/s) malgré un VESi > 35 ml/m² : un bas débit reste possible.");
+ if(bmi!=null&&bmi>=30)cw.push("IMC ≥ 30 : la surface indexée surestime la sévérité ; s’appuyer sur la surface non indexée.");
+ if(pht!=null&&pht<200)cw.push("PHT de l’IA < 200 ms : IA probablement importante. Le débit transvalvulaire augmenté majore les gradients ; quantifier l’IA.");
+ else if(pht!=null&&pht<=500)cw.push("PHT de l’IA entre 200 et 500 ms : IA possiblement significative, à quantifier ; elle peut majorer les gradients.");
+ if(sbp!=null&&sbp>=140)cw.push("PAS ≥ 140 mmHg pendant l’examen : l’HTA peut abaisser le débit et les gradients. En cas de discordance, refaire les mesures une fois la tension contrôlée.");
+ $("cw").innerHTML=cw.map(x=>`<div class="w">${x}</div>`).join("");
+
+ // DSE visible si FEVG < 50 % et bas gradient
+ const lg=(mg==null||mg<40)&&(vmax==null||vmax<4);
+ const dseOn=ef!=null&&ef<50&&lg;
+ $("dse").classList.toggle("on",dseOn);
+ let dse=null;
+ if(dseOn){
+  const dv=num("dvmax"),dm=num("dmg"),dl=num("dvtil"),da=num("dvtia"),etp=num("etp");
+  const svp=csa&&dl?csa*dl:null, avap=svp&&da?svp/da:null;
+  const dsv=sv&&svp?(svp-sv)/sv*100:null;
+  let proj=null;
+  if(sv&&svp&&ava&&avap&&etr&&etp){const qr=sv/(etr/1000),qp=svp/(etp/1000);if(Math.abs(qp-qr)>1)proj=ava+(avap-ava)/(qp-qr)*(250-qr)}
+  $("dcalc").innerHTML=cv("VES au pic",f(svp,0),"ml")+cv("Variation VES",dsv==null?"—":(dsv>=0?"+":"")+f(dsv,0),"%",dsv!=null&&dsv<20)+cv("Surface au pic",f(avap,2),"cm²",avap!=null&&avap<=1)+cv("Surface projetée",f(proj,2),"cm²",proj!=null&&proj<1);
+  if(dsv!=null||dm!=null||dv!=null)dse={dv,dm,avap,dsv,proj};
+ }
+
+ // tableau
+ const rows=[["Vmax",vmax==null?null:f(vmax,1)+" m/s",gradeV(vmax)],["Gradient moyen",mg==null?null:f(mg,0)+" mmHg",gradeG(mg)],["Surface aortique",ava==null?null:f(ava,2)+" cm²",gradeA(ava)],["Surface indexée",avai==null?null:f(avai,2)+" cm²/m²",gradeAi(avai)],["DVI",dvi==null?null:f(dvi,2),gradeD(dvi)],["Energy loss index",eli==null?null:f(eli,2)+" cm²/m²",eli==null?null:eli<=0.6?["Sévère","bad"]:["Non sévère","ok"]]];
+ $("tab").querySelector("tbody").innerHTML=rows.filter(r=>r[1]!=null).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="s-${r[2]?r[2][1]:"nu"}">${r[2]?r[2][0]:"—"}</td></tr>`).join("")||'<tr><td colspan="3" class="s-nu">Aucune donnée</td></tr>';
+
+ // algorithme
+ let cat="",grade="",cls="",mech="",disc=false,steps=[],prog=[];
+ const hg=(mg!=null&&mg>=40)||(vmax!=null&&vmax>=4);
+ const smallA=(ava!=null&&ava<=1)||(avai!=null&&avai<=0.6);
+ const normValve=calc==="abs"&&open==="norm";
+ const winStep="Vmax mesurée en apical seul : explorer les fenêtres parasternale droite et sus-sternale (sonde Pedoff) ; une Vmax sous-estimée est la première cause de fausse discordance.";
+ if(vmax==null&&mg==null){grade="";}
+ else if(hg){
+  if(ava!=null&&ava>1&&!(avai!=null&&avai<=0.6)){disc=true;cat="Haut gradient discordant (SA > 1,0 cm²)";grade="Sténose aortique sévère, sauf état à haut débit";cls="bad";mech="haut débit à éliminer, ou CCVG sous-estimé";steps.push("Rechercher un état à haut débit réversible (VESi, anémie, fistule, IA importante).","Revérifier le diamètre du CCVG (sous-estimation fréquente → surface faussement élevée).")}
+  else{cat="Haut gradient, concordant";cls="bad";grade=(vmax!=null&&vmax>=5)||(mg!=null&&mg>=60)?"Sténose aortique très sévère":"Sténose aortique sévère"}
+  if(eli!=null&&eli>0.6&&smallA){disc=true;if(!mech){cat="Haut gradient, récupération de pression";grade="Sténose aortique sévère au Doppler, non confirmée après correction (ELI > 0,6 cm²/m²)";cls="warn"}mech=(mech?mech+" ; ":"")+"récupération de pression (aorte ascendante "+f(aod,0)+" mm)";steps.push("Energy loss index > 0,6 cm²/m² : la récupération de pression (petite aorte ascendante) fait surestimer la sévérité au Doppler.")}
+  if(ava==null)steps.push("Compléter par la surface aortique (équation de continuité) pour confirmer.");
+ }
+ else if(smallA){
+  disc=true;
+  if(win==="api")steps.push(winStep);
+  else steps.push("Exclure d’abord une erreur de mesure : Vmax sous-estimée (alignement, fenêtres multiples) ou CCVG sous-estimé.");
+  if(svi==null){cat="Bas gradient, petite surface";grade="Sténose discordante : débit non évaluable";cls="warn";mech="débit à évaluer";steps.push("Saisir taille et poids (ou la surface corporelle) pour évaluer le débit (VESi).")}
+  else if(lowSV&&ef==null){cat="Bas débit – bas gradient, FEVG non renseignée";grade="Sténose sévère possible : FEVG à saisir";cls="warn";mech="bas débit";steps.push("Saisir la FEVG : la démarche diffère selon qu’elle est < 50 % (dobutamine) ou ≥ 50 %.")}
+  else if(lowSV&&ef<50){
+   cat="Bas débit – bas gradient, FEVG réduite";cls="warn";mech="bas débit par dysfonction VG";
+   if(!dse){grade="Sténose sévère possible : à confirmer";steps.push("Réaliser une échographie de stress à la dobutamine (section 3).")}
+   else{
+    const reserve=dse.dsv!=null&&dse.dsv>=20;
+    const trueS=((dse.dm!=null&&dse.dm>=40)||(dse.dv!=null&&dse.dv>=4))&&(dse.avap==null||dse.avap<=1);
+    if(trueS){grade="Sténose aortique vraie sévère (dobutamine)";cls="bad"}
+    else if(dse.avap!=null&&dse.avap>1){grade="Sténose pseudo-sévère (surface > 1,0 cm² au pic)";cls="warn";mech="sténose pseudo-sévère : petite surface liée au bas débit"}
+    else if(dse.proj!=null){grade=dse.proj<1?"Sténose sévère probable (surface projetée < 1,0 cm²)":"Sténose pseudo-sévère probable (surface projetée ≥ 1,0 cm²)";cls=dse.proj<1?"bad":"warn"}
+    else{grade="Dobutamine non concluante";cls="warn";steps.push("Un examen complémentaire hors échographie (scanner) peut être discuté pour trancher.")}
+    if(!reserve&&dse.dsv!=null)steps.push("Pas de réserve contractile (VES < +20 %) : s’appuyer sur la surface projetée (saisir les temps d’éjection).");
+   }
+  }
+  else if(lowSV){
+   cat="Bas débit – bas gradient, FEVG préservée";grade="Sténose sévère possible : confirmation nécessaire";cls="warn";mech="bas débit paradoxal";
+   steps.push("Arguments échographiques en faveur d’une sténose sévère : calcifications importantes avec ouverture réduite, DVI < 0,25, surface indexée ≤ 0,6, VG petit et hypertrophié, mesure faite avec une tension contrôlée.");
+   steps.push("Si le doute persiste : examen complémentaire hors échographie (scanner) à discuter.");
+  }
+  else{
+   cat="Débit normal – bas gradient";grade="Le plus souvent sténose modérée";cls="warn";mech="erreur de mesure probable (CCVG sous-estimé, Vmax sous-estimée)";
+   steps.push("Rechercher une incohérence de mesure : CCVG sous-estimé (surface faussement petite), Vmax sous-estimée.");
+  }
+  if(calc==="imp")steps.push("Calcifications importantes : argument en faveur d’une vraie sténose sévère.");
+  else if(calc==="abs"||calc==="mod"&&open==="norm")steps.push("Valve "+VAL.calc[calc]+(open==="norm"?" avec ouverture conservée":"")+" : argument contre une sténose sévère ; revoir les mesures.");
+ }
+ else{
+  cls="ok";cat=ava!=null||avai!=null?"Bas gradient, surface non sévère":"Bas gradient";
+  if((vmax!=null&&vmax>=3)||(mg!=null&&mg>=20)){grade="Sténose aortique modérée";cls="warn"}
+  else if(vmax!=null&&vmax>=2.6){grade="Sténose aortique légère"}
+  else if(vmax==null){grade="Gradient moyen < 20 mmHg : Vmax à saisir pour classer";cat=""}
+  else grade="Sclérose valvulaire, sans sténose significative";
+  const midA=ava!=null?ava<=1.5:(avai!=null&&avai<=0.85);
+  if(midA&&(vmax==null||vmax<3)&&(mg==null||mg<20)){disc=true;mech="surface en zone modérée avec gradients faibles";steps.push("Surface en zone modérée ("+(ava!=null?f(ava,2)+" cm²":"")+(ava!=null&&avai!=null?", ":"")+(avai!=null?f(avai,2)+" cm²/m²":"")+") mais gradients faibles : discordance à expliquer (CCVG mal mesuré, bas débit).")}
+  if(win==="api"&&vmax!=null&&vmax>=3)steps.push(winStep);
+  if(ava==null)steps.push("Compléter par la surface aortique pour classer correctement.");
+ }
+ // aspect de la valve vs gradient
+ if(vmax!=null&&vmax>=2.6&&normValve)steps.push("Gradient significatif avec une valve d’aspect normal (sans calcification, ouverture conservée) : rechercher un haut débit ou un obstacle sous- ou sus-valvulaire.");
+ if(/Sclérose/.test(grade)&&open==="red")steps.push("Ouverture réduite alors que les gradients sont bas : vérifier le débit et l’alignement Doppler.");
+ if(cusp==="bi")steps.push("Bicuspidie : mesurer l’aorte ascendante (dilatation associée fréquente).");
+ if(dedOf("vtia")&&vtia!=null)steps.push("ITV aortique déduite (non mesurée) : résultats de surface approchés.");
+ // éléments pronostiques (hors grade)
+ if(zva!=null)prog.push("Impédance valvulo-artérielle (Zva) : "+f(zva,1)+" mmHg/ml/m²"+(zva>=3.5?" – élevée (≥ 3,5), double charge du VG.":" – non élevée."));
+ if(gls!=null&&gls<15&&/sévère/.test(grade))prog.push("GLS altéré (< 15 %) : marqueur de risque chez le patient asymptomatique.");
+ if(ef!=null&&ef<55&&cls==="bad")prog.push("FEVG < 55 % : élément défavorable dans la sténose sévère.");
+ if(dse&&dse.dsv!=null&&dse.dsv<20)prog.push("Absence de réserve contractile : pronostic plus sévère.");
+
+ const res=$("res");res.className="card res"+(cls?" "+cls:"");
+ $("out").innerHTML=grade?`${cat?`<span class="cat">${cat}</span>`:""}<div class="big">${grade}</div>`:"<b>Saisissez au minimum la Vmax ou le gradient moyen.</b>";
+ $("nxt").innerHTML=(steps.length?`<div class="sec">Points à vérifier / suite</div><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+(prog.length?`<details class="prog"><summary>Éléments pronostiques (hors grade)</summary><ul>${prog.map(s=>`<li>${s}</li>`).join("")}</ul></details>`:"");
+
+ // compte rendu
+ const L=[];
+ if(grade){
+  const vd=[];if(cusp)vd.push(VAL.cusp[cusp]);if(calc)vd.push(VAL.calc[calc]);if(open)vd.push(VAL.open[open]);
+  if(vd.length)L.push("Valve aortique "+vd.join(", ")+".");
+  const p=[];if(vmax!=null)p.push("Vmax "+f(vmax,1)+" m/s");if(mg!=null)p.push("gradient moyen "+f(mg,0)+" mmHg");if(pg!=null)p.push("gradient max "+f(pg,0)+" mmHg"+(pgc!=null?" (corrigé "+f(pgc,0)+" mmHg, VCCVG "+f(vl,1)+" m/s)":""));if(ava!=null)p.push("surface (continuité) "+f(ava,2)+" cm²");if(avai!=null)p.push("indexée "+f(avai,2)+" cm²/m²");if(dvi!=null)p.push("DVI "+f(dvi,2));if(eli!=null)p.push("energy loss index "+f(eli,2)+" cm²/m² (aorte ascendante "+f(aod,0)+" mm)");
+  if(p.length)L.push(p.join(", ")+".");
+  const q2=[];if(d!=null)q2.push("CCVG "+f(d,0)+" mm");if(svi!=null)q2.push("VES indexé "+f(svi,0)+" ml/m²");if(q!=null)q2.push("débit transvalvulaire "+f(q,0)+" ml/s");if(ci!=null)q2.push("index cardiaque "+f(ci,1)+" l/min/m²");if(ef!=null)q2.push("FEVG "+f(ef,0)+" %");if(gls!=null)q2.push("GLS −"+f(gls,1)+" %");
+  if(q2.length)L.push(q2.join(", ")+".");
+  const o=[];if(sbp!=null)o.push("PAS "+f(sbp,0)+" mmHg");if(pht!=null)o.push("IA associée (PHT "+f(pht,0)+" ms)");
+  if(o.length)L.push(o.join(", ").replace(/^./,c=>c.toUpperCase())+".");
+  if(dse){const r=[];if(dse.dsv!=null)r.push("variation du VES "+(dse.dsv>=0?"+":"")+f(dse.dsv,0)+" %");if(dse.dm!=null)r.push("gradient moyen au pic "+f(dse.dm,0)+" mmHg");if(dse.dv!=null)r.push("Vmax au pic "+f(dse.dv,1)+" m/s");if(dse.avap!=null)r.push("surface au pic "+f(dse.avap,2)+" cm²");if(dse.proj!=null)r.push("surface projetée "+f(dse.proj,2)+" cm²");if(r.length)L.push("Dobutamine : "+r.join(", ")+".")}
+  L.push("Conclusion : "+grade.charAt(0).toLowerCase()+grade.slice(1)+".");
+  if(disc)L.push("Discordance : "+(cat?cat.charAt(0).toLowerCase()+cat.slice(1):"paramètres discordants")+(mech?" ; mécanisme : "+mech:"")+".");
+  const nb=[];if(bsaSrc==="déduite de l’export")nb.push("surface corporelle ("+f(bsa,2)+" m²) déduite des valeurs indexées de l’appareil");if(dedOf("vtia")&&vtia!=null)nb.push("ITV aortique ("+f(vtia,1)+" cm) déduite de l’indice de perméabilité");
+  if(nb.length)L.push("NB : "+nb.join(" ; ")+".");
+  if(af)L.push("Mesures moyennées sur plusieurs cycles (rythme irrégulier).");
+ }
+ $("rep").value=L.join("\n");
+}
+function resetAll(){document.querySelectorAll("main input[type=text]").forEach(e=>{e.value="";e.dataset.src="";e.parentElement.classList.remove("ded")});document.querySelectorAll(".chips").forEach(g=>{g.querySelector("input").checked=true});syncChips()}
+function gc(p,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+$("cp").addEventListener("click",()=>{const t=$("rep").value;if(!t)return;gc("stenose-copie-compte-rendu","Sténose aortique – copie du compte rendu");const done=()=>{const b=$("cp");if(!b._h)b._h=b.innerHTML;b.innerHTML="✓ Copié";$("cpmsg").textContent="Compte rendu copié";b.classList.add("done");clearTimeout(b._t);b._t=setTimeout(()=>{b.innerHTML=b._h;b.classList.remove("done")},1600)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{$("rep").select();document.execCommand("copy");done()});else{$("rep").select();document.execCommand("copy");done()}});
+$("rs").addEventListener("click",()=>{resetAll();$("impt").value="";impShow(null);run();window.scrollTo({top:0,behavior:"smooth"})});
+// ===== Import ViewPoint =====
+const NUM="(-?\\d+(?:[.,]\\d+)?)",UNIT="(cm\\/s|mm\\/s|m\\/s|msec|ms|mmhg|bpm|\\/min|%|ml\\/m²|ml\\/m2|ml|cm²|cm2|cm\\/m²|cm|mm|kg\\/m²|kg\\/m2|kg|m|s)";
+const AO="(?:VAo|V\\.? ?Ao\\.?|Ao|AV|VA|RAo|aortique|valve aortique|trans-?aortique)";
+const IMP=[
+ ["lvotd",["LVOT ?Diam(?:eter)?","LVOT ?D(?![\\w])","Diam(?:[èe]tre|\\.)? ?(?:de la |du )?CCVG","D(?:iam)?\\.? ?CCVG","CCVG ?Diam(?:[èe]tre|\\.)?","Diam(?:[èe]tre|\\.)? (?:de l')?anneau aortique","Diam(?:[èe]tre|\\.)? ?ss ?Ao","ss ?Ao ?Diam(?:[èe]tre|\\.)?"],"mm"],
+ ["vtil",["LVOT ?VTI","VTI ?LVOT","[IV]TV\\.? ?(?:de la |du )?CCVG","CCVG ?[IV]TV","[IV]TV\\.? ?ss ?Ao","ss ?Ao ?[IV]TV"],"cm"],
+ ["vtia",["AV ?VTI","VTI ?(?:AV|Ao)","[IV]TV\\.? ?"+AO,"(?:VAo|Ao) ?[IV]TV"],"cm"],
+ ["mg",["AV ?(?:Mean ?PG|Mean ?Grad(?:ient)?|PG ?mean|Mean Pressure Gradient)","(?:AV|Ao|VAo|RAo) ?(?:Gr(?:ad(?:ient)?)?\\.?|PG) ?moy(?:en)?\\.?","Gr(?:ad(?:ient)?)?\\.? ?moy(?:en)?\\.? ?"+AO,"GM\\.? ?"+AO,"(?:GP|PG) ?moy(?:en)?\\.? ?"+AO,"(?:Ao|AV|VAo) ?GM"],"x"],
+ ["vmax",["AV ?(?:Vmax|V ?max|Peak Vel(?:ocity)?|Max Vel(?:ocity)?)","(?:Ao|VAo|RAo) ?V ?max","V(?:it(?:esse)?)?\\.? ?max(?:imale)?\\.? ?"+AO],"ms"],
+ ["ava_m",["AVA ?(?:\\(?(?:VTI|Vmax|Cont(?:inuity)?)\\)?)?","SVA\\.? ?(?:\\(?(?:ITV|VTI|Vmax|continuit[ée])\\)?)?","Surf(?:ace)?\\.? ?"+AO+"(?: ?\\(?(?:ITV|continuit[ée])\\)?)?","Surf(?:ace)?\\.? ?\\((?:ITV|VTI)\\) ?"+AO],"x"],
+ ["dvi_m",["Ind(?:ex|ice) de perm[ée]abilit[ée](?: ?- ?(?:ITV|VTI))?","DVI"],"x"],
+ ["ef",["(?:LV ?)?EF ?(?:\\(?(?:Biplane|Biplan|BP|MOD|Simpson)\\)?)?","FEVG ?(?:\\(?(?:Biplan|BP|Simpson|MOD)\\)?)?","FE ?(?:\\(?(?:VG|Biplan|BP|Simpson|MOD)\\)?)?"],"pct"],
+ ["gls",["GLS","GLPS(?: ?(?:Avg|moy(?:en)?))?","Strain longitudinal global","SLG"],"pct"],
+ ["hr",["(?:FC|HR) ?"+AO,"HR","FC","Heart Rate","Fr[ée]q(?:uence)?\\.? card(?:iaque)?"],"x"],
+ ["ht",["Height","Taille"],"ht"],
+ ["wt",["Weight","Poids"],"x"],
+ ["vlvot",["V ?max ?(?:CCVG|ss ?Ao|LVOT)","LVOT ?(?:Vmax|V ?max|Peak Vel(?:ocity)?)","(?:CCVG|ss ?Ao) ?V ?max"],"ms"],
+ ["aoasc",["Ao ?asc(?:endante)?","Aorte ascendante","(?:Diam(?:[èe]tre|\\.)? ?)?(?:JST|STJ)","Jonction sino-?tubulaire","Asc ?Ao"],"mm"],
+ ["bsa",["SC","BSA","Surf(?:ace)? corp(?:orelle)?","Body Surface Area"],"x"],
+ ["sbp",["PAS","TA ?syst(?:olique)?","SBP","TA"],"x"],
+ ["pht",["PHT ?(?:IA|AI|AR|Ao|VA)","P ?1/2 ?T ?(?:IA|AI|AR)"],"x"],
+ ["etr",["(?:AV|VA|Ao) ?ET","ET ?(?:AV|VA|Ao)","T(?:emps|\\.)? ?(?:d')?[ée]j(?:ection)?\\.? ?"+AO,"LVET"],"msec"],
+ ["sv_m",["VE ?ss ?Ao","VES ?(?:CCVG|LVOT|ss ?Ao)","LVOT ?SV","SV ?LVOT"],"x"],
+ ["lvedv_m",["VTD ?VG","LVEDV"],"x"],
+ ["lvedvi_m",["VTD ?ind(?:ex(?:é)?)?\\.? ?VG","LVEDVi","LVEDV ?Index"],"x"],
+ ["avai_m",["Surf(?:ace)?\\.? ?\\((?:ITV|VTI)\\) ?Ind(?:ex)?","AVAi","AVA ?Index","SVAi"],"x"]
+];
+const LBL={lvotd:"Diamètre CCVG",vtil:"ITV CCVG",vtia:"ITV aortique",mg:"Gradient moyen",vmax:"Vmax aortique",ef:"FEVG",gls:"GLS",hr:"Fréquence cardiaque",ht:"Taille",wt:"Poids",ava_m:"Surface aortique (appareil)",dvi_m:"Indice de perméabilité",bsa:"Surface corporelle",sbp:"PAS",pht:"PHT IA",etr:"Temps d’éjection",vlvot:"Vmax CCVG",aoasc:"Aorte ascendante"};
+const UO={lvotd:"mm",vtil:"cm",vtia:"cm",mg:"mmHg",vmax:"m/s",ef:"%",gls:"%",hr:"/min",ht:"cm",wt:"kg",ava_m:"cm²",bsa:"m²",sbp:"mmHg",pht:"ms",etr:"ms",vlvot:"m/s",aoasc:"mm"};
+function impNorm(t){return t.replace(/[￼﻿​-‍]/g,"").replace(/[   ]/g," ").replace(/[’´`‘′ʹ]/g,"'").replace(/[–—−]/g,"-").replace(/[ \t]+/g," ")}
+function impConv(ty,x,u){u=(u||"").toLowerCase();
+ if(ty==="ms"){if(u==="cm/s"||(!u&&x>8))return x/100;if(u==="mm/s")return x/1000;return x}
+ if(ty==="mm"){if(u==="cm"||(!u&&x<5))return x*10;return x}
+ if(ty==="cm"){if(u==="mm")return x/10;if(u==="m"||(!u&&x<1))return x*100;return x}
+ if(ty==="ht"){if(u==="m"||(!u&&x<3))return x*100;return x}
+ if(ty==="msec"){if(u==="s"||(!u&&x<2))return x*1000;return x}
+ if(ty==="pct")return Math.abs(x);
+ return x}
+function impParse(txt){const t=impNorm(txt),found={},used=[];
+ for(const[k,pats,ty] of IMP){const cands=[];
+  for(const p of pats){const re=new RegExp("(?<![\\w])("+p+")\\.?(?:[ \\t]?(?:VM|VT))?(?![\\w'/])[ \\t]*(?:\\([^)\\n]{0,25}\\))?\\s*[:=]?\\s*"+NUM+"(?![\\d])(?:\\s*"+UNIT+"(?![\\w/²]))?","gi");let m;
+   while((m=re.exec(t))){const a=m.index,b=a+m[0].length;if(used.some(([x,y])=>a<y&&b>x)||cands.some(c=>a<c.b&&b>c.a))continue;cands.push({a,b,lab:m[1],raw:m[2],u:m[3]||"",full:m[0],pref:/\b(?:BP|BIP|biplan|biplane|MOD|Simpson|ITV|VTI)\b/i.test(m[0])?1:0})}}
+  if(!cands.length)continue;
+  cands.sort((p,q)=>q.pref-p.pref||p.a-q.a);const c=cands[0];for(const x of cands)used.push([x.a,x.b]);
+  const x=parseFloat(c.raw.replace(",","."));if(isNaN(x))continue;
+  found[k]={val:Math.round(impConv(ty,x,c.u)*1000)/1000,full:c.full,n:cands.length}}
+ return found}
+const fmtI=x=>String(x).replace(".",",");
+const escI=x=>x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let IMPF=null;
+function impShow(fd){IMPF=fd;const box=$("impr"),ok=$("impok");
+ if(!fd){box.innerHTML="";ok.disabled=true;return}
+ const ks=Object.keys(fd).filter(k=>!/_m$/.test(k));
+ if(!ks.length){box.innerHTML='<div class="w">Aucune mesure reconnue. Vérifiez que le texte contient les libellés et les valeurs (ex. « Vmax VAo 4,2 m/s »).</div>';ok.disabled=true;return}
+ box.innerHTML='<table class="impt"><tr><th></th><th>Champ</th><th>Valeur</th><th>Texte reconnu</th></tr>'+ks.map(k=>`<tr><td><input type="checkbox" data-imp="${k}" checked></td><td>${LBL[k]}</td><td class="n">${fmtI(fd[k].val)+" "+UO[k]}</td><td><small>${escI(fd[k].full.replace(/\s+/g," ").trim())}${fd[k].n>1?" · "+fd[k].n+" valeurs trouvées, la première retenue":""}</small></td></tr>`).join("")+'</table>'+(fd.ava_m?'<div class="hint">Surface aortique calculée par l’appareil (non importée, sert de contrôle) : '+fmtI(fd.ava_m.val)+' cm².</div>':"")+(fd.dvi_m&&!fd.vtia&&fd.vtil?'<div class="hint">ITV aortique absente : elle sera déduite de l’ITV CCVG et de l’indice de perméabilité ('+fmtI(fd.dvi_m.val)+'), valeur arrondie à vérifier.</div>':"")+((b=>b&&!fd.ht?'<div class="hint">Surface corporelle absente : elle sera déduite ('+b.src+') = '+fmtI(b.v)+' m², valeurs arrondies.</div>':"")(impBsa(fd)));
+ ok.disabled=false}
+function impBsa(fd){if(fd.bsa)return null;const r=(a,b,src)=>fd[a]&&fd[b]&&fd[b].val>0?{v:Math.round(fd[a].val/fd[b].val*100)/100,src}:null;return r("lvedv_m","lvedvi_m","VTD / VTD indexé")||r("ava_m","avai_m","surface / surface indexée")}
+function impApply(){const fd=IMPF;if(!fd)return;
+ if($("impclr").checked)document.querySelectorAll("main input[type=text]").forEach(e=>setDed(e.id,null,""));
+ const done=[];document.querySelectorAll("#impr input[data-imp]").forEach(c=>{if(!c.checked)return;const k=c.dataset.imp;
+  if($(k)){setDed(k,fd[k].val,"");done.push(k)}});
+ let dedV=null;if($("vtia").value===""&&fd.dvi_m&&fd.dvi_m.val>0){const l=num("vtil");if(l){dedV=Math.round(l/fd.dvi_m.val*10)/10;setDed("vtia",dedV,"dvi")}}
+ let dedB=null;const bd=impBsa(fd);if(bd&&$("bsa").value===""&&!(num("ht")&&num("wt"))){dedB=bd;setDed("bsa",bd.v,"export")}
+ run();
+ const notes=[`${done.length} champ(s) rempli(s). Vérifiez les valeurs avant d’utiliser le résultat.`];
+ if(dedV!=null)notes.push(`<b>ITV aortique déduite</b> = ITV CCVG / indice de perméabilité = ${fmtI(dedV)} cm (indice arrondi à 2 décimales : ±1 % environ). Saisissez l’ITV mesurée si vous l’avez.`);
+ if(dedB)notes.push(`<b>Surface corporelle déduite</b> (${dedB.src}) = ${fmtI(dedB.v)} m² (valeurs arrondies). Saisissez la taille et le poids si vous les avez.`);
+ const d=num("lvotd"),l=num("vtil"),a=num("vtia");
+ if(fd.ava_m&&d&&l&&a){const t=Math.PI*Math.pow(d/20,2)*l/a,m=fd.ava_m.val;if(Math.abs(t-m)>Math.max(.15*m,.1))notes.push(`<b>Écart de surface aortique</b> — appareil ${fmtI(m)} cm², outil ${fmtI(Math.round(t*100)/100)} cm². Vérifiez le diamètre et les ITV.`)}
+ if(fd.sv_m&&d&&l){const t=Math.PI*Math.pow(d/20,2)*l,m=fd.sv_m.val;if(Math.abs(t-m)>Math.max(.1*m,5))notes.push(`<b>Écart de VES</b> — appareil ${fmtI(m)} ml, outil ${fmtI(Math.round(t))} ml. Vérifiez le diamètre et l’ITV du CCVG.`)}
+ const miss=[];if($("bsa").value===""&&($("ht").value===""||$("wt").value===""))miss.push("la taille et le poids (ou la surface corporelle)");
+ [["ef","la FEVG"],["vmax","la Vmax"],["mg","le gradient moyen"],["lvotd","le diamètre CCVG"],["vtil","l’ITV CCVG"],["vtia","l’ITV aortique"]].forEach(([k,t])=>{if($(k).value==="")miss.push(t)});
+ if(miss.length)notes.push(`<b>À saisir à la main</b> (absent du texte collé) : ${miss.join(", ")}.`);
+ notes.push("Complétez l’aspect de la valve et les fenêtres explorées (section 2).");
+ $("impt").value="";$("impr").innerHTML=`<div class="w">${notes.join("<br>")}</div>`;IMPF=null;$("impok").disabled=true;
+ document.querySelectorAll(".card")[0].scrollIntoView({behavior:"smooth",block:"start"})}
+$("impt").addEventListener("input",ev=>{ev.stopPropagation();const t=$("impt").value.trim();impShow(t?impParse(t):null)});
+$("impok").addEventListener("click",impApply);
+$("impx").addEventListener("click",()=>{$("impt").value="";impShow(null)});
+$("imppaste").addEventListener("click",async()=>{try{const t=await navigator.clipboard.readText();if(!t.trim()){impShow(null);$("impr").innerHTML='<div class="w">Le presse-papiers est vide : copiez d’abord les mesures dans ViewPoint.</div>';return}$("impt").value=t;impShow(impParse(t))}catch(e){$("impt").focus();$("impr").innerHTML='<div class="w">Le navigateur n’autorise pas la lecture du presse-papiers : cliquez dans la zone puis faites Ctrl + V.</div>'}});
+const dz=$("impd");["dragenter","dragover"].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add("drag")}));["dragleave","drop"].forEach(e=>dz.addEventListener(e,()=>dz.classList.remove("drag")));
+dz.addEventListener("drop",ev=>{ev.preventDefault();const t=ev.dataTransfer.getData("text");if(t){$("impt").value=t;impShow(impParse(t))}});
+
+// ===== Cas d'exemple (valeurs fictives) =====
+const EX=[
+ {n:"Sténose aortique légère",c:{cusp:"tri",calc:"mod",open:"red",win:"multi"},v:{ht:170,wt:72,ef:62,vmax:2.8,mg:17,lvotd:21,vtil:22,vtia:48,hr:68}},
+ {n:"Sténose aortique modérée",c:{cusp:"tri",calc:"mod",open:"red",win:"multi"},v:{ht:170,wt:72,ef:60,vmax:3.4,mg:27,lvotd:21,vtil:22,vtia:62,hr:70}},
+ {n:"Sténose aortique sévère",c:{cusp:"tri",calc:"imp",open:"red",win:"multi"},v:{ht:172,wt:78,ef:60,vmax:4.5,mg:52,lvotd:22,vtil:21,vtia:105,hr:70}},
+ {n:"Low flow – low gradient, FEVG altérée",c:{cusp:"tri",calc:"imp",open:"red",win:"multi"},v:{ht:175,wt:80,ef:30,vmax:3.3,mg:28,lvotd:22,vtil:14,vtia:80,etr:280,dvmax:4.3,dmg:44,dvtil:18,dvtia:104,etp:260}},
+ {n:"Low flow – low gradient paradoxal",c:{cusp:"tri",calc:"imp",open:"red",win:"multi"},v:{ht:158,wt:62,ef:65,vmax:3.6,mg:30,lvotd:19,vtil:15,vtia:68,etr:290,sbp:135}}
+];
+$("exs").innerHTML=EX.map((e,i)=>`<button type="button" data-ex="${i}">${e.n}</button>`).join("");
+$("exs").addEventListener("click",ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;const e=EX[+b.dataset.ex];
+ resetAll();$("impt").value="";impShow(null);
+ for(const g in e.c||{})document.querySelector('input[name="'+g+'"][value="'+e.c[g]+'"]').checked=true;syncChips();
+ for(const k in e.v)setDed(k,e.v[k],"");
+ run();$("res").scrollIntoView({behavior:"smooth"})});
+
+run();
+</script>
+<script data-goatcounter="https://anakorn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
